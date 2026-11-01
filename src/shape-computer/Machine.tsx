@@ -753,16 +753,40 @@ export function Machine() {
             )}
             {(editing.kind === "value" || editing.kind === "list") && (
               <>
-              <label>TYPE</label>
-              <div className="mc-edit-types">
-                {(["int", "number", "string", "list"] as const).map ((t) => (
-                  <button key={t} type="button" className={`mc-edit-type ${editing.value?.valueType === t ? "is-on" : ""}`} style={{ borderColor: editing.value?.valueType === t ? COLOR[t] : undefined }}
-                    onClick={() =>{
-                      if (t === "list") setValue(editing.id, {valueType: "list", items: editing.value?.valueType ==="list"? editing.value.items: [{valueType: "int", value: 1}]});
-                      
-                    }}
-                ))}
+              <div className="mc-edit-row">
+                <label>TYPE</label>
+                <div className="mc-edit-types">
+                  {(["int", "number", "string", "list"] as const).map ((t) => (
+                    <button key={t} type="button" className={`mc-edit-type ${editing.value?.valueType === t ? "is-on" : ""}`} style={{ borderColor: editing.value?.valueType === t ? COLOR[t] : undefined }}
+                      onClick={() =>{
+                        if (t === "list") setValue(editing.id, {valueType: "list", items: editing.value?.valueType ==="list"? editing.value.items: [{valueType: "int", value: 1}]});
+                        else if ( t=== "string") setValue(editing.id , {valueType:"string", value: String(editing.value?.value ?? "x")});
+                        else setValue(editing.id, {valueType:t, value: t === "int"? Math.round(Number(editing.value?.value ?? 0)): Number(editing.value?.value ??0)});
+
+                      }}>{t}</button>
+                  ))}
+                </div>
               </div>
+              {editing.value?.valueType ==="list" ? (
+                <div className="mc-edit-row">
+                  <label>ITEMS (comma-sep)</label>
+                  <input autoFocus className="mc-edit-input"
+                    defaultValue= {(editing.value.items ??[]).map((i) => i.valueType ==="string" ? `"${i.value}"`: String(i.value)).join(",")}
+                    onKeyDown={(e) => {if (e.key === "Enter") {e.preventDefault(); (e.target as HTMLInputElement).blur(); setEditId(null);}}}
+                    onChange= {(e)=> {
+                      const raw = e.target.value.split(",").map((s) => s.trim()).filter(Boolean);
+                      const items:Value[] = raw.map((s) => {
+                        if (s.startsWith("") && s.endsWith("")) return {valueType: "string", value: s.slice(1, -1)};
+                        const n = Number(s);
+                        if (!isNaN(n)) return {valueType: Number.isInteger(n)? "int": "number", value:n};
+                        return {valueType:"string", value: s};
+
+                      });
+                      setValue(editing.id, {valueType: "list", items});
+                    }}
+                    />
+                </div>
+              )
               </>
             )}
           </form>
