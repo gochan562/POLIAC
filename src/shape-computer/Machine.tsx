@@ -563,7 +563,7 @@ export function Machine() {
                   {n.kind === "if" && (() => {
                     const h = 32;
                     const pts = diamond(h);
-                    const iP = port(n, "in")m, aP = port(n, "A"), bP = port(n, "B"), oP = port(n, "out");
+                    const iP = port(n, "in"), aP = port(n, "A"), bP = port(n, "B"), oP = port(n, "out");
                     return (
                       <>
                         <polygon points={pts} fill = "#0d1626" stroke={isSel ? "#fff" : COLOR.if} strokeWidth={isSel ? 2 : 1.25}
@@ -716,7 +716,7 @@ export function Machine() {
             : heldKeys.map((k) => (
               <div key={k} className="mc-stage-row">
                 <span className="mc-stage-k">{k}</span>
-                <span className="mc-stage-v" style= {{color: COLOR.ley}}>1</span>
+                <span className="mc-stage-v" style= {{color: COLOR.key}}>1</span>
               </div>
             ))
           }
@@ -744,7 +744,7 @@ export function Machine() {
                 <label>NAME</label>
                 <input autoFocus className="mc-edit-input" type="text"
                   defaultValue={editing.name ?? ""}
-                  onKeyDown={(e) => setName(editing.id, e.target.value.toUpperCase())}
+                  onKeyDown={(e) => setName(editing.id,e.target.value.toUpperCase())}
                 />
                 {editing.kind === "key" && (
                   <div className="mc-edit-hint">arrows / space ~~ LEFT, RIGHT, UP, DOWN, SPACE</div>
@@ -786,75 +786,32 @@ export function Machine() {
                     }}
                     />
                 </div>
-              )
+              ) : (
+                <div className="mc-edit-row">
+                  <label>VALUE</label>
+                  <input autoFocus className="mc-edit-input" type={editing.value?.valueType === "string" ? "text" : "number"}
+                    defaultValue= {String(editing.value?.value?? "")}
+                    onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); (e.target as HTMLInputElement).blur(); setEditId(null); } }}
+                    onChange={(e) => {
+                      const t = editing.value?.valueType ?? "int";
+                      if ( t=== "string") setValue(editing.id, {valueType: "string", value: e.target.value});
+                      else{ const n =Number(e.target.value); setValue(editing.id, { valueType: t, value: t === "int" ? Math.round(n) : n });}
+                    }}
+
+                  />
+                </div>
+              )}
               </>
-            )}
-          </form>
-          
-          
-      )}
-
-      {/* pPrimitive  value editor*/}
-      {editing && (editing.kind === "value" || editing.kind === "list") && (
-        <div className="mc-edit" onMouseDown={() => setEditId(null)}>
-          <form className="mc-edit-form" onMouseDown={(e) => e.stopPropagation()} onSubmit={(e) => { e.preventDefault(); setEditId(null); }}>
-            <div className="mc-edit-hdr">EDIT VALUE</div>
-            <div className="mc-edit-row">
-              <label>TYPE</label>
-              <div className="mc-edit-types">
-                {(["int", "number", "string", "list"] as const).map((t) => (
-                  <button key={t} type="button" className={`mc-edit-type ${editing.value?.valueType === t ? "is-on" : ""}`} style={{ borderColor: editing.value?.valueType === t ? COLOR[t] : undefined }}
-                    onClick={() => {
-                      if (t === "list") setValue(editing.id, { valueType: "list", items: editing.value?.valueType === "list" ? editing.value.items : [{ valueType: "int", value: 1 }] });
-                      else if (t === "string") setValue(editing.id, { valueType: "string", value: String(editing.value?.value ?? "x") });
-
-                      else setValue(editing.id, { valueType: t, value: t === "int" ? Math.round(Number(editing.value?.value ?? 0)) : Number(editing.value?.value ?? 0) });
-                    }}>{t}</button>
-                ))}
-              </div>
-            </div>
-            {editing.value?.valueType === "list" ? (
-              <div className="mc-edit-row">
-                <label>ITEMS (comma-sep)</label>
-                <input autoFocus className="mc-edit-input"
-                  defaultValue={(editing.value.items ?? []).map((i) => i.valueType === "string" ? `"${i.value}"` : String(i.value)).join(",")}
-                  onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); (e.target as HTMLInputElement).blur(); setEditId(null); } }}
-                  onChange={(e) => {
-                    const raw = e.target.value.split(",").map((s) => s.trim()).filter(Boolean);
-                    const items: Value[] = raw.map((s) => {
-                      if (s.startsWith('"') && s.endsWith('"')) return { valueType: "string", value: s.slice(1, -1) };
-                      const n = Number(s);
-                      if (!isNaN(n)) return{ valueType: Number.isInteger(n) ? "int" : "number", value: n };
-                      return { valueType:  "string", value: s };
-                    });
-                    setValue(editing.id,{ valueType: "list", items });
-                  }}
-                />
-              </div>
-            ) : (
-              <div className="mc-edit-row">
-                <label>VALUE </label>
-                <input autoFocus className="mc-edit-input" type={editing.value?.valueType === "string" ? "text" : "number"}
-                  defaultValue={String(editing.value?.value ?? "")}
-                  onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); (e.target as HTMLInputElement).blur(); setEditId(null); } }}
-                  onChange={(e) => {
-                    const t = editing.value?.valueType ?? "int";
-                    if (t === "string") setValue(editing.id, { valueType: "string", value: e.target.value });
-                    else { const n = Number(e.target.value); setValue(editing.id, { valueType: t, value: t === "int" ? Math.round(n) : n }); }
-                  }}
-                />
-              </div>
             )}
             <div className="mc-edit-foot">
               <button type="button" className="mc-btn mc-btn-ghost" onClick={() => setEditId(null)}>CLOSE</button>
             </div>
-
           </form>
         </div>
-
+          
+          
       )}
     </div>
-
   );
 }
 
