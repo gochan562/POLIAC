@@ -327,7 +327,9 @@ function DocsSite() {
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
                         className: "pd-toplink",
-                        href: "/",
+                        href: "https://gochan562.github.io/POLIAC/",
+                        target: "_blank",
+                        rel: "noreferrer",
                         children: "OPEN THE MACHINE"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/DocsSite.tsx",
@@ -348,7 +350,7 @@ function DocsSite() {
                         children: "CONTENTS"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                        lineNumber: 114,
+                        lineNumber: 121,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -362,25 +364,25 @@ function DocsSite() {
                                         children: String(i + 1).padStart(2, "0")
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 118,
+                                        lineNumber: 125,
                                         columnNumber: 15
                                     }, this),
                                     t
                                 ]
                             }, id, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 117,
+                                lineNumber: 124,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                        lineNumber: 115,
+                        lineNumber: 122,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                lineNumber: 113,
+                lineNumber: 120,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -398,12 +400,12 @@ function DocsSite() {
                                 ]
                             }, id, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 127,
+                                lineNumber: 134,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                        lineNumber: 125,
+                        lineNumber: 132,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -417,7 +419,7 @@ function DocsSite() {
                                         children: "LANGUAGE DOCUMENTATION"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 136,
+                                        lineNumber: 143,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -425,14 +427,14 @@ function DocsSite() {
                                             "A programmable computer",
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 137,
+                                                lineNumber: 144,
                                                 columnNumber: 40
                                             }, this),
                                             "whose programs are drawings."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 137,
+                                        lineNumber: 144,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -440,7 +442,7 @@ function DocsSite() {
                                         children: "POLIAC has state, memory, a screen, a disk, input hardware and a clock, but it has no text syntax. Instead of writing code, you draw your program as a two-dimensional diagram of nodes connected by wires, and the machine executes the diagram."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 138,
+                                        lineNumber: 145,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -456,7 +458,7 @@ function DocsSite() {
                                                 children: "START THE TUTORIAL"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 145,
+                                                lineNumber: 152,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -465,7 +467,7 @@ function DocsSite() {
                                                 children: "NODE REFERENCE"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 146,
+                                                lineNumber: 153,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -474,19 +476,19 @@ function DocsSite() {
                                                 children: "COMPLETE PROGRAMS"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 147,
+                                                lineNumber: 154,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 144,
+                                        lineNumber: 151,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 135,
+                                lineNumber: 142,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fig"], {
@@ -495,17 +497,17 @@ function DocsSite() {
                                     className: "pd-fig-body",
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(HeroWave, {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 153,
+                                        lineNumber: 160,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                    lineNumber: 152,
+                                    lineNumber: 159,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 151,
+                                lineNumber: 158,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -518,12 +520,12 @@ function DocsSite() {
                                         children: "The POLIAC is two screens. Programs are made in one of them and run in the other."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 159,
+                                        lineNumber: 166,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TabsMap"], {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 163,
+                                        lineNumber: 170,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -531,7 +533,7 @@ function DocsSite() {
                                         children: "The mental model is electricity in a circuit:"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 164,
+                                        lineNumber: 171,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -550,14 +552,14 @@ function DocsSite() {
                                                                 children: "●"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 167,
+                                                                lineNumber: 174,
                                                                 columnNumber: 44
                                                             }, this),
                                                             " NODE"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 167,
+                                                        lineNumber: 174,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -565,13 +567,13 @@ function DocsSite() {
                                                         children: "A component: a constant, an addition, a variable write, a drawing command. There are 16 kinds. That is the entire instruction set."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 168,
+                                                        lineNumber: 175,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 166,
+                                                lineNumber: 173,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -587,14 +589,14 @@ function DocsSite() {
                                                                 children: "⌁"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 171,
+                                                                lineNumber: 178,
                                                                 columnNumber: 44
                                                             }, this),
                                                             " WIRE"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 171,
+                                                        lineNumber: 178,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -602,13 +604,13 @@ function DocsSite() {
                                                         children: "Carries a value from a node's output to another node's input port. One wire per input port."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 172,
+                                                        lineNumber: 179,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 170,
+                                                lineNumber: 177,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -624,14 +626,14 @@ function DocsSite() {
                                                                 children: "◔"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 175,
+                                                                lineNumber: 182,
                                                                 columnNumber: 44
                                                             }, this),
                                                             " TICK"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 175,
+                                                        lineNumber: 182,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -639,13 +641,13 @@ function DocsSite() {
                                                         children: "The unit of execution. Each tick, values flow left to right; nodes fire when their inputs are complete, like bulbs lighting up in sequence."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 176,
+                                                        lineNumber: 183,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 174,
+                                                lineNumber: 181,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -661,14 +663,14 @@ function DocsSite() {
                                                                 children: "▤"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 179,
+                                                                lineNumber: 186,
                                                                 columnNumber: 44
                                                             }, this),
                                                             " STATE"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 179,
+                                                        lineNumber: 186,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -676,19 +678,19 @@ function DocsSite() {
                                                         children: "Variables, memory cells, the screen, the disk. State persists from tick to tick. That persistence turns a circuit into a computer."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 180,
+                                                        lineNumber: 187,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 178,
+                                                lineNumber: 185,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 165,
+                                        lineNumber: 172,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -700,7 +702,7 @@ function DocsSite() {
                                                 children: "RUN"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 184,
+                                                lineNumber: 191,
                                                 columnNumber: 21
                                             }, this),
                                             " and the machine executes exactly one tick, and you can watch the values travel. Press",
@@ -709,20 +711,20 @@ function DocsSite() {
                                                 children: " LOOP"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 186,
+                                                lineNumber: 193,
                                                 columnNumber: 15
                                             }, this),
                                             " and it ticks continuously at the selected speed. That is the whole runtime."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 183,
+                                        lineNumber: 190,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 158,
+                                lineNumber: 165,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -735,7 +737,7 @@ function DocsSite() {
                                         children: "Open the PROGRAM tab. You will build the smallest possible program: two constants flow into an addition, which flows into a print."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 193,
+                                        lineNumber: 200,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -746,7 +748,7 @@ function DocsSite() {
                                                 children: "1"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 199,
+                                                lineNumber: 206,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -757,7 +759,7 @@ function DocsSite() {
                                                         children: "Place the nodes"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 201,
+                                                        lineNumber: 208,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -769,7 +771,7 @@ function DocsSite() {
                                                                 children: "1"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 205,
+                                                                lineNumber: 212,
                                                                 columnNumber: 43
                                                             }, this),
                                                             "values, one ",
@@ -778,26 +780,26 @@ function DocsSite() {
                                                                 children: "+"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 206,
+                                                                lineNumber: 213,
                                                                 columnNumber: 31
                                                             }, this),
                                                             " operator and one PRINT."
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 202,
+                                                        lineNumber: 209,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 200,
+                                                lineNumber: 207,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 198,
+                                        lineNumber: 205,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -808,7 +810,7 @@ function DocsSite() {
                                                 children: "2"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 212,
+                                                lineNumber: 219,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -819,7 +821,7 @@ function DocsSite() {
                                                         children: "Check the constants"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 214,
+                                                        lineNumber: 221,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -827,19 +829,19 @@ function DocsSite() {
                                                         children: "Double-click a value node to open its edit modal. Both default to the int 1, so there is nothing to change yet."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 215,
+                                                        lineNumber: 222,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 213,
+                                                lineNumber: 220,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 211,
+                                        lineNumber: 218,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -850,7 +852,7 @@ function DocsSite() {
                                                 children: "3"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 222,
+                                                lineNumber: 229,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -861,7 +863,7 @@ function DocsSite() {
                                                         children: "Wire it"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 224,
+                                                        lineNumber: 231,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -869,19 +871,19 @@ function DocsSite() {
                                                         children: "Every source node has a small output port circle on its right edge. Press the mouse down on it and drag to the target node. The add operator has two input ports, A on top and B on the bottom."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 225,
+                                                        lineNumber: 232,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 223,
+                                                lineNumber: 230,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 221,
+                                        lineNumber: 228,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -892,7 +894,7 @@ function DocsSite() {
                                                 children: "4"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 234,
+                                                lineNumber: 241,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -903,7 +905,7 @@ function DocsSite() {
                                                         children: "Run"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 236,
+                                                        lineNumber: 243,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -915,7 +917,7 @@ function DocsSite() {
                                                                 children: "RUN"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 238,
+                                                                lineNumber: 245,
                                                                 columnNumber: 25
                                                             }, this),
                                                             " (or",
@@ -924,7 +926,7 @@ function DocsSite() {
                                                                 children: "Ctrl"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 239,
+                                                                lineNumber: 246,
                                                                 columnNumber: 19
                                                             }, this),
                                                             "/",
@@ -933,7 +935,7 @@ function DocsSite() {
                                                                 children: "⌘"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 239,
+                                                                lineNumber: 246,
                                                                 columnNumber: 56
                                                             }, this),
                                                             "+",
@@ -942,26 +944,26 @@ function DocsSite() {
                                                                 children: "Enter"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 240,
+                                                                lineNumber: 247,
                                                                 columnNumber: 20
                                                             }, this),
                                                             "). The wires light up, the add fires, and the OUTPUT strip prints 2."
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 237,
+                                                        lineNumber: 244,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 235,
+                                                lineNumber: 242,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 233,
+                                        lineNumber: 240,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$runner$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Runner"], {
@@ -971,7 +973,7 @@ function DocsSite() {
                                         note: "press RUN: one tick"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 245,
+                                        lineNumber: 252,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -982,7 +984,7 @@ function DocsSite() {
                                                 children: "TRY IT"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 247,
+                                                lineNumber: 254,
                                                 columnNumber: 15
                                             }, this),
                                             "Open ",
@@ -990,7 +992,7 @@ function DocsSite() {
                                                 children: "LIBRARY"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 248,
+                                                lineNumber: 255,
                                                 columnNumber: 20
                                             }, this),
                                             " in the top bar and select",
@@ -998,7 +1000,7 @@ function DocsSite() {
                                                 children: " 1+1"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 249,
+                                                lineNumber: 256,
                                                 columnNumber: 15
                                             }, this),
                                             " from GETTING STARTED. That loads the same program from the machine's native ",
@@ -1007,14 +1009,14 @@ function DocsSite() {
                                                 children: ".pol"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 250,
+                                                lineNumber: 257,
                                                 columnNumber: 54
                                             }, this),
                                             " file format. The program you just built by hand is a real stored file."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 246,
+                                        lineNumber: 253,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1025,19 +1027,19 @@ function DocsSite() {
                                                 children: "sources feed compute, compute feeds sinks."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 256,
+                                                lineNumber: 263,
                                                 columnNumber: 41
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 253,
+                                        lineNumber: 260,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 192,
+                                lineNumber: 199,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -1050,7 +1052,7 @@ function DocsSite() {
                                         children: "Nodes"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 263,
+                                        lineNumber: 270,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1058,12 +1060,12 @@ function DocsSite() {
                                         children: "A node has four properties:"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 264,
+                                        lineNumber: 271,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Anatomy"], {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 265,
+                                        lineNumber: 272,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -1071,7 +1073,7 @@ function DocsSite() {
                                         children: "Ports"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 267,
+                                        lineNumber: 274,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1083,7 +1085,7 @@ function DocsSite() {
                                                 children: "A"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 270,
+                                                lineNumber: 277,
                                                 columnNumber: 37
                                             }, this),
                                             ",",
@@ -1092,7 +1094,7 @@ function DocsSite() {
                                                 children: "B"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 271,
+                                                lineNumber: 278,
                                                 columnNumber: 15
                                             }, this),
                                             ", ",
@@ -1101,7 +1103,7 @@ function DocsSite() {
                                                 children: "C"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 271,
+                                                lineNumber: 278,
                                                 columnNumber: 51
                                             }, this),
                                             ",",
@@ -1110,7 +1112,7 @@ function DocsSite() {
                                                 children: "in"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 272,
+                                                lineNumber: 279,
                                                 columnNumber: 15
                                             }, this),
                                             " (inputs) plus the single unnamed output on the right edge. What each port means depends on the node kind: the add operator uses A = left operand and B = right operand, while the ",
@@ -1119,19 +1121,19 @@ function DocsSite() {
                                                 children: "if"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 275,
+                                                lineNumber: 282,
                                                 columnNumber: 40
                                             }, this),
                                             " node uses in = condition, A = then-value, B = else-value."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 268,
+                                        lineNumber: 275,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["WireRules"], {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 278,
+                                        lineNumber: 285,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -1139,7 +1141,7 @@ function DocsSite() {
                                         children: "Ticks"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 280,
+                                        lineNumber: 287,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1147,7 +1149,7 @@ function DocsSite() {
                                         children: "One tick, in order:"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 281,
+                                        lineNumber: 288,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1158,7 +1160,7 @@ function DocsSite() {
                                                 children: "1"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 283,
+                                                lineNumber: 290,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1169,54 +1171,12 @@ function DocsSite() {
                                                         children: "Seed"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 285,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "pd-step-d",
-                                                        children: "Every source node produces its value: constants as configured, reads and inputs from the machine's state and hardware at tick start."
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 286,
-                                                        columnNumber: 17
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 284,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 282,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "pd-step",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "pd-step-n",
-                                                children: "2"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 290,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "pd-step-b",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "pd-step-t",
-                                                        children: "Propagate"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 292,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-d",
-                                                        children: "Values travel wire by wire. Each node fires the moment all of its required inputs have arrived, and emits its result or effect."
+                                                        children: "Every source node produces its value: constants as configured, reads and inputs from the machine's state and hardware at tick start."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 293,
@@ -1239,7 +1199,7 @@ function DocsSite() {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "pd-step-n",
-                                                children: "3"
+                                                children: "2"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                 lineNumber: 297,
@@ -1250,7 +1210,7 @@ function DocsSite() {
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-t",
-                                                        children: "Commit"
+                                                        children: "Propagate"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 299,
@@ -1258,7 +1218,7 @@ function DocsSite() {
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-d",
-                                                        children: "When the wave settles, state changes (variable writes, memory stores, screen drawing, disk writes) are committed, and the tick ends."
+                                                        children: "Values travel wire by wire. Each node fires the moment all of its required inputs have arrived, and emits its result or effect."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 300,
@@ -1276,9 +1236,51 @@ function DocsSite() {
                                         lineNumber: 296,
                                         columnNumber: 13
                                     }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TickStepper"], {}, void 0, false, {
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "pd-step",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "pd-step-n",
+                                                children: "3"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                lineNumber: 304,
+                                                columnNumber: 15
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "pd-step-b",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "pd-step-t",
+                                                        children: "Commit"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                        lineNumber: 306,
+                                                        columnNumber: 17
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "pd-step-d",
+                                                        children: "When the wave settles, state changes (variable writes, memory stores, screen drawing, disk writes) are committed, and the tick ends."
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                        lineNumber: 307,
+                                                        columnNumber: 17
+                                                    }, this)
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                lineNumber: 305,
+                                                columnNumber: 15
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                         lineNumber: 303,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TickStepper"], {}, void 0, false, {
+                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                        lineNumber: 310,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1289,7 +1291,7 @@ function DocsSite() {
                                                 children: "RUN"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 305,
+                                                lineNumber: 312,
                                                 columnNumber: 15
                                             }, this),
                                             " executes one tick and animates it. ",
@@ -1298,7 +1300,7 @@ function DocsSite() {
                                                 children: "LOOP"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 306,
+                                                lineNumber: 313,
                                                 columnNumber: 28
                                             }, this),
                                             " ticks continuously. Without state, a program like 1+1 gives the same answer every tick. Programs ",
@@ -1306,14 +1308,14 @@ function DocsSite() {
                                                 children: "with"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 308,
+                                                lineNumber: 315,
                                                 columnNumber: 43
                                             }, this),
                                             " state, like a counter or a clock, do something different each tick. That is where computing begins."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 304,
+                                        lineNumber: 311,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -1321,7 +1323,7 @@ function DocsSite() {
                                         children: "State"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 313,
+                                        lineNumber: 320,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1329,7 +1331,7 @@ function DocsSite() {
                                         children: "The machine owns five kinds of persistent state:"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 314,
+                                        lineNumber: 321,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1344,39 +1346,39 @@ function DocsSite() {
                                                                 children: "state"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 317,
+                                                                lineNumber: 324,
                                                                 columnNumber: 28
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                 children: "written by"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 317,
+                                                                lineNumber: 324,
                                                                 columnNumber: 42
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                 children: "read by"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 317,
+                                                                lineNumber: 324,
                                                                 columnNumber: 61
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                 children: "survives"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 317,
+                                                                lineNumber: 324,
                                                                 columnNumber: 77
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 317,
+                                                        lineNumber: 324,
                                                         columnNumber: 24
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 317,
+                                                    lineNumber: 324,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -1389,14 +1391,14 @@ function DocsSite() {
                                                                             children: "variables"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 319,
+                                                                            lineNumber: 326,
                                                                             columnNumber: 27
                                                                         }, this),
                                                                         " (named)"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 319,
+                                                                    lineNumber: 326,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1406,7 +1408,7 @@ function DocsSite() {
                                                                             children: "write"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 319,
+                                                                            lineNumber: 326,
                                                                             columnNumber: 70
                                                                         }, this),
                                                                         ", ",
@@ -1415,14 +1417,14 @@ function DocsSite() {
                                                                             children: "store"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 319,
+                                                                            lineNumber: 326,
                                                                             columnNumber: 110
                                                                         }, this),
                                                                         " (string address)"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 319,
+                                                                    lineNumber: 326,
                                                                     columnNumber: 66
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1432,7 +1434,7 @@ function DocsSite() {
                                                                             children: "read"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 319,
+                                                                            lineNumber: 326,
                                                                             columnNumber: 174
                                                                         }, this),
                                                                         ", ",
@@ -1441,27 +1443,27 @@ function DocsSite() {
                                                                             children: "load"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 319,
+                                                                            lineNumber: 326,
                                                                             columnNumber: 213
                                                                         }, this),
                                                                         " (string address)"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 319,
+                                                                    lineNumber: 326,
                                                                     columnNumber: 170
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "ticks, edits, program swaps; cleared by RESET"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 319,
+                                                                    lineNumber: 326,
                                                                     columnNumber: 272
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 319,
+                                                            lineNumber: 326,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -1472,14 +1474,14 @@ function DocsSite() {
                                                                             children: "memory cells"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 320,
+                                                                            lineNumber: 327,
                                                                             columnNumber: 27
                                                                         }, this),
                                                                         " (numbered 0, 1, 2…)"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 320,
+                                                                    lineNumber: 327,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1489,14 +1491,14 @@ function DocsSite() {
                                                                             children: "store"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 320,
+                                                                            lineNumber: 327,
                                                                             columnNumber: 85
                                                                         }, this),
                                                                         " (int address)"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 320,
+                                                                    lineNumber: 327,
                                                                     columnNumber: 81
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1506,27 +1508,27 @@ function DocsSite() {
                                                                             children: "load"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 320,
+                                                                            lineNumber: 327,
                                                                             columnNumber: 146
                                                                         }, this),
                                                                         " (int address)"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 320,
+                                                                    lineNumber: 327,
                                                                     columnNumber: 142
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "same as variables"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 320,
+                                                                    lineNumber: 327,
                                                                     columnNumber: 202
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 320,
+                                                            lineNumber: 327,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -1537,14 +1539,14 @@ function DocsSite() {
                                                                             children: "display registers"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 321,
+                                                                            lineNumber: 328,
                                                                             columnNumber: 27
                                                                         }, this),
                                                                         " (named)"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 321,
+                                                                    lineNumber: 328,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1553,32 +1555,32 @@ function DocsSite() {
                                                                         children: "display"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 321,
+                                                                        lineNumber: 328,
                                                                         columnNumber: 78
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 321,
+                                                                    lineNumber: 328,
                                                                     columnNumber: 74
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "the STAGE readout"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 321,
+                                                                    lineNumber: 328,
                                                                     columnNumber: 123
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "ticks; cleared by RESET"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 321,
+                                                                    lineNumber: 328,
                                                                     columnNumber: 149
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 321,
+                                                            lineNumber: 328,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -1589,14 +1591,14 @@ function DocsSite() {
                                                                             children: "the screen"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 322,
+                                                                            lineNumber: 329,
                                                                             columnNumber: 27
                                                                         }, this),
                                                                         " (64×64 pixels)"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 322,
+                                                                    lineNumber: 329,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1605,32 +1607,32 @@ function DocsSite() {
                                                                         children: "gfx"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 322,
+                                                                        lineNumber: 329,
                                                                         columnNumber: 78
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 322,
+                                                                    lineNumber: 329,
                                                                     columnNumber: 74
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "the COMPUTER tab"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 322,
+                                                                    lineNumber: 329,
                                                                     columnNumber: 119
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "ticks; cleared by RESET"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 322,
+                                                                    lineNumber: 329,
                                                                     columnNumber: 144
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 322,
+                                                            lineNumber: 329,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -1641,14 +1643,14 @@ function DocsSite() {
                                                                             children: "the disk"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 323,
+                                                                            lineNumber: 330,
                                                                             columnNumber: 27
                                                                         }, this),
                                                                         " (files and folders)"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 323,
+                                                                    lineNumber: 330,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1658,14 +1660,14 @@ function DocsSite() {
                                                                             children: "file"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 323,
+                                                                            lineNumber: 330,
                                                                             columnNumber: 81
                                                                         }, this),
                                                                         " write/mkdir/…"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 323,
+                                                                    lineNumber: 330,
                                                                     columnNumber: 77
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1675,44 +1677,44 @@ function DocsSite() {
                                                                             children: "file"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 323,
+                                                                            lineNumber: 330,
                                                                             columnNumber: 141
                                                                         }, this),
                                                                         " read/list/…"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 323,
+                                                                    lineNumber: 330,
                                                                     columnNumber: 137
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "everything except a page reload. Even RESET keeps it"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 323,
+                                                                    lineNumber: 330,
                                                                     columnNumber: 195
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 323,
+                                                            lineNumber: 330,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 318,
+                                                    lineNumber: 325,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 316,
+                                            lineNumber: 323,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 315,
+                                        lineNumber: 322,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1723,7 +1725,7 @@ function DocsSite() {
                                                 children: "RESET IS A REBOOT"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 328,
+                                                lineNumber: 335,
                                                 columnNumber: 15
                                             }, this),
                                             "RESET clears variables, memory, the screen and the clock, and re-arms your program from its entry point. The disk is",
@@ -1731,20 +1733,20 @@ function DocsSite() {
                                                 children: " not"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 331,
+                                                lineNumber: 338,
                                                 columnNumber: 15
                                             }, this),
                                             " formatted by a reboot."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 327,
+                                        lineNumber: 334,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 262,
+                                lineNumber: 269,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -1757,12 +1759,12 @@ function DocsSite() {
                                         children: "The PROGRAM tab, element by element."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 337,
+                                        lineNumber: 344,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["EditorMap"], {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 338,
+                                        lineNumber: 345,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -1770,7 +1772,7 @@ function DocsSite() {
                                         children: "Editing"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 339,
+                                        lineNumber: 346,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1780,14 +1782,14 @@ function DocsSite() {
                                                 children: "Double-click a node"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 340,
+                                                lineNumber: 347,
                                                 columnNumber: 36
                                             }, this),
                                             " to edit it: the value of a constant, the name of a variable or channel, the op of an operator, file or gfx node, the type of a value."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 340,
+                                        lineNumber: 347,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1797,7 +1799,7 @@ function DocsSite() {
                                                 children: "Select"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 341,
+                                                lineNumber: 348,
                                                 columnNumber: 36
                                             }, this),
                                             " a node or a wire by clicking it. ",
@@ -1806,7 +1808,7 @@ function DocsSite() {
                                                 children: "Delete"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 341,
+                                                lineNumber: 348,
                                                 columnNumber: 93
                                             }, this),
                                             " or ",
@@ -1815,7 +1817,7 @@ function DocsSite() {
                                                 children: "Backspace"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 341,
+                                                lineNumber: 348,
                                                 columnNumber: 135
                                             }, this),
                                             " removes it. Deleting a node removes its wires too. ",
@@ -1824,14 +1826,14 @@ function DocsSite() {
                                                 children: "Esc"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 341,
+                                                lineNumber: 348,
                                                 columnNumber: 228
                                             }, this),
                                             " deselects."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 341,
+                                        lineNumber: 348,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1842,7 +1844,7 @@ function DocsSite() {
                                                 children: "Ctrl"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 342,
+                                                lineNumber: 349,
                                                 columnNumber: 36
                                             }, this),
                                             "/",
@@ -1851,7 +1853,7 @@ function DocsSite() {
                                                 children: "⌘"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 342,
+                                                lineNumber: 349,
                                                 columnNumber: 73
                                             }, this),
                                             " + ",
@@ -1860,14 +1862,14 @@ function DocsSite() {
                                                 children: "Enter"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 342,
+                                                lineNumber: 349,
                                                 columnNumber: 109
                                             }, this),
                                             " runs one tick from the keyboard."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 342,
+                                        lineNumber: 349,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1878,14 +1880,14 @@ function DocsSite() {
                                                 children: "LIVE EDITS"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 344,
+                                                lineNumber: 351,
                                                 columnNumber: 15
                                             }, this),
                                             "While a program is loaded and running, edits are live. The machine keeps its variables, the screen and even its position in the program. You can re-wire a running machine and watch the next tick use the new graph."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 343,
+                                        lineNumber: 350,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1896,20 +1898,20 @@ function DocsSite() {
                                                 children: "The keyboard and mouse feed the machine only while this tab is showing."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 354,
+                                                lineNumber: 361,
                                                 columnNumber: 24
                                             }, this),
                                             " Switch to it to type into your program, switch back to PROGRAM to edit. Your typing can never turn into editor shortcuts, and vice versa."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 350,
+                                        lineNumber: 357,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 336,
+                                lineNumber: 343,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -1922,12 +1924,12 @@ function DocsSite() {
                                         children: "Every wire carries one value. There are exactly four types."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 363,
+                                        lineNumber: 370,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TypePlay"], {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 366,
+                                        lineNumber: 373,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1942,39 +1944,39 @@ function DocsSite() {
                                                                 children: "type"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 369,
+                                                                lineNumber: 376,
                                                                 columnNumber: 28
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                 children: "example"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 369,
+                                                                lineNumber: 376,
                                                                 columnNumber: 41
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                 children: "the circle"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 369,
+                                                                lineNumber: 376,
                                                                 columnNumber: 57
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                 children: "color"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 369,
+                                                                lineNumber: 376,
                                                                 columnNumber: 76
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 369,
+                                                        lineNumber: 376,
                                                         columnNumber: 24
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 369,
+                                                    lineNumber: 376,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -1986,12 +1988,12 @@ function DocsSite() {
                                                                         children: "int"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 371,
+                                                                        lineNumber: 378,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 371,
+                                                                    lineNumber: 378,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2001,7 +2003,7 @@ function DocsSite() {
                                                                             children: "3"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 371,
+                                                                            lineNumber: 378,
                                                                             columnNumber: 56
                                                                         }, this),
                                                                         ", ",
@@ -2010,7 +2012,7 @@ function DocsSite() {
                                                                             children: "0"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 371,
+                                                                            lineNumber: 378,
                                                                             columnNumber: 92
                                                                         }, this),
                                                                         ", ",
@@ -2019,20 +2021,20 @@ function DocsSite() {
                                                                             children: "-17"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 371,
+                                                                            lineNumber: 378,
                                                                             columnNumber: 128
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 371,
+                                                                    lineNumber: 378,
                                                                     columnNumber: 52
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "diameter grows with magnitude, logarithmically"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 371,
+                                                                    lineNumber: 378,
                                                                     columnNumber: 169
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2044,20 +2046,20 @@ function DocsSite() {
                                                                             children: "●"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 371,
+                                                                            lineNumber: 378,
                                                                             columnNumber: 228
                                                                         }, this),
                                                                         " green"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 371,
+                                                                    lineNumber: 378,
                                                                     columnNumber: 224
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 371,
+                                                            lineNumber: 378,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -2067,12 +2069,12 @@ function DocsSite() {
                                                                         children: "number"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 372,
+                                                                        lineNumber: 379,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 372,
+                                                                    lineNumber: 379,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2082,7 +2084,7 @@ function DocsSite() {
                                                                             children: "3.14"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 372,
+                                                                            lineNumber: 379,
                                                                             columnNumber: 59
                                                                         }, this),
                                                                         ", ",
@@ -2091,20 +2093,20 @@ function DocsSite() {
                                                                             children: "-0.5"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 372,
+                                                                            lineNumber: 379,
                                                                             columnNumber: 98
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 372,
+                                                                    lineNumber: 379,
                                                                     columnNumber: 55
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "same sizing rule"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 372,
+                                                                    lineNumber: 379,
                                                                     columnNumber: 140
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2116,20 +2118,20 @@ function DocsSite() {
                                                                             children: "●"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 372,
+                                                                            lineNumber: 379,
                                                                             columnNumber: 169
                                                                         }, this),
                                                                         " blue"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 372,
+                                                                    lineNumber: 379,
                                                                     columnNumber: 165
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 372,
+                                                            lineNumber: 379,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -2139,12 +2141,12 @@ function DocsSite() {
                                                                         children: "string"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 373,
+                                                                        lineNumber: 380,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 373,
+                                                                    lineNumber: 380,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2153,19 +2155,19 @@ function DocsSite() {
                                                                         children: '"HELLO"'
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 373,
+                                                                        lineNumber: 380,
                                                                         columnNumber: 59
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 373,
+                                                                    lineNumber: 380,
                                                                     columnNumber: 55
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "fixed size"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 373,
+                                                                    lineNumber: 380,
                                                                     columnNumber: 114
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2177,20 +2179,20 @@ function DocsSite() {
                                                                             children: "●"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 373,
+                                                                            lineNumber: 380,
                                                                             columnNumber: 137
                                                                         }, this),
                                                                         " orange"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 373,
+                                                                    lineNumber: 380,
                                                                     columnNumber: 133
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 373,
+                                                            lineNumber: 380,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -2200,12 +2202,12 @@ function DocsSite() {
                                                                         children: "list"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 374,
+                                                                        lineNumber: 381,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 374,
+                                                                    lineNumber: 381,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2214,19 +2216,19 @@ function DocsSite() {
                                                                         children: '[1, "a", [2]]'
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 374,
+                                                                        lineNumber: 381,
                                                                         columnNumber: 57
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 374,
+                                                                    lineNumber: 381,
                                                                     columnNumber: 53
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "fixed size"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 374,
+                                                                    lineNumber: 381,
                                                                     columnNumber: 118
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2238,37 +2240,37 @@ function DocsSite() {
                                                                             children: "●"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 374,
+                                                                            lineNumber: 381,
                                                                             columnNumber: 141
                                                                         }, this),
                                                                         " purple"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 374,
+                                                                    lineNumber: 381,
                                                                     columnNumber: 137
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 374,
+                                                            lineNumber: 381,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 370,
+                                                    lineNumber: 377,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 368,
+                                            lineNumber: 375,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 367,
+                                        lineNumber: 374,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2276,7 +2278,7 @@ function DocsSite() {
                                         children: "Lists are true recursive values: a list can hold any values, including lists. Printed form: strings appear quoted, lists in brackets, numbers are shown rounded to 4 decimals in the console."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 378,
+                                        lineNumber: 385,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -2284,7 +2286,7 @@ function DocsSite() {
                                         children: "Typing rules you will actually meet"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 383,
+                                        lineNumber: 390,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2294,14 +2296,14 @@ function DocsSite() {
                                                 children: "int is the workhorse."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 384,
+                                                lineNumber: 391,
                                                 columnNumber: 36
                                             }, this),
                                             " Counters, coordinates, memory addresses and key states are all ints."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 384,
+                                        lineNumber: 391,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2311,7 +2313,7 @@ function DocsSite() {
                                                 children: "int + int stays int"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 385,
+                                                lineNumber: 392,
                                                 columnNumber: 36
                                             }, this),
                                             " (and likewise sub and multiply). If either operand is a number, the result is a number. ",
@@ -2320,7 +2322,7 @@ function DocsSite() {
                                                 children: "divide"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 385,
+                                                lineNumber: 392,
                                                 columnNumber: 161
                                             }, this),
                                             " returns an int only when both operands are ints and the division is exact: ",
@@ -2329,7 +2331,7 @@ function DocsSite() {
                                                 children: "6 / 2"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 385,
+                                                lineNumber: 392,
                                                 columnNumber: 276
                                             }, this),
                                             " is the int 3, ",
@@ -2338,14 +2340,14 @@ function DocsSite() {
                                                 children: "5 / 2"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 385,
+                                                lineNumber: 392,
                                                 columnNumber: 329
                                             }, this),
                                             " is the number 2.5."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 385,
+                                        lineNumber: 392,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2355,14 +2357,14 @@ function DocsSite() {
                                                 children: "Comparisons always return int"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 386,
+                                                lineNumber: 393,
                                                 columnNumber: 36
                                             }, this),
                                             " 1 or 0. There is no separate boolean type. In the machine's logic, 0 is false and anything else is true."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 386,
+                                        lineNumber: 393,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2373,7 +2375,7 @@ function DocsSite() {
                                                 children: "add"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 387,
+                                                lineNumber: 394,
                                                 columnNumber: 36
                                             }, this),
                                             " has two friendly extras: ",
@@ -2381,7 +2383,7 @@ function DocsSite() {
                                                 children: "string + string"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 387,
+                                                lineNumber: 394,
                                                 columnNumber: 98
                                             }, this),
                                             " concatenates (",
@@ -2390,7 +2392,7 @@ function DocsSite() {
                                                 children: '"AB" + "CD" = "ABCD"'
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 387,
+                                                lineNumber: 394,
                                                 columnNumber: 145
                                             }, this),
                                             "), and ",
@@ -2398,14 +2400,14 @@ function DocsSite() {
                                                 children: "list + list"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 387,
+                                                lineNumber: 394,
                                                 columnNumber: 235
                                             }, this),
                                             " concatenates. All other operators demand numbers."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 387,
+                                        lineNumber: 394,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2415,7 +2417,7 @@ function DocsSite() {
                                                 children: "There is no implicit conversion."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 388,
+                                                lineNumber: 395,
                                                 columnNumber: 36
                                             }, this),
                                             " ",
@@ -2424,7 +2426,7 @@ function DocsSite() {
                                                 children: '"3" + 4'
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 388,
+                                                lineNumber: 395,
                                                 columnNumber: 86
                                             }, this),
                                             " is a type error, not ",
@@ -2433,14 +2435,14 @@ function DocsSite() {
                                                 children: '"34"'
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 388,
+                                                lineNumber: 395,
                                                 columnNumber: 158
                                             }, this),
                                             " and not 7."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 388,
+                                        lineNumber: 395,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2452,7 +2454,7 @@ function DocsSite() {
                                                 children: "value"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 390,
+                                                lineNumber: 397,
                                                 columnNumber: 29
                                             }, this),
                                             " nodes: double-click to pick the type and edit the value. The size of a value circle is data, not decoration: at a glance you can see",
@@ -2460,20 +2462,20 @@ function DocsSite() {
                                                 children: " that"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 393,
+                                                lineNumber: 400,
                                                 columnNumber: 15
                                             }, this),
                                             " a wire carries a big number, though not its exact value."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 389,
+                                        lineNumber: 396,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 362,
+                                lineNumber: 369,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -2490,7 +2492,7 @@ function DocsSite() {
                                                 children: "A"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 402,
+                                                lineNumber: 409,
                                                 columnNumber: 30
                                             }, this),
                                             ",",
@@ -2499,7 +2501,7 @@ function DocsSite() {
                                                 children: "B"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 403,
+                                                lineNumber: 410,
                                                 columnNumber: 15
                                             }, this),
                                             ", ",
@@ -2508,7 +2510,7 @@ function DocsSite() {
                                                 children: "C"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 403,
+                                                lineNumber: 410,
                                                 columnNumber: 51
                                             }, this),
                                             ",",
@@ -2517,7 +2519,7 @@ function DocsSite() {
                                                 children: "in"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 404,
+                                                lineNumber: 411,
                                                 columnNumber: 15
                                             }, this),
                                             " are input ports;",
@@ -2526,19 +2528,19 @@ function DocsSite() {
                                                 children: " out"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 405,
+                                                lineNumber: 412,
                                                 columnNumber: 15
                                             }, this),
                                             " is the single output on the node's right edge."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 400,
+                                        lineNumber: 407,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["NodeGallery"], {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 408,
+                                        lineNumber: 415,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -2546,7 +2548,7 @@ function DocsSite() {
                                         children: "The operator shapes"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 410,
+                                        lineNumber: 417,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2554,12 +2556,12 @@ function DocsSite() {
                                         children: "The operator node is a polygon whose shape encodes the operation: squares add and subtract, the pentagon multiplies, the star divides, triangles compare."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 411,
+                                        lineNumber: 418,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["OpsRow"], {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 416,
+                                        lineNumber: 423,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2574,32 +2576,32 @@ function DocsSite() {
                                                                 children: "op"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 419,
+                                                                lineNumber: 426,
                                                                 columnNumber: 28
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                 children: "behavior"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 419,
+                                                                lineNumber: 426,
                                                                 columnNumber: 39
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                 children: "int typing"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 419,
+                                                                lineNumber: 426,
                                                                 columnNumber: 56
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 419,
+                                                        lineNumber: 426,
                                                         columnNumber: 24
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 419,
+                                                    lineNumber: 426,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -2612,32 +2614,32 @@ function DocsSite() {
                                                                         children: "add"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 421,
+                                                                        lineNumber: 428,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 421,
+                                                                    lineNumber: 428,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "sum; string + string concatenates; list + list concatenates"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 421,
+                                                                    lineNumber: 428,
                                                                     columnNumber: 68
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "int+int stays int"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 421,
+                                                                    lineNumber: 428,
                                                                     columnNumber: 136
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 421,
+                                                            lineNumber: 428,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -2648,32 +2650,32 @@ function DocsSite() {
                                                                         children: "sub"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 422,
+                                                                        lineNumber: 429,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 422,
+                                                                    lineNumber: 429,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "difference (numbers only)"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 422,
+                                                                    lineNumber: 429,
                                                                     columnNumber: 68
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "int−int stays int"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 422,
+                                                                    lineNumber: 429,
                                                                     columnNumber: 102
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 422,
+                                                            lineNumber: 429,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -2684,32 +2686,32 @@ function DocsSite() {
                                                                         children: "multiply"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 423,
+                                                                        lineNumber: 430,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 423,
+                                                                    lineNumber: 430,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "product (numbers only)"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 423,
+                                                                    lineNumber: 430,
                                                                     columnNumber: 73
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "int×int stays int"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 423,
+                                                                    lineNumber: 430,
                                                                     columnNumber: 104
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 423,
+                                                            lineNumber: 430,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -2720,12 +2722,12 @@ function DocsSite() {
                                                                         children: "divide"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 424,
+                                                                        lineNumber: 431,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 424,
+                                                                    lineNumber: 431,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2736,27 +2738,27 @@ function DocsSite() {
                                                                             children: "ERROR: DIVIDE BY ZERO"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 424,
+                                                                            lineNumber: 431,
                                                                             columnNumber: 85
                                                                         }, this),
                                                                         " on ÷0"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 424,
+                                                                    lineNumber: 431,
                                                                     columnNumber: 71
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "int only if both int and exact"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 424,
+                                                                    lineNumber: 431,
                                                                     columnNumber: 150
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 424,
+                                                            lineNumber: 431,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -2768,7 +2770,7 @@ function DocsSite() {
                                                                             children: "lt"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 425,
+                                                                            lineNumber: 432,
                                                                             columnNumber: 27
                                                                         }, this),
                                                                         " / ",
@@ -2777,33 +2779,33 @@ function DocsSite() {
                                                                             children: "gt"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 425,
+                                                                            lineNumber: 432,
                                                                             columnNumber: 65
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 425,
+                                                                    lineNumber: 432,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "less-than / greater-than"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 425,
+                                                                    lineNumber: 432,
                                                                     columnNumber: 105
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "always int 1/0"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 425,
+                                                                    lineNumber: 432,
                                                                     columnNumber: 138
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 425,
+                                                            lineNumber: 432,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -2815,7 +2817,7 @@ function DocsSite() {
                                                                             children: "eq"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 426,
+                                                                            lineNumber: 433,
                                                                             columnNumber: 27
                                                                         }, this),
                                                                         " / ",
@@ -2824,50 +2826,50 @@ function DocsSite() {
                                                                             children: "neq"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 426,
+                                                                            lineNumber: 433,
                                                                             columnNumber: 65
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 426,
+                                                                    lineNumber: 433,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "equal / not-equal (numeric compare)"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 426,
+                                                                    lineNumber: 433,
                                                                     columnNumber: 106
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "always int 1/0"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 426,
+                                                                    lineNumber: 433,
                                                                     columnNumber: 150
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 426,
+                                                            lineNumber: 433,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 420,
+                                                    lineNumber: 427,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 418,
+                                            lineNumber: 425,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 417,
+                                        lineNumber: 424,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -2875,12 +2877,12 @@ function DocsSite() {
                                         children: "The gfx commands"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 431,
+                                        lineNumber: 438,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["GfxOpCards"], {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 432,
+                                        lineNumber: 439,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -2888,12 +2890,12 @@ function DocsSite() {
                                         children: "The file operations"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 433,
+                                        lineNumber: 440,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FileOpCards"], {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 434,
+                                        lineNumber: 441,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2904,7 +2906,7 @@ function DocsSite() {
                                                 children: "is"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 437,
+                                                lineNumber: 444,
                                                 columnNumber: 42
                                             }, this),
                                             " the point. Jump and jumpif steer execution instead of moving values, and are documented as a subsystem in ",
@@ -2913,20 +2915,20 @@ function DocsSite() {
                                                 children: "§8"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 439,
+                                                lineNumber: 446,
                                                 columnNumber: 28
                                             }, this),
                                             "."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 435,
+                                        lineNumber: 442,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 399,
+                                lineNumber: 406,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -2939,12 +2941,12 @@ function DocsSite() {
                                         children: "The machine has exactly one state space, addressed two ways: a string names a variable, a non-negative int addresses a memory cell."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 445,
+                                        lineNumber: 452,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["StateDoors"], {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 450,
+                                        lineNumber: 457,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2956,7 +2958,7 @@ function DocsSite() {
                                                 children: "read"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 452,
+                                                lineNumber: 459,
                                                 columnNumber: 19
                                             }, this),
                                             "/",
@@ -2965,7 +2967,7 @@ function DocsSite() {
                                                 children: "write"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 452,
+                                                lineNumber: 459,
                                                 columnNumber: 57
                                             }, this),
                                             ' when you know the name at build time, like "the player\'s x position". Use ',
@@ -2974,7 +2976,7 @@ function DocsSite() {
                                                 children: "load"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 454,
+                                                lineNumber: 461,
                                                 columnNumber: 35
                                             }, this),
                                             "/",
@@ -2983,14 +2985,14 @@ function DocsSite() {
                                                 children: "store"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 454,
+                                                lineNumber: 461,
                                                 columnNumber: 73
                                             }, this),
                                             " when the address is data, for example walking memory like an array. The address on A is an ordinary value: build it with arithmetic, store it in a variable, or take it from a list. This one pattern, an integer index feeding load, is the array:"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 451,
+                                        lineNumber: 458,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fig"], {
@@ -3004,17 +3006,17 @@ function DocsSite() {
                                                 portLabels: true
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 462,
+                                                lineNumber: 469,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 461,
+                                            lineNumber: 468,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 460,
+                                        lineNumber: 467,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -3022,7 +3024,7 @@ function DocsSite() {
                                         children: "Three rules govern all four nodes"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 465,
+                                        lineNumber: 472,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3033,7 +3035,7 @@ function DocsSite() {
                                                 children: "1"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 467,
+                                                lineNumber: 474,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3044,54 +3046,12 @@ function DocsSite() {
                                                         children: "Reads snapshot at tick start"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 469,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "pd-step-d",
-                                                        children: "read and load see the state as it was when the tick began. Writes from the same tick are invisible to them. This is why the counter pattern works."
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 470,
-                                                        columnNumber: 17
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 468,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 466,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "pd-step",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "pd-step-n",
-                                                children: "2"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 474,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "pd-step-b",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "pd-step-t",
-                                                        children: "Writes commit after the tick"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 476,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-d",
-                                                        children: "write and store land when the wave has settled."
+                                                        children: "read and load see the state as it was when the tick began. Writes from the same tick are invisible to them. This is why the counter pattern works."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 477,
@@ -3114,7 +3074,7 @@ function DocsSite() {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "pd-step-n",
-                                                children: "3"
+                                                children: "2"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                 lineNumber: 481,
@@ -3125,7 +3085,7 @@ function DocsSite() {
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-t",
-                                                        children: "Unwritten reads as int 0"
+                                                        children: "Writes commit after the tick"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 483,
@@ -3133,7 +3093,7 @@ function DocsSite() {
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-d",
-                                                        children: 'No "undefined": a fresh name or cell simply holds 0. Guard with if/gt if 0 could be a real value.'
+                                                        children: "write and store land when the wave has settled."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 484,
@@ -3151,6 +3111,48 @@ function DocsSite() {
                                         lineNumber: 480,
                                         columnNumber: 13
                                     }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "pd-step",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "pd-step-n",
+                                                children: "3"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                lineNumber: 488,
+                                                columnNumber: 15
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "pd-step-b",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "pd-step-t",
+                                                        children: "Unwritten reads as int 0"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                        lineNumber: 490,
+                                                        columnNumber: 17
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "pd-step-d",
+                                                        children: 'No "undefined": a fresh name or cell simply holds 0. Guard with if/gt if 0 could be a real value.'
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                        lineNumber: 491,
+                                                        columnNumber: 17
+                                                    }, this)
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                lineNumber: 489,
+                                                columnNumber: 15
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                        lineNumber: 487,
+                                        columnNumber: 13
+                                    }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         className: "pd-p",
                                         children: [
@@ -3160,20 +3162,20 @@ function DocsSite() {
                                                 children: " display"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 490,
+                                                lineNumber: 497,
                                                 columnNumber: 15
                                             }, this),
                                             " register to see it tick by tick while you LOOP."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 487,
+                                        lineNumber: 494,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 444,
+                                lineNumber: 451,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -3186,7 +3188,7 @@ function DocsSite() {
                                         children: "Programs without any label node are dataflow programs: the whole graph runs, every tick. Add one label and the program becomes a flow program: now it has a location."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 497,
+                                        lineNumber: 504,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3197,7 +3199,7 @@ function DocsSite() {
                                                 children: "1"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 503,
+                                                lineNumber: 510,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3208,54 +3210,12 @@ function DocsSite() {
                                                         children: "Execution begins at the first label"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 505,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "pd-step-d",
-                                                        children: "For predictability, keep the entry label topmost and leftmost."
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 506,
-                                                        columnNumber: 17
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 504,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 502,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "pd-step",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "pd-step-n",
-                                                children: "2"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 510,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "pd-step-b",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "pd-step-t",
-                                                        children: "A label's wires define its region"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 512,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-d",
-                                                        children: "Everything reachable by following wires forward from the label, plus the nodes feeding those. Only the current region executes each tick; everything else is idle. Not broken, just not running."
+                                                        children: "For predictability, keep the entry label topmost and leftmost."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 513,
@@ -3278,7 +3238,7 @@ function DocsSite() {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "pd-step-n",
-                                                children: "3"
+                                                children: "2"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                 lineNumber: 517,
@@ -3289,7 +3249,7 @@ function DocsSite() {
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-t",
-                                                        children: "A jump moves the location"
+                                                        children: "A label's wires define its region"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 519,
@@ -3297,7 +3257,7 @@ function DocsSite() {
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-d",
-                                                        children: "Next tick runs the target label's region."
+                                                        children: "Everything reachable by following wires forward from the label, plus the nodes feeding those. Only the current region executes each tick; everything else is idle. Not broken, just not running."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 520,
@@ -3320,7 +3280,7 @@ function DocsSite() {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "pd-step-n",
-                                                children: "4"
+                                                children: "3"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                 lineNumber: 524,
@@ -3331,7 +3291,7 @@ function DocsSite() {
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-t",
-                                                        children: "A region that ends without jumping halts the program"
+                                                        children: "A jump moves the location"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 526,
@@ -3339,7 +3299,7 @@ function DocsSite() {
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-d",
-                                                        children: 'The location becomes "nowhere". The clock keeps ticking silently; nothing executes until you press RESET, which re-arms from the entry label.'
+                                                        children: "Next tick runs the target label's region."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 527,
@@ -3357,12 +3317,54 @@ function DocsSite() {
                                         lineNumber: 523,
                                         columnNumber: 13
                                     }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "pd-step",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "pd-step-n",
+                                                children: "4"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                lineNumber: 531,
+                                                columnNumber: 15
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "pd-step-b",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "pd-step-t",
+                                                        children: "A region that ends without jumping halts the program"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                        lineNumber: 533,
+                                                        columnNumber: 17
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "pd-step-d",
+                                                        children: 'The location becomes "nowhere". The clock keeps ticking silently; nothing executes until you press RESET, which re-arms from the entry label.'
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                        lineNumber: 534,
+                                                        columnNumber: 17
+                                                    }, this)
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                lineNumber: 532,
+                                                columnNumber: 15
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                        lineNumber: 530,
+                                        columnNumber: 13
+                                    }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
                                         className: "pd-h3",
                                         children: "A while loop, three regions"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 530,
+                                        lineNumber: 537,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3374,7 +3376,7 @@ function DocsSite() {
                                                 children: "x < 5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 533,
+                                                lineNumber: 540,
                                                 columnNumber: 34
                                             }, this),
                                             ", region BODY increments, region END displays. Wires",
@@ -3382,7 +3384,7 @@ function DocsSite() {
                                                 children: " out of a label"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 535,
+                                                lineNumber: 542,
                                                 columnNumber: 15
                                             }, this),
                                             " say what its region does; wires",
@@ -3390,14 +3392,14 @@ function DocsSite() {
                                                 children: " into a jump's A/B"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 536,
+                                                lineNumber: 543,
                                                 columnNumber: 15
                                             }, this),
                                             " merely name a destination."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 531,
+                                        lineNumber: 538,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fig"], {
@@ -3436,17 +3438,17 @@ function DocsSite() {
                                                 ]
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 541,
+                                                lineNumber: 548,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 540,
+                                            lineNumber: 547,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 539,
+                                        lineNumber: 546,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3454,7 +3456,7 @@ function DocsSite() {
                                         children: "Run it below. Watch the LOCATION readout walk START → BODY → START → … One full iteration is two ticks (the test, then the body), until the test fails, the location moves to END, the STAGE shows x = 5, and the program halts."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 553,
+                                        lineNumber: 560,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$runner$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Runner"], {
@@ -3466,7 +3468,7 @@ function DocsSite() {
                                         note: "watch PC walk START → BODY → END, then HALT"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 559,
+                                        lineNumber: 566,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3477,20 +3479,20 @@ function DocsSite() {
                                                 children: "THE LABEL TRICK"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 561,
+                                                lineNumber: 568,
                                                 columnNumber: 15
                                             }, this),
                                             "A label node produces its own name as a string, so the jump-target wire literally comes from the label itself. Jump-target wires do not activate the label's region; they only name it."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 560,
+                                        lineNumber: 567,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 496,
+                                lineNumber: 503,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -3507,19 +3509,19 @@ function DocsSite() {
                                                 children: "DEV:CHANNEL"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 573,
+                                                lineNumber: 580,
                                                 columnNumber: 27
                                             }, this),
                                             "(uppercased for you). Keyboard and mouse feed the machine while the COMPUTER tab is showing; switching away detaches them and held keys release."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 571,
+                                        lineNumber: 578,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ChannelCards"], {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 578,
+                                        lineNumber: 585,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -3527,7 +3529,7 @@ function DocsSite() {
                                         children: "Level vs edge"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 579,
+                                        lineNumber: 586,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3537,7 +3539,7 @@ function DocsSite() {
                                                 children: "Level"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 580,
+                                                lineNumber: 587,
                                                 columnNumber: 36
                                             }, this),
                                             " (",
@@ -3546,7 +3548,7 @@ function DocsSite() {
                                                 children: "KEY:"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 580,
+                                                lineNumber: 587,
                                                 columnNumber: 60
                                             }, this),
                                             ", ",
@@ -3555,7 +3557,7 @@ function DocsSite() {
                                                 children: "MOUSE:L/M/R"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 580,
+                                                lineNumber: 587,
                                                 columnNumber: 99
                                             }, this),
                                             "): is it held ",
@@ -3563,14 +3565,14 @@ function DocsSite() {
                                                 children: "right now"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 580,
+                                                lineNumber: 587,
                                                 columnNumber: 157
                                             }, this),
                                             "? Reads 1 while held, 0 otherwise."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 580,
+                                        lineNumber: 587,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3580,7 +3582,7 @@ function DocsSite() {
                                                 children: "Edge"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 581,
+                                                lineNumber: 588,
                                                 columnNumber: 36
                                             }, this),
                                             " (",
@@ -3589,7 +3591,7 @@ function DocsSite() {
                                                 children: "KEYEV:"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 581,
+                                                lineNumber: 588,
                                                 columnNumber: 59
                                             }, this),
                                             ", ",
@@ -3598,7 +3600,7 @@ function DocsSite() {
                                                 children: "MOUSE:CLK"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 581,
+                                                lineNumber: 588,
                                                 columnNumber: 100
                                             }, this),
                                             "): did it happen ",
@@ -3606,14 +3608,14 @@ function DocsSite() {
                                                 children: "since the previous tick"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 581,
+                                                lineNumber: 588,
                                                 columnNumber: 159
                                             }, this),
                                             "? A key tap is seen exactly once, even between two slow LOOP ticks."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 581,
+                                        lineNumber: 588,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3624,7 +3626,7 @@ function DocsSite() {
                                                 children: "KEYEV:LAST"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 582,
+                                                lineNumber: 589,
                                                 columnNumber: 36
                                             }, this),
                                             " is the typing-friendly read: the ",
@@ -3632,14 +3634,14 @@ function DocsSite() {
                                                 children: "name"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 582,
+                                                lineNumber: 589,
                                                 columnNumber: 113
                                             }, this),
                                             " of the most recently pressed key as a string, empty when none this tick."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 582,
+                                        lineNumber: 589,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -3647,7 +3649,7 @@ function DocsSite() {
                                         children: "The clock"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 583,
+                                        lineNumber: 590,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3662,25 +3664,25 @@ function DocsSite() {
                                                                 children: "channel"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 586,
+                                                                lineNumber: 593,
                                                                 columnNumber: 28
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                 children: "meaning"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 586,
+                                                                lineNumber: 593,
                                                                 columnNumber: 44
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 586,
+                                                        lineNumber: 593,
                                                         columnNumber: 24
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 586,
+                                                    lineNumber: 593,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -3693,25 +3695,25 @@ function DocsSite() {
                                                                         children: "TIME:TICKS"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 588,
+                                                                        lineNumber: 595,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 588,
+                                                                    lineNumber: 595,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "ticks executed before this one (0 on the first)"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 588,
+                                                                    lineNumber: 595,
                                                                     columnNumber: 75
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 588,
+                                                            lineNumber: 595,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -3722,25 +3724,25 @@ function DocsSite() {
                                                                         children: "TIME:MS"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 589,
+                                                                        lineNumber: 596,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 589,
+                                                                    lineNumber: 596,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "whole milliseconds since the machine's clock started"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 589,
+                                                                    lineNumber: 596,
                                                                     columnNumber: 72
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 589,
+                                                            lineNumber: 596,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -3751,25 +3753,25 @@ function DocsSite() {
                                                                         children: "TIME:SEC"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 590,
+                                                                        lineNumber: 597,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 590,
+                                                                    lineNumber: 597,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "seconds since start, fractional. A number"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 590,
+                                                                    lineNumber: 597,
                                                                     columnNumber: 73
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 590,
+                                                            lineNumber: 597,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -3780,42 +3782,42 @@ function DocsSite() {
                                                                         children: "TIME:DT"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 591,
+                                                                        lineNumber: 598,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 591,
+                                                                    lineNumber: 598,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "ms since the previous executed tick. The frame time, exactly what physics programs should multiply by"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 591,
+                                                                    lineNumber: 598,
                                                                     columnNumber: 72
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 591,
+                                                            lineNumber: 598,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 587,
+                                                    lineNumber: 594,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 585,
+                                            lineNumber: 592,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 584,
+                                        lineNumber: 591,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3826,7 +3828,7 @@ function DocsSite() {
                                                 children: "TIME:MS"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 596,
+                                                lineNumber: 603,
                                                 columnNumber: 15
                                             }, this),
                                             " and",
@@ -3835,14 +3837,14 @@ function DocsSite() {
                                                 children: " SEC"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 597,
+                                                lineNumber: 604,
                                                 columnNumber: 15
                                             }, this),
                                             " restart from zero at RESET. Try a typewriter: KEYEV:LAST printed and displayed every tick. Tap the keys below, then RUN."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 595,
+                                        lineNumber: 602,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$runner$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Runner"], {
@@ -3854,7 +3856,7 @@ function DocsSite() {
                                         note: "tap keys, then RUN (edge: one press, one print)"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 601,
+                                        lineNumber: 608,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3865,20 +3867,20 @@ function DocsSite() {
                                                 children: "LENIENT READS"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 610,
+                                                lineNumber: 617,
                                                 columnNumber: 15
                                             }, this),
                                             "An unknown device or channel reads int 0. Input hardware never errors, it just has nothing to say. A typo'd channel name is therefore silent: double-check names when an input seems dead."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 609,
+                                        lineNumber: 616,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 570,
+                                lineNumber: 577,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -3891,12 +3893,12 @@ function DocsSite() {
                                         children: "The machine's display is a 64×64 pixel canvas, each pixel one of 16 fixed colors. Pixels are addressed (0,0) top-left to (63,63) bottom-right, integers only. Out-of-range coordinates are clipped silently: drawing half off-screen draws the visible half."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 619,
+                                        lineNumber: 626,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PaletteGrid"], {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 625,
+                                        lineNumber: 632,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3908,7 +3910,7 @@ function DocsSite() {
                                                 children: "gfx"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 627,
+                                                lineNumber: 634,
                                                 columnNumber: 40
                                             }, this),
                                             " ",
@@ -3916,7 +3918,7 @@ function DocsSite() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 626,
+                                        lineNumber: 633,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -3924,7 +3926,7 @@ function DocsSite() {
                                         children: "The pen model"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 632,
+                                        lineNumber: 639,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3936,19 +3938,19 @@ function DocsSite() {
                                                 children: " pen"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 636,
+                                                lineNumber: 643,
                                                 columnNumber: 15
                                             }, this),
                                             " command. The pen change takes effect for commands emitted after it, even within the same tick."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 633,
+                                        lineNumber: 640,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PenDemo"], {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 640,
+                                        lineNumber: 647,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -3956,7 +3958,7 @@ function DocsSite() {
                                         children: "Sample scenes"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 641,
+                                        lineNumber: 648,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3967,7 +3969,7 @@ function DocsSite() {
                                                 label: "circle, rect, line, px"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 643,
+                                                lineNumber: 650,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ScreenFrame"], {
@@ -3975,7 +3977,7 @@ function DocsSite() {
                                                 label: "text: 5×7 font, 6 px advance"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 644,
+                                                lineNumber: 651,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ScreenFrame"], {
@@ -3983,13 +3985,13 @@ function DocsSite() {
                                                 label: "circles as a trail"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 645,
+                                                lineNumber: 652,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 642,
+                                        lineNumber: 649,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4000,20 +4002,20 @@ function DocsSite() {
                                                 children: "PERSISTENCE"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 648,
+                                                lineNumber: 655,
                                                 columnNumber: 15
                                             }, this),
                                             "The screen persists between ticks: draw once and the picture stays until another command changes it. RESET clears to black and restores the default pen."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 647,
+                                        lineNumber: 654,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 618,
+                                lineNumber: 625,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -4030,14 +4032,14 @@ function DocsSite() {
                                                 children: "xy"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 658,
+                                                lineNumber: 665,
                                                 columnNumber: 19
                                             }, this),
                                             " node (A = x, B = y, both numeric) moves the machine's plotter: a pen whose position persists across ticks. The COMPUTER tab draws the trail of positions: connect a sequence of points and you have drawn a curve, driven by your program."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 657,
+                                        lineNumber: 664,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4048,7 +4050,7 @@ function DocsSite() {
                                                 children: "is"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 666,
+                                                lineNumber: 673,
                                                 columnNumber: 40
                                             }, this),
                                             " the game.",
@@ -4057,7 +4059,7 @@ function DocsSite() {
                                                 children: " KEY:RIGHT"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 667,
+                                                lineNumber: 674,
                                                 columnNumber: 15
                                             }, this),
                                             " is a level read (1 while held, 0 otherwise), so ",
@@ -4066,14 +4068,14 @@ function DocsSite() {
                                                 children: "x + KEY:RIGHT"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 668,
+                                                lineNumber: 675,
                                                 columnNumber: 44
                                             }, this),
                                             ' means "x, plus one while the key is down".'
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 664,
+                                        lineNumber: 671,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$runner$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Runner"], {
@@ -4091,7 +4093,7 @@ function DocsSite() {
                                         note: "hold a key, press LOOP ×12"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 672,
+                                        lineNumber: 679,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4099,13 +4101,13 @@ function DocsSite() {
                                         children: "Like a display register, the plotter sees x at tick start: the trail runs one tick behind the committed variable. RESET parks the plotter."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 681,
+                                        lineNumber: 688,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 656,
+                                lineNumber: 663,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -4118,7 +4120,7 @@ function DocsSite() {
                                         children: "The machine's storage is a virtual disk: a tree of directories and files living in the machine's memory. It never touches your real computer's filesystem."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 690,
+                                        lineNumber: 697,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -4126,7 +4128,7 @@ function DocsSite() {
                                         children: "Paths"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 695,
+                                        lineNumber: 702,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4138,7 +4140,7 @@ function DocsSite() {
                                                 children: "/"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 697,
+                                                lineNumber: 704,
                                                 columnNumber: 25
                                             }, this),
                                             "-separated from the disk's root; a leading ",
@@ -4147,7 +4149,7 @@ function DocsSite() {
                                                 children: "/"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 698,
+                                                lineNumber: 705,
                                                 columnNumber: 43
                                             }, this),
                                             " is optional. ",
@@ -4156,7 +4158,7 @@ function DocsSite() {
                                                 children: "//"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 699,
+                                                lineNumber: 706,
                                                 columnNumber: 25
                                             }, this),
                                             " and a trailing",
@@ -4165,7 +4167,7 @@ function DocsSite() {
                                                 children: "/"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 700,
+                                                lineNumber: 707,
                                                 columnNumber: 15
                                             }, this),
                                             " are tolerated,",
@@ -4174,7 +4176,7 @@ function DocsSite() {
                                                 children: " ."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 701,
+                                                lineNumber: 708,
                                                 columnNumber: 15
                                             }, this),
                                             " is skipped, and",
@@ -4183,14 +4185,14 @@ function DocsSite() {
                                                 children: " .."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 702,
+                                                lineNumber: 709,
                                                 columnNumber: 15
                                             }, this),
                                             ' pops one segment but never climbs above the root. Paths are absolute: there is no "current directory".'
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 696,
+                                        lineNumber: 703,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -4198,7 +4200,7 @@ function DocsSite() {
                                         children: "Files"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 706,
+                                        lineNumber: 713,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4213,32 +4215,32 @@ function DocsSite() {
                                                                 children: "file write data"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 709,
+                                                                lineNumber: 716,
                                                                 columnNumber: 28
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                 children: "file kind"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 709,
+                                                                lineNumber: 716,
                                                                 columnNumber: 52
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                 children: "file read returns"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 709,
+                                                                lineNumber: 716,
                                                                 columnNumber: 70
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 709,
+                                                        lineNumber: 716,
                                                         columnNumber: 24
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 709,
+                                                    lineNumber: 716,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -4252,33 +4254,33 @@ function DocsSite() {
                                                                             children: "string"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 711,
+                                                                            lineNumber: 718,
                                                                             columnNumber: 29
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 711,
+                                                                    lineNumber: 718,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "text"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 711,
+                                                                    lineNumber: 718,
                                                                     columnNumber: 57
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "that string"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 711,
+                                                                    lineNumber: 718,
                                                                     columnNumber: 70
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 711,
+                                                            lineNumber: 718,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -4290,50 +4292,50 @@ function DocsSite() {
                                                                             children: "list of ints 0..255"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 712,
+                                                                            lineNumber: 719,
                                                                             columnNumber: 29
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 712,
+                                                                    lineNumber: 719,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "binary"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 712,
+                                                                    lineNumber: 719,
                                                                     columnNumber: 70
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "the same list of ints"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 712,
+                                                                    lineNumber: 719,
                                                                     columnNumber: 85
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 712,
+                                                            lineNumber: 719,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 710,
+                                                    lineNumber: 717,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 708,
+                                            lineNumber: 715,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 707,
+                                        lineNumber: 714,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4341,7 +4343,7 @@ function DocsSite() {
                                         children: "The type round-trips on read. Anything else on the B port is refused."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 716,
+                                        lineNumber: 723,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -4349,7 +4351,7 @@ function DocsSite() {
                                         children: "Reading vs mutating"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 720,
+                                        lineNumber: 727,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4359,7 +4361,7 @@ function DocsSite() {
                                                 children: "Reads"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 721,
+                                                lineNumber: 728,
                                                 columnNumber: 36
                                             }, this),
                                             " (",
@@ -4368,7 +4370,7 @@ function DocsSite() {
                                                 children: "read"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 721,
+                                                lineNumber: 728,
                                                 columnNumber: 60
                                             }, this),
                                             ", ",
@@ -4377,7 +4379,7 @@ function DocsSite() {
                                                 children: "list"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 721,
+                                                lineNumber: 728,
                                                 columnNumber: 99
                                             }, this),
                                             ", ",
@@ -4386,14 +4388,14 @@ function DocsSite() {
                                                 children: "exists"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 721,
+                                                lineNumber: 728,
                                                 columnNumber: 138
                                             }, this),
                                             ") resolve against the disk as of tick start. A file written this tick is invisible to a same-tick read."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 721,
+                                        lineNumber: 728,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4403,7 +4405,7 @@ function DocsSite() {
                                                 children: "Mutations"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 722,
+                                                lineNumber: 729,
                                                 columnNumber: 36
                                             }, this),
                                             " (",
@@ -4412,7 +4414,7 @@ function DocsSite() {
                                                 children: "write"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 722,
+                                                lineNumber: 729,
                                                 columnNumber: 64
                                             }, this),
                                             ", ",
@@ -4421,7 +4423,7 @@ function DocsSite() {
                                                 children: "delete"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 722,
+                                                lineNumber: 729,
                                                 columnNumber: 104
                                             }, this),
                                             ", ",
@@ -4430,7 +4432,7 @@ function DocsSite() {
                                                 children: "rename"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 722,
+                                                lineNumber: 729,
                                                 columnNumber: 145
                                             }, this),
                                             ", ",
@@ -4439,14 +4441,14 @@ function DocsSite() {
                                                 children: "mkdir"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 722,
+                                                lineNumber: 729,
                                                 columnNumber: 186
                                             }, this),
                                             ") validate immediately but commit after the tick, in order."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 722,
+                                        lineNumber: 729,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4454,7 +4456,7 @@ function DocsSite() {
                                         children: "The disk survives RESET (a reboot does not format the disk) and survives program loads and swaps. A page reload is the only wipe: the disk lives in the machine's RAM. Run the round trip below: the first RUN reports an error because the directory does not exist yet at tick start, but the write still commits. The second RUN reads it back."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 723,
+                                        lineNumber: 730,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$runner$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Runner"], {
@@ -4466,7 +4468,7 @@ function DocsSite() {
                                         note: "RUN once: error. RUN again: success"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 731,
+                                        lineNumber: 738,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4477,7 +4479,7 @@ function DocsSite() {
                                                 children: "WHY THE FIRST RUN ERRORS"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 733,
+                                                lineNumber: 740,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -4485,7 +4487,7 @@ function DocsSite() {
                                                 children: "list"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 734,
+                                                lineNumber: 741,
                                                 columnNumber: 15
                                             }, this),
                                             " and",
@@ -4494,7 +4496,7 @@ function DocsSite() {
                                                 children: " read"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 735,
+                                                lineNumber: 742,
                                                 columnNumber: 15
                                             }, this),
                                             " resolved against the tick-start disk, which had no ",
@@ -4503,20 +4505,20 @@ function DocsSite() {
                                                 children: "/docs"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 736,
+                                                lineNumber: 743,
                                                 columnNumber: 45
                                             }, this),
                                             " before this tick's write created it. Effects that fired before the error land; the error just stops the rest of the wave. That one extra press is the read/write discipline made visible."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 732,
+                                        lineNumber: 739,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 689,
+                                lineNumber: 696,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -4529,7 +4531,7 @@ function DocsSite() {
                                         children: "The counter is the smallest stateful program. Press LOOP at ×1 and watch the STAGE: x climbs 0, 1, 2, 3…"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 745,
+                                        lineNumber: 752,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$runner$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Runner"], {
@@ -4540,7 +4542,7 @@ function DocsSite() {
                                         note: "the tick log shows the snapshot discipline"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 749,
+                                        lineNumber: 756,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -4548,7 +4550,7 @@ function DocsSite() {
                                         children: "What happens each tick"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 750,
+                                        lineNumber: 757,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4559,7 +4561,7 @@ function DocsSite() {
                                                 children: "1"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 752,
+                                                lineNumber: 759,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4570,54 +4572,12 @@ function DocsSite() {
                                                         children: "Tick start"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 754,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "pd-step-d",
-                                                        children: "Both read x nodes snapshot the variable: tick 1 reads x = 0."
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 755,
-                                                        columnNumber: 17
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 753,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 751,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "pd-step",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "pd-step-n",
-                                                children: "2"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 759,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "pd-step-b",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "pd-step-t",
-                                                        children: "Seeding"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 761,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-d",
-                                                        children: "The sources produce: read x gives 0 (twice), the constant gives 1."
+                                                        children: "Both read x nodes snapshot the variable: tick 1 reads x = 0."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 762,
@@ -4640,7 +4600,7 @@ function DocsSite() {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "pd-step-n",
-                                                children: "3"
+                                                children: "2"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                 lineNumber: 766,
@@ -4651,7 +4611,7 @@ function DocsSite() {
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-t",
-                                                        children: "Propagation"
+                                                        children: "Seeding"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 768,
@@ -4659,7 +4619,7 @@ function DocsSite() {
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-d",
-                                                        children: "Wires light up. The add receives A=0, B=1, both inputs complete, and fires, producing the int 1. The display receives 0 (the tick-start value!) and fires, showing x = 0 on the STAGE this tick."
+                                                        children: "The sources produce: read x gives 0 (twice), the constant gives 1."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 769,
@@ -4682,7 +4642,7 @@ function DocsSite() {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "pd-step-n",
-                                                children: "4"
+                                                children: "3"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                 lineNumber: 773,
@@ -4693,7 +4653,7 @@ function DocsSite() {
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-t",
-                                                        children: "Settling"
+                                                        children: "Propagation"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 775,
@@ -4701,7 +4661,7 @@ function DocsSite() {
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-d",
-                                                        children: "The write x node has its input; the wave ends."
+                                                        children: "Wires light up. The add receives A=0, B=1, both inputs complete, and fires, producing the int 1. The display receives 0 (the tick-start value!) and fires, showing x = 0 on the STAGE this tick."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 776,
@@ -4724,7 +4684,7 @@ function DocsSite() {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "pd-step-n",
-                                                children: "5"
+                                                children: "4"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                 lineNumber: 780,
@@ -4735,7 +4695,7 @@ function DocsSite() {
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-t",
-                                                        children: "Commit"
+                                                        children: "Settling"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 782,
@@ -4743,7 +4703,7 @@ function DocsSite() {
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-d",
-                                                        children: "x becomes 1. The next tick reads 1, displays 1, and writes 2."
+                                                        children: "The write x node has its input; the wave ends."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 783,
@@ -4762,6 +4722,48 @@ function DocsSite() {
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "pd-step",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "pd-step-n",
+                                                children: "5"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                lineNumber: 787,
+                                                columnNumber: 15
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "pd-step-b",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "pd-step-t",
+                                                        children: "Commit"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                        lineNumber: 789,
+                                                        columnNumber: 17
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "pd-step-d",
+                                                        children: "x becomes 1. The next tick reads 1, displays 1, and writes 2."
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                        lineNumber: 790,
+                                                        columnNumber: 17
+                                                    }, this)
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                lineNumber: 788,
+                                                columnNumber: 15
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                        lineNumber: 786,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "pd-note",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -4769,7 +4771,7 @@ function DocsSite() {
                                                 children: "TWO DEEP RULES, VISIBLE HERE"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 787,
+                                                lineNumber: 794,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4782,14 +4784,14 @@ function DocsSite() {
                                                         children: "The display lags one tick behind the write"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 789,
+                                                        lineNumber: 796,
                                                         columnNumber: 17
                                                     }, this),
                                                     ', because read snapshotted the old x. The register shows x "as the tick saw it". This read-then-write ordering is exactly what makes the counter count and not compound.'
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 788,
+                                                lineNumber: 795,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4802,26 +4804,26 @@ function DocsSite() {
                                                         children: "The two read x nodes are independent snapshots of the same value"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 795,
+                                                        lineNumber: 802,
                                                         columnNumber: 17
                                                     }, this),
                                                     ", consistent within the tick, because state exists at tick boundaries."
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 794,
+                                                lineNumber: 801,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 786,
+                                        lineNumber: 793,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 744,
+                                lineNumber: 751,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -4834,7 +4836,7 @@ function DocsSite() {
                                         children: "For when programs surprise you. Nothing here is needed for the tutorial programs, but this is the whole truth of the machine."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 804,
+                                        lineNumber: 811,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -4842,7 +4844,7 @@ function DocsSite() {
                                         children: "One tick, in order"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 808,
+                                        lineNumber: 815,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4853,7 +4855,7 @@ function DocsSite() {
                                                 children: "1"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 810,
+                                                lineNumber: 817,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4864,54 +4866,12 @@ function DocsSite() {
                                                         children: "Sources are seeded"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 812,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "pd-step-d",
-                                                        children: "value nodes with their constants, read and in with state and hardware snapshots taken now (tick start), label nodes always with their name string."
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 813,
-                                                        columnNumber: 17
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 811,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 809,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "pd-step",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "pd-step-n",
-                                                children: "2"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 817,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "pd-step-b",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "pd-step-t",
-                                                        children: "Values propagate in a breadth-first wave"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 819,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-d",
-                                                        children: "Each node fires the moment all required inputs have arrived (a jumpif's optional B never blocks it), and each node fires at most once per tick."
+                                                        children: "value nodes with their constants, read and in with state and hardware snapshots taken now (tick start), label nodes always with their name string."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 820,
@@ -4934,7 +4894,7 @@ function DocsSite() {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "pd-step-n",
-                                                children: "3"
+                                                children: "2"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                 lineNumber: 824,
@@ -4945,7 +4905,7 @@ function DocsSite() {
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-t",
-                                                        children: "The first error aborts the tick"
+                                                        children: "Values propagate in a breadth-first wave"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 826,
@@ -4953,7 +4913,7 @@ function DocsSite() {
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-d",
-                                                        children: "The rest of the wave does not run. Effects already emitted do land: a write that fired before a later divide-by-zero still commits. The machine never rolls back a tick; it just does not continue it."
+                                                        children: "Each node fires the moment all required inputs have arrived (a jumpif's optional B never blocks it), and each node fires at most once per tick."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 827,
@@ -4976,7 +4936,7 @@ function DocsSite() {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "pd-step-n",
-                                                children: "4"
+                                                children: "3"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                 lineNumber: 831,
@@ -4987,7 +4947,7 @@ function DocsSite() {
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-t",
-                                                        children: "Commit"
+                                                        children: "The first error aborts the tick"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 833,
@@ -4995,7 +4955,7 @@ function DocsSite() {
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "pd-step-d",
-                                                        children: "Writes, stores, disk mutations, display registers, xy and gfx commands commit. A jump taken this tick becomes the new location."
+                                                        children: "The rest of the wave does not run. Effects already emitted do land: a write that fired before a later divide-by-zero still commits. The machine never rolls back a tick; it just does not continue it."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                         lineNumber: 834,
@@ -5013,12 +4973,54 @@ function DocsSite() {
                                         lineNumber: 830,
                                         columnNumber: 13
                                     }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "pd-step",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "pd-step-n",
+                                                children: "4"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                lineNumber: 838,
+                                                columnNumber: 15
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "pd-step-b",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "pd-step-t",
+                                                        children: "Commit"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                        lineNumber: 840,
+                                                        columnNumber: 17
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "pd-step-d",
+                                                        children: "Writes, stores, disk mutations, display registers, xy and gfx commands commit. A jump taken this tick becomes the new location."
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                        lineNumber: 841,
+                                                        columnNumber: 17
+                                                    }, this)
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                lineNumber: 839,
+                                                columnNumber: 15
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                        lineNumber: 837,
+                                        columnNumber: 13
+                                    }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
                                         className: "pd-h3",
                                         children: "Halt, determinism, cycles"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 837,
+                                        lineNumber: 844,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5028,7 +5030,7 @@ function DocsSite() {
                                                 children: "Halt."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 838,
+                                                lineNumber: 845,
                                                 columnNumber: 36
                                             }, this),
                                             " A flow program whose region finishes without jumping halts: every further tick is a no-op (no errors, no state changes), and RESET re-arms from the entry label. A tick that ",
@@ -5036,14 +5038,14 @@ function DocsSite() {
                                                 children: "errors"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 838,
+                                                lineNumber: 845,
                                                 columnNumber: 232
                                             }, this),
                                             " keeps the current location: the region retries next tick, which is why a wiring bug under LOOP surfaces as the same error message each tick."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 838,
+                                        lineNumber: 845,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5053,14 +5055,14 @@ function DocsSite() {
                                                 children: "Dataflow programs"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 839,
+                                                lineNumber: 846,
                                                 columnNumber: 36
                                             }, this),
                                             " (no labels) run the entire graph every tick and never halt; there is no location to lose."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 839,
+                                        lineNumber: 846,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5070,14 +5072,14 @@ function DocsSite() {
                                                 children: "Determinism."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 840,
+                                                lineNumber: 847,
                                                 columnNumber: 36
                                             }, this),
                                             ' Node firing order is the wave order (BFS), so "which of two same-name writes wins" has a definite answer: the one that fires later. Across ticks, everything is driven by tick-start snapshots: same state, same input, same result.'
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 840,
+                                        lineNumber: 847,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5087,7 +5089,7 @@ function DocsSite() {
                                                 children: "Duplicate labels are refused"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 841,
+                                                lineNumber: 848,
                                                 columnNumber: 36
                                             }, this),
                                             " (",
@@ -5096,19 +5098,19 @@ function DocsSite() {
                                                 children: 'ERROR: LABEL - duplicate name "X"'
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 841,
+                                                lineNumber: 848,
                                                 columnNumber: 83
                                             }, this),
                                             "): the jump namespace must stay unique."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 841,
+                                        lineNumber: 848,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CycleDemo"], {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 842,
+                                        lineNumber: 849,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -5116,7 +5118,7 @@ function DocsSite() {
                                         children: "Live edits"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 843,
+                                        lineNumber: 850,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5124,7 +5126,7 @@ function DocsSite() {
                                         children: "Loading or editing a program does not reset the machine: variables, memory, the screen and the disk persist. The program's location survives while its label still exists; otherwise it re-arms from the new program's entry. Editing a running machine is the debugger's best friend: watch the error, rewire, watch the next tick."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 844,
+                                        lineNumber: 851,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -5132,7 +5134,7 @@ function DocsSite() {
                                         children: "The clock"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 852,
+                                        lineNumber: 859,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5147,25 +5149,25 @@ function DocsSite() {
                                                                 children: "speed"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 855,
+                                                                lineNumber: 862,
                                                                 columnNumber: 28
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                 children: "cadence"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 855,
+                                                                lineNumber: 862,
                                                                 columnNumber: 42
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 855,
+                                                        lineNumber: 862,
                                                         columnNumber: 24
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 855,
+                                                    lineNumber: 862,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -5176,20 +5178,20 @@ function DocsSite() {
                                                                     children: "×1"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 857,
+                                                                    lineNumber: 864,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "200 ms per tick"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 857,
+                                                                    lineNumber: 864,
                                                                     columnNumber: 34
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 857,
+                                                            lineNumber: 864,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -5198,20 +5200,20 @@ function DocsSite() {
                                                                     children: "×4"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 858,
+                                                                    lineNumber: 865,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "50 ms per tick"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 858,
+                                                                    lineNumber: 865,
                                                                     columnNumber: 34
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 858,
+                                                            lineNumber: 865,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -5220,20 +5222,20 @@ function DocsSite() {
                                                                     children: "×12"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 859,
+                                                                    lineNumber: 866,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "16 ms per tick, about 60 ticks/s"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 859,
+                                                                    lineNumber: 866,
                                                                     columnNumber: 35
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 859,
+                                                            lineNumber: 866,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -5242,37 +5244,37 @@ function DocsSite() {
                                                                     children: "MAX"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 860,
+                                                                    lineNumber: 867,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "as many ticks as fit in a small budget per cycle, yielding to keep the page responsive"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 860,
+                                                                    lineNumber: 867,
                                                                     columnNumber: 35
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 860,
+                                                            lineNumber: 867,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 856,
+                                                    lineNumber: 863,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 854,
+                                            lineNumber: 861,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 853,
+                                        lineNumber: 860,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5284,20 +5286,20 @@ function DocsSite() {
                                                 children: " TIME:DT"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 866,
+                                                lineNumber: 873,
                                                 columnNumber: 15
                                             }, this),
                                             " reports the actual spacing."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 864,
+                                        lineNumber: 871,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 803,
+                                lineNumber: 810,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -5310,7 +5312,7 @@ function DocsSite() {
                                         children: "Five programs, each fully specified. Reproduce them by placing nodes at the given coordinates and adding the listed wires. All of them also exist in the machine's LIBRARY under the same names, so you can load the reference version and compare."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 873,
+                                        lineNumber: 880,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -5318,7 +5320,7 @@ function DocsSite() {
                                         children: "15.1 · A counter (library: counter)"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 880,
+                                        lineNumber: 887,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5330,14 +5332,14 @@ function DocsSite() {
                                                 children: "§13"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 883,
+                                                lineNumber: 890,
                                                 columnNumber: 43
                                             }, this),
                                             " with the tick log on."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 881,
+                                        lineNumber: 888,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(BuildSheet, {
@@ -5403,7 +5405,7 @@ function DocsSite() {
                                         ]
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 886,
+                                        lineNumber: 893,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5413,7 +5415,7 @@ function DocsSite() {
                                                 children: "Try:"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 902,
+                                                lineNumber: 909,
                                                 columnNumber: 36
                                             }, this),
                                             " change ",
@@ -5422,7 +5424,7 @@ function DocsSite() {
                                                 children: "one"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 902,
+                                                lineNumber: 909,
                                                 columnNumber: 65
                                             }, this),
                                             " to 2 (double-count). Change the add to ",
@@ -5431,14 +5433,14 @@ function DocsSite() {
                                                 children: "multiply"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 902,
+                                                lineNumber: 909,
                                                 columnNumber: 141
                                             }, this),
                                             " (powers of 2: watch the circle grow)."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 902,
+                                        lineNumber: 909,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -5446,7 +5448,7 @@ function DocsSite() {
                                         children: "15.2 · A while loop (library: while)"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 904,
+                                        lineNumber: 911,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5457,7 +5459,7 @@ function DocsSite() {
                                                 children: "x := x + 1"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 906,
+                                                lineNumber: 913,
                                                 columnNumber: 15
                                             }, this),
                                             " while",
@@ -5466,7 +5468,7 @@ function DocsSite() {
                                                 children: " x < 5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 907,
+                                                lineNumber: 914,
                                                 columnNumber: 15
                                             }, this),
                                             ", then halt with a readout. The canonical flow program with three labeled regions; run it in ",
@@ -5475,14 +5477,14 @@ function DocsSite() {
                                                 children: "§8"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 909,
+                                                lineNumber: 916,
                                                 columnNumber: 25
                                             }, this),
                                             "."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 905,
+                                        lineNumber: 912,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(BuildSheet, {
@@ -5646,7 +5648,7 @@ function DocsSite() {
                                         ]
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 911,
+                                        lineNumber: 918,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5656,7 +5658,7 @@ function DocsSite() {
                                                 children: "Try:"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 945,
+                                                lineNumber: 952,
                                                 columnNumber: 36
                                             }, this),
                                             " raise ",
@@ -5665,14 +5667,14 @@ function DocsSite() {
                                                 children: "five"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 945,
+                                                lineNumber: 952,
                                                 columnNumber: 64
                                             }, this),
                                             " to 9. Delete wire c6: now a false test halts the program with no readout (the optional-B rule)."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 945,
+                                        lineNumber: 952,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -5680,7 +5682,7 @@ function DocsSite() {
                                         children: "15.3 · Steer with the keys (library: keymove)"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 947,
+                                        lineNumber: 954,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5692,14 +5694,14 @@ function DocsSite() {
                                                 children: "§11"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 948,
+                                                lineNumber: 955,
                                                 columnNumber: 140
                                             }, this),
                                             "."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 948,
+                                        lineNumber: 955,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(BuildSheet, {
@@ -5787,7 +5789,7 @@ function DocsSite() {
                                         ]
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 949,
+                                        lineNumber: 956,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5797,7 +5799,7 @@ function DocsSite() {
                                                 children: "Try:"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 969,
+                                                lineNumber: 976,
                                                 columnNumber: 36
                                             }, this),
                                             " add ",
@@ -5806,7 +5808,7 @@ function DocsSite() {
                                                 children: "KEY:LEFT"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 969,
+                                                lineNumber: 976,
                                                 columnNumber: 62
                                             }, this),
                                             " with a subtract for two-way steering. Swap ",
@@ -5815,7 +5817,7 @@ function DocsSite() {
                                                 children: "KEY:RIGHT"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 969,
+                                                lineNumber: 976,
                                                 columnNumber: 147
                                             }, this),
                                             " for ",
@@ -5824,7 +5826,7 @@ function DocsSite() {
                                                 children: "KEYEV:RIGHT"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 969,
+                                                lineNumber: 976,
                                                 columnNumber: 194
                                             }, this),
                                             " (tap-to-step: edge, not level). Add ",
@@ -5833,7 +5835,7 @@ function DocsSite() {
                                                 children: "KEY:UP"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 969,
+                                                lineNumber: 976,
                                                 columnNumber: 275
                                             }, this),
                                             "/",
@@ -5842,14 +5844,14 @@ function DocsSite() {
                                                 children: "KEY:DOWN"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 969,
+                                                lineNumber: 976,
                                                 columnNumber: 315
                                             }, this),
                                             " writing a y variable into xy's B."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 969,
+                                        lineNumber: 976,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -5857,7 +5859,7 @@ function DocsSite() {
                                         children: "15.4 · An array machine (library: array)"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 971,
+                                        lineNumber: 978,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5869,7 +5871,7 @@ function DocsSite() {
                                                 children: " mem[i] := 2·i"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 974,
+                                                lineNumber: 981,
                                                 columnNumber: 15
                                             }, this),
                                             ", then",
@@ -5878,7 +5880,7 @@ function DocsSite() {
                                                 children: " i := i + 1"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 975,
+                                                lineNumber: 982,
                                                 columnNumber: 15
                                             }, this),
                                             ", and shows",
@@ -5887,14 +5889,14 @@ function DocsSite() {
                                                 children: " mem[i]"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 976,
+                                                lineNumber: 983,
                                                 columnNumber: 15
                                             }, this),
                                             "."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 972,
+                                        lineNumber: 979,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$runner$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Runner"], {
@@ -5905,7 +5907,7 @@ function DocsSite() {
                                         note: "watch the STAGE memory panel fill 0, 2, 4, 6…"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 978,
+                                        lineNumber: 985,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(BuildSheet, {
@@ -6020,7 +6022,7 @@ function DocsSite() {
                                         ]
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 979,
+                                        lineNumber: 986,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6028,7 +6030,7 @@ function DocsSite() {
                                         children: "The read i node feeds three consumers (mul, store, load): one source, many wires, all delivering the same tick-start snapshot. The m register reads 0 every tick, and that is the lesson: its load snapshots mem[i] at tick start, before this tick's store lands, and by the next tick i has already moved on."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1004,
+                                        lineNumber: 1011,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6038,7 +6040,7 @@ function DocsSite() {
                                                 children: "Try:"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1011,
+                                                lineNumber: 1018,
                                                 columnNumber: 36
                                             }, this),
                                             " change ",
@@ -6047,7 +6049,7 @@ function DocsSite() {
                                                 children: "two"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1011,
+                                                lineNumber: 1018,
                                                 columnNumber: 65
                                             }, this),
                                             " to a list and store the list into a cell (any value fits a cell). Compute the address as ",
@@ -6056,14 +6058,14 @@ function DocsSite() {
                                                 children: "i + 10"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1011,
+                                                lineNumber: 1018,
                                                 columnNumber: 191
                                             }, this),
                                             " to park the walk at cell 10."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1011,
+                                        lineNumber: 1018,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -6071,7 +6073,7 @@ function DocsSite() {
                                         children: "15.5 · Files on disk (library: vfs)"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1013,
+                                        lineNumber: 1020,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6083,14 +6085,14 @@ function DocsSite() {
                                                 children: "§12"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1014,
+                                                lineNumber: 1021,
                                                 columnNumber: 102
                                             }, this),
                                             " with the disk panel open."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1014,
+                                        lineNumber: 1021,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(BuildSheet, {
@@ -6184,7 +6186,7 @@ function DocsSite() {
                                         ]
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1015,
+                                        lineNumber: 1022,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6194,7 +6196,7 @@ function DocsSite() {
                                                 children: "Try:"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1036,
+                                                lineNumber: 1043,
                                                 columnNumber: 36
                                             }, this),
                                             " add a ",
@@ -6203,7 +6205,7 @@ function DocsSite() {
                                                 children: "file exists"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1036,
+                                                lineNumber: 1043,
                                                 columnNumber: 64
                                             }, this),
                                             " node on ",
@@ -6212,7 +6214,7 @@ function DocsSite() {
                                                 children: "/docs/hello.txt"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1036,
+                                                lineNumber: 1043,
                                                 columnNumber: 117
                                             }, this),
                                             " (int 1). Write a list ",
@@ -6221,20 +6223,20 @@ function DocsSite() {
                                                 children: "[1, 2, 3]"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1036,
+                                                lineNumber: 1043,
                                                 columnNumber: 188
                                             }, this),
                                             " instead of a string: the file becomes binary, and reading it back prints the same list. RESET the machine and RUN: the file is still there. Only a page reload wipes it."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1036,
+                                        lineNumber: 1043,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 872,
+                                lineNumber: 879,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -6251,14 +6253,14 @@ function DocsSite() {
                                                 children: " .pol"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1043,
+                                                lineNumber: 1050,
                                                 columnNumber: 15
                                             }, this),
                                             " format: a compact binary serialization that stores the complete editable program. Every node's kind, id, configuration and exact canvas position, every wire with its port, and the program's metadata. No screenshots, no flattening: saving and reopening a program is lossless."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1041,
+                                        lineNumber: 1048,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6273,25 +6275,25 @@ function DocsSite() {
                                                                 children: "button"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 1052,
+                                                                lineNumber: 1059,
                                                                 columnNumber: 28
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                 children: "action"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 1052,
+                                                                lineNumber: 1059,
                                                                 columnNumber: 43
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 1052,
+                                                        lineNumber: 1059,
                                                         columnNumber: 24
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1052,
+                                                    lineNumber: 1059,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -6303,25 +6305,25 @@ function DocsSite() {
                                                                         children: "LIBRARY"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1054,
+                                                                        lineNumber: 1061,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1054,
+                                                                    lineNumber: 1061,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "Browse the built-in applications (GETTING STARTED through OPERATING SYSTEMS) and MY PROGRAMS. Selecting one loads its actual .pol program into the editor: fully inspectable and editable."
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1054,
+                                                                    lineNumber: 1061,
                                                                     columnNumber: 56
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 1054,
+                                                            lineNumber: 1061,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -6331,25 +6333,25 @@ function DocsSite() {
                                                                         children: "OPEN"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1055,
+                                                                        lineNumber: 1062,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1055,
+                                                                    lineNumber: 1062,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "Import any .pol file from your real computer. Malformed or future-version files are rejected with an error in the ERROR strip, never partially loaded."
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1055,
+                                                                    lineNumber: 1062,
                                                                     columnNumber: 53
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 1055,
+                                                            lineNumber: 1062,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -6359,25 +6361,25 @@ function DocsSite() {
                                                                         children: "SAVE"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1056,
+                                                                        lineNumber: 1063,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1056,
+                                                                    lineNumber: 1063,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "Update the current program's record in MY PROGRAMS (browser-local IndexedDB storage). For a built-in or freshly opened program this opens SAVE AS: built-ins are read-only."
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1056,
+                                                                    lineNumber: 1063,
                                                                     columnNumber: 53
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 1056,
+                                                            lineNumber: 1063,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -6387,25 +6389,25 @@ function DocsSite() {
                                                                         children: "SAVE AS"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1057,
+                                                                        lineNumber: 1064,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1057,
+                                                                    lineNumber: 1064,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "Store the current program under a name in MY PROGRAMS."
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1057,
+                                                                    lineNumber: 1064,
                                                                     columnNumber: 56
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 1057,
+                                                            lineNumber: 1064,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
@@ -6415,42 +6417,42 @@ function DocsSite() {
                                                                         children: "EXPORT"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1058,
+                                                                        lineNumber: 1065,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1058,
+                                                                    lineNumber: 1065,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: "Download the current program as a .pol file."
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1058,
+                                                                    lineNumber: 1065,
                                                                     columnNumber: 55
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 1058,
+                                                            lineNumber: 1065,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1053,
+                                                    lineNumber: 1060,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1051,
+                                            lineNumber: 1058,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1050,
+                                        lineNumber: 1057,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -6458,7 +6460,7 @@ function DocsSite() {
                                         children: "The provenance marker"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1062,
+                                        lineNumber: 1069,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6466,12 +6468,12 @@ function DocsSite() {
                                         children: "The marker next to the program name tells you where the canvas came from:"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1063,
+                                        lineNumber: 1070,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ProvMarkers"], {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1064,
+                                        lineNumber: 1071,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6483,7 +6485,7 @@ function DocsSite() {
                                                 children: "pol/"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1068,
+                                                lineNumber: 1075,
                                                 columnNumber: 30
                                             }, this),
                                             " directory as read-only ",
@@ -6492,20 +6494,20 @@ function DocsSite() {
                                                 children: ".pol"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1069,
+                                                lineNumber: 1076,
                                                 columnNumber: 25
                                             }, this),
                                             " files plus a manifest: the library you browse in LIBRARY."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1065,
+                                        lineNumber: 1072,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 1040,
+                                lineNumber: 1047,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -6522,21 +6524,21 @@ function DocsSite() {
                                                 children: " ERROR: NAME - what went wrong"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1078,
+                                                lineNumber: 1085,
                                                 columnNumber: 15
                                             }, this),
                                             ". The first error of a tick aborts the tick (nodes that already fired keep their effects). Under LOOP, a persistent wiring bug repeats its message every tick: that repetition is your spotlight."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1076,
+                                        lineNumber: 1083,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$visuals$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ErrorStrip"], {
                                         msg: "ERROR: DIVIDE BY ZERO"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1084,
+                                        lineNumber: 1091,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6551,32 +6553,32 @@ function DocsSite() {
                                                                 children: "message"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 1087,
+                                                                lineNumber: 1094,
                                                                 columnNumber: 28
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                 children: "meaning"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 1087,
+                                                                lineNumber: 1094,
                                                                 columnNumber: 44
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                 children: "fix"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 1087,
+                                                                lineNumber: 1094,
                                                                 columnNumber: 60
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 1087,
+                                                        lineNumber: 1094,
                                                         columnNumber: 24
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1087,
+                                                    lineNumber: 1094,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -6589,258 +6591,6 @@ function DocsSite() {
                                                                         children: "CIRCULAR DEPENDENCY"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1089,
-                                                                        columnNumber: 27
-                                                                    }, this)
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1089,
-                                                                    columnNumber: 23
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "A node transitively feeds itself through wires"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1089,
-                                                                    columnNumber: 87
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Data loops are impossible: restructure, or loop in time with jump"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1089,
-                                                                    columnNumber: 142
-                                                                }, this)
-                                                            ]
-                                                        }, void 0, true, {
-                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 1089,
-                                                            columnNumber: 19
-                                                        }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                                            children: [
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        className: "pd-errname",
-                                                                        children: "ADD - … expected number"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1090,
-                                                                        columnNumber: 27
-                                                                    }, this)
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1090,
-                                                                    columnNumber: 23
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Non-numeric operand for a numbers-only op (any operator)"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1090,
-                                                                    columnNumber: 91
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Feed numbers; unknown variables read int 0, strings are not numbers"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1090,
-                                                                    columnNumber: 156
-                                                                }, this)
-                                                            ]
-                                                        }, void 0, true, {
-                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 1090,
-                                                            columnNumber: 19
-                                                        }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                                            children: [
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        className: "pd-errname",
-                                                                        children: "DIVIDE BY ZERO"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1091,
-                                                                        columnNumber: 27
-                                                                    }, this)
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1091,
-                                                                    columnNumber: 23
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "divide with B = 0"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1091,
-                                                                    columnNumber: 82
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Guard with if/gt on the divisor, or add 1"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1091,
-                                                                    columnNumber: 108
-                                                                }, this)
-                                                            ]
-                                                        }, void 0, true, {
-                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 1091,
-                                                            columnNumber: 19
-                                                        }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                                            children: [
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        className: "pd-errname",
-                                                                        children: "IF - invalid condition (need number)"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1092,
-                                                                        columnNumber: 27
-                                                                    }, this)
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1092,
-                                                                    columnNumber: 23
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "if's in port got a string or list"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1092,
-                                                                    columnNumber: 104
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "The condition must be a number (1/0 from comparisons is idiomatic)"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1092,
-                                                                    columnNumber: 151
-                                                                }, this)
-                                                            ]
-                                                        }, void 0, true, {
-                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 1092,
-                                                            columnNumber: 19
-                                                        }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                                            children: [
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        className: "pd-errname",
-                                                                        children: 'JUMP - unknown target "X"'
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1093,
-                                                                        columnNumber: 27
-                                                                    }, this)
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1093,
-                                                                    columnNumber: 23
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "A names a label that does not exist"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1093,
-                                                                    columnNumber: 103
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Check the label's name, and that the label node exists"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1093,
-                                                                    columnNumber: 147
-                                                                }, this)
-                                                            ]
-                                                        }, void 0, true, {
-                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 1093,
-                                                            columnNumber: 19
-                                                        }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                                            children: [
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        className: "pd-errname",
-                                                                        children: "JUMP - invalid target (need label name string)"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1094,
-                                                                        columnNumber: 27
-                                                                    }, this)
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1094,
-                                                                    columnNumber: 23
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "A is not a string"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1094,
-                                                                    columnNumber: 114
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Wire a label node (or a string value) into A"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1094,
-                                                                    columnNumber: 140
-                                                                }, this)
-                                                            ]
-                                                        }, void 0, true, {
-                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 1094,
-                                                            columnNumber: 19
-                                                        }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                                            children: [
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        className: "pd-errname",
-                                                                        children: "LOAD/STORE - invalid address"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1095,
-                                                                        columnNumber: 27
-                                                                    }, this)
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1095,
-                                                                    columnNumber: 23
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Address is negative, fractional or a list"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1095,
-                                                                    columnNumber: 96
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Addresses are non-negative ints or strings"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1095,
-                                                                    columnNumber: 146
-                                                                }, this)
-                                                            ]
-                                                        }, void 0, true, {
-                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 1095,
-                                                            columnNumber: 19
-                                                        }, this),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                                            children: [
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        className: "pd-errname",
-                                                                        children: "X - waiting for N input(s)"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1096,
                                                                         columnNumber: 27
                                                                     }, this)
@@ -6850,18 +6600,18 @@ function DocsSite() {
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "The tick ended with a node still missing inputs"
+                                                                    children: "A node transitively feeds itself through wires"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1096,
-                                                                    columnNumber: 94
+                                                                    columnNumber: 87
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Trace the wires: something upstream did not fire"
+                                                                    children: "Data loops are impossible: restructure, or loop in time with jump"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1096,
-                                                                    columnNumber: 150
+                                                                    columnNumber: 142
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
@@ -6874,7 +6624,7 @@ function DocsSite() {
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                         className: "pd-errname",
-                                                                        children: "X - no input"
+                                                                        children: "ADD - … expected number"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1097,
@@ -6886,18 +6636,18 @@ function DocsSite() {
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "A write/print/display never received anything"
+                                                                    children: "Non-numeric operand for a numbers-only op (any operator)"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1097,
-                                                                    columnNumber: 80
+                                                                    columnNumber: 91
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Wire something into its in port"
+                                                                    children: "Feed numbers; unknown variables read int 0, strings are not numbers"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1097,
-                                                                    columnNumber: 134
+                                                                    columnNumber: 156
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
@@ -6910,7 +6660,7 @@ function DocsSite() {
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                         className: "pd-errname",
-                                                                        children: "GFX … - invalid coordinate"
+                                                                        children: "DIVIDE BY ZERO"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1098,
@@ -6922,18 +6672,18 @@ function DocsSite() {
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Non-integer coordinate (a number like 3.5)"
+                                                                    children: "divide with B = 0"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1098,
-                                                                    columnNumber: 94
+                                                                    columnNumber: 82
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Round with int arithmetic; coordinates are integers"
+                                                                    children: "Guard with if/gt on the divisor, or add 1"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1098,
-                                                                    columnNumber: 145
+                                                                    columnNumber: 108
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
@@ -6946,7 +6696,7 @@ function DocsSite() {
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                         className: "pd-errname",
-                                                                        children: "GFX PEN - invalid color"
+                                                                        children: "IF - invalid condition (need number)"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1099,
@@ -6958,18 +6708,18 @@ function DocsSite() {
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Pen out of palette range"
+                                                                    children: "if's in port got a string or list"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1099,
-                                                                    columnNumber: 91
+                                                                    columnNumber: 104
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Use 0..15"
+                                                                    children: "The condition must be a number (1/0 from comparisons is idiomatic)"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1099,
-                                                                    columnNumber: 124
+                                                                    columnNumber: 151
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
@@ -6982,7 +6732,7 @@ function DocsSite() {
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                         className: "pd-errname",
-                                                                        children: "GFX TEXT - need a string value"
+                                                                        children: 'JUMP - unknown target "X"'
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1100,
@@ -6994,18 +6744,18 @@ function DocsSite() {
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "text's in port got a non-string"
+                                                                    children: "A names a label that does not exist"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1100,
-                                                                    columnNumber: 98
+                                                                    columnNumber: 103
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Convert: concatenate, or print numbers instead"
+                                                                    children: "Check the label's name, and that the label node exists"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1100,
-                                                                    columnNumber: 143
+                                                                    columnNumber: 147
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
@@ -7018,7 +6768,7 @@ function DocsSite() {
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                         className: "pd-errname",
-                                                                        children: 'FREAD - no such file "x"'
+                                                                        children: "JUMP - invalid target (need label name string)"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1101,
@@ -7030,29 +6780,18 @@ function DocsSite() {
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "A disk operation failed on that path"
+                                                                    children: "A is not a string"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1101,
-                                                                    columnNumber: 102
+                                                                    columnNumber: 114
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: [
-                                                                        "exists checks first; see ",
-                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                                                                            href: "#s12",
-                                                                            children: "§12"
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 1101,
-                                                                            columnNumber: 176
-                                                                        }, this),
-                                                                        " for each case"
-                                                                    ]
-                                                                }, void 0, true, {
+                                                                    children: "Wire a label node (or a string value) into A"
+                                                                }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1101,
-                                                                    columnNumber: 147
+                                                                    columnNumber: 140
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
@@ -7065,7 +6804,7 @@ function DocsSite() {
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                         className: "pd-errname",
-                                                                        children: "FWRITE - data must be a string or a list of bytes"
+                                                                        children: "LOAD/STORE - invalid address"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1102,
@@ -7077,18 +6816,18 @@ function DocsSite() {
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Write data is neither a string nor a list of 0..255 ints"
+                                                                    children: "Address is negative, fractional or a list"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1102,
-                                                                    columnNumber: 117
+                                                                    columnNumber: 96
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Lists of ints become binary files"
+                                                                    children: "Addresses are non-negative ints or strings"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1102,
-                                                                    columnNumber: 182
+                                                                    columnNumber: 146
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
@@ -7101,7 +6840,7 @@ function DocsSite() {
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                         className: "pd-errname",
-                                                                        children: 'LABEL - duplicate name "X"'
+                                                                        children: "X - waiting for N input(s)"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1103,
@@ -7113,18 +6852,18 @@ function DocsSite() {
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Two labels share a name"
+                                                                    children: "The tick ended with a node still missing inputs"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1103,
-                                                                    columnNumber: 104
+                                                                    columnNumber: 94
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "Rename: the jump namespace must be unique"
+                                                                    children: "Trace the wires: something upstream did not fire"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1103,
-                                                                    columnNumber: 136
+                                                                    columnNumber: 150
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
@@ -7137,7 +6876,7 @@ function DocsSite() {
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                         className: "pd-errname",
-                                                                        children: "ERROR: SCS - …"
+                                                                        children: "X - no input"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1104,
@@ -7149,40 +6888,303 @@ function DocsSite() {
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "An opened .pol file is malformed or an unsupported version"
+                                                                    children: "A write/print/display never received anything"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1104,
-                                                                    columnNumber: 82
+                                                                    columnNumber: 80
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                    children: "The file is refused; the canvas is untouched"
+                                                                    children: "Wire something into its in port"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                     lineNumber: 1104,
-                                                                    columnNumber: 149
+                                                                    columnNumber: 134
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                             lineNumber: 1104,
                                                             columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                        className: "pd-errname",
+                                                                        children: "GFX … - invalid coordinate"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1105,
+                                                                        columnNumber: 27
+                                                                    }, this)
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1105,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: "Non-integer coordinate (a number like 3.5)"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1105,
+                                                                    columnNumber: 94
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: "Round with int arithmetic; coordinates are integers"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1105,
+                                                                    columnNumber: 145
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                            lineNumber: 1105,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                        className: "pd-errname",
+                                                                        children: "GFX PEN - invalid color"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1106,
+                                                                        columnNumber: 27
+                                                                    }, this)
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1106,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: "Pen out of palette range"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1106,
+                                                                    columnNumber: 91
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: "Use 0..15"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1106,
+                                                                    columnNumber: 124
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                            lineNumber: 1106,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                        className: "pd-errname",
+                                                                        children: "GFX TEXT - need a string value"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1107,
+                                                                        columnNumber: 27
+                                                                    }, this)
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1107,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: "text's in port got a non-string"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1107,
+                                                                    columnNumber: 98
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: "Convert: concatenate, or print numbers instead"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1107,
+                                                                    columnNumber: 143
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                            lineNumber: 1107,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                        className: "pd-errname",
+                                                                        children: 'FREAD - no such file "x"'
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1108,
+                                                                        columnNumber: 27
+                                                                    }, this)
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1108,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: "A disk operation failed on that path"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1108,
+                                                                    columnNumber: 102
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: [
+                                                                        "exists checks first; see ",
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                                                                            href: "#s12",
+                                                                            children: "§12"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                            lineNumber: 1108,
+                                                                            columnNumber: 176
+                                                                        }, this),
+                                                                        " for each case"
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1108,
+                                                                    columnNumber: 147
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                            lineNumber: 1108,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                        className: "pd-errname",
+                                                                        children: "FWRITE - data must be a string or a list of bytes"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1109,
+                                                                        columnNumber: 27
+                                                                    }, this)
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1109,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: "Write data is neither a string nor a list of 0..255 ints"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1109,
+                                                                    columnNumber: 117
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: "Lists of ints become binary files"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1109,
+                                                                    columnNumber: 182
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                            lineNumber: 1109,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                        className: "pd-errname",
+                                                                        children: 'LABEL - duplicate name "X"'
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1110,
+                                                                        columnNumber: 27
+                                                                    }, this)
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1110,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: "Two labels share a name"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1110,
+                                                                    columnNumber: 104
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: "Rename: the jump namespace must be unique"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1110,
+                                                                    columnNumber: 136
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                            lineNumber: 1110,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                        className: "pd-errname",
+                                                                        children: "ERROR: SCS - …"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1111,
+                                                                        columnNumber: 27
+                                                                    }, this)
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1111,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: "An opened .pol file is malformed or an unsupported version"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1111,
+                                                                    columnNumber: 82
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                    children: "The file is refused; the canvas is untouched"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                    lineNumber: 1111,
+                                                                    columnNumber: 149
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                            lineNumber: 1111,
+                                                            columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1088,
+                                                    lineNumber: 1095,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1086,
+                                            lineNumber: 1093,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1085,
+                                        lineNumber: 1092,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -7190,7 +7192,7 @@ function DocsSite() {
                                         children: "Frequently asked"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1108,
+                                        lineNumber: 1115,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7200,14 +7202,14 @@ function DocsSite() {
                                                 children: "Nothing happens under LOOP, no errors."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1109,
+                                                lineNumber: 1116,
                                                 columnNumber: 36
                                             }, this),
                                             " Either the program halted (a flow program whose region did not jump: RESET re-arms it) or it runs a region that only reads and displays values you have not wired to anything observable. Check the control-location readout on the COMPUTER tab."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1109,
+                                        lineNumber: 1116,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7217,7 +7219,7 @@ function DocsSite() {
                                                 children: "My key input reads 0."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1110,
+                                                lineNumber: 1117,
                                                 columnNumber: 36
                                             }, this),
                                             " Keyboard input reaches the machine only on the COMPUTER tab. Also check the channel spelling (",
@@ -7226,14 +7228,14 @@ function DocsSite() {
                                                 children: "KEY:RIGHT"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1110,
+                                                lineNumber: 1117,
                                                 columnNumber: 169
                                             }, this),
                                             ")."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1110,
+                                        lineNumber: 1117,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7243,7 +7245,7 @@ function DocsSite() {
                                                 children: "My read shows the old value after a write."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1111,
+                                                lineNumber: 1118,
                                                 columnNumber: 36
                                             }, this),
                                             " By design: reads snapshot at tick start (",
@@ -7252,14 +7254,14 @@ function DocsSite() {
                                                 children: "§13"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1111,
+                                                lineNumber: 1118,
                                                 columnNumber: 137
                                             }, this),
                                             "). The new value appears next tick."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1111,
+                                        lineNumber: 1118,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7269,14 +7271,14 @@ function DocsSite() {
                                                 children: "Which same-name write wins?"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1112,
+                                                lineNumber: 1119,
                                                 columnNumber: 36
                                             }, this),
                                             " The write that fires last in the tick. If order matters, put the two writes in different regions."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1112,
+                                        lineNumber: 1119,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7286,14 +7288,14 @@ function DocsSite() {
                                                 children: "Wires vanish when I drag a new one into a port."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1113,
+                                                lineNumber: 1120,
                                                 columnNumber: 36
                                             }, this),
                                             " One wire per input port: the new one replaced the old."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1113,
+                                        lineNumber: 1120,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7303,20 +7305,20 @@ function DocsSite() {
                                                 children: "I deleted a node and its wires are gone too."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1114,
+                                                lineNumber: 1121,
                                                 columnNumber: 36
                                             }, this),
                                             " Wires live between nodes; deleting an endpoint removes its wires."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1114,
+                                        lineNumber: 1121,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 1075,
+                                lineNumber: 1082,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Sec, {
@@ -7330,7 +7332,7 @@ function DocsSite() {
                                             children: "THE 16 NODE KINDS"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1120,
+                                            lineNumber: 1127,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -7345,39 +7347,39 @@ function DocsSite() {
                                                                     children: "kind"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1123,
+                                                                    lineNumber: 1130,
                                                                     columnNumber: 30
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                     children: "group"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1123,
+                                                                    lineNumber: 1130,
                                                                     columnNumber: 43
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                     children: "ports"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1123,
+                                                                    lineNumber: 1130,
                                                                     columnNumber: 57
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                                     children: "one line"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                    lineNumber: 1123,
+                                                                    lineNumber: 1130,
                                                                     columnNumber: 71
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                            lineNumber: 1123,
+                                                            lineNumber: 1130,
                                                             columnNumber: 26
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 1123,
+                                                        lineNumber: 1130,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -7390,307 +7392,6 @@ function DocsSite() {
                                                                             children: "value"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 1125,
-                                                                            columnNumber: 29
-                                                                        }, this)
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1125,
-                                                                        columnNumber: 25
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "VALUES"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1125,
-                                                                        columnNumber: 72
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "out"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1125,
-                                                                        columnNumber: 87
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "a constant: int, number, string, list"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1125,
-                                                                        columnNumber: 99
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true, {
-                                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 1125,
-                                                                columnNumber: 21
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                                                children: [
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                            className: "pd-code",
-                                                                            children: "read"
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 1126,
-                                                                            columnNumber: 29
-                                                                        }, this)
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1126,
-                                                                        columnNumber: 25
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "STATE"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1126,
-                                                                        columnNumber: 71
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "out"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1126,
-                                                                        columnNumber: 85
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "variable value at tick start (unset = 0)"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1126,
-                                                                        columnNumber: 97
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true, {
-                                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 1126,
-                                                                columnNumber: 21
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                                                children: [
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                            className: "pd-code",
-                                                                            children: "write"
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 1127,
-                                                                            columnNumber: 29
-                                                                        }, this)
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1127,
-                                                                        columnNumber: 25
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "STATE"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1127,
-                                                                        columnNumber: 72
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "in"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1127,
-                                                                        columnNumber: 86
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "set a variable (commits after the tick)"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1127,
-                                                                        columnNumber: 97
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true, {
-                                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 1127,
-                                                                columnNumber: 21
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                                                children: [
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                            className: "pd-code",
-                                                                            children: "load"
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 1128,
-                                                                            columnNumber: 29
-                                                                        }, this)
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1128,
-                                                                        columnNumber: 25
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "STATE"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1128,
-                                                                        columnNumber: 71
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "A, out"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1128,
-                                                                        columnNumber: 85
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "read by address: int→cell, string→variable"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1128,
-                                                                        columnNumber: 100
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true, {
-                                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 1128,
-                                                                columnNumber: 21
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                                                children: [
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                            className: "pd-code",
-                                                                            children: "store"
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 1129,
-                                                                            columnNumber: 29
-                                                                        }, this)
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1129,
-                                                                        columnNumber: 25
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "STATE"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1129,
-                                                                        columnNumber: 72
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "A, B"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1129,
-                                                                        columnNumber: 86
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "write by address (commits after the tick)"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1129,
-                                                                        columnNumber: 99
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true, {
-                                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 1129,
-                                                                columnNumber: 21
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                                                children: [
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                            className: "pd-code",
-                                                                            children: "operator"
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 1130,
-                                                                            columnNumber: 29
-                                                                        }, this)
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1130,
-                                                                        columnNumber: 25
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "COMPUTE"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1130,
-                                                                        columnNumber: 75
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "A, B, out"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1130,
-                                                                        columnNumber: 91
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "add sub multiply divide lt gt eq neq"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1130,
-                                                                        columnNumber: 109
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true, {
-                                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 1130,
-                                                                columnNumber: 21
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                                                children: [
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                            className: "pd-code",
-                                                                            children: "if"
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                            lineNumber: 1131,
-                                                                            columnNumber: 29
-                                                                        }, this)
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1131,
-                                                                        columnNumber: 25
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "COMPUTE"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1131,
-                                                                        columnNumber: 69
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "in, A, B, out"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1131,
-                                                                        columnNumber: 85
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "output A if cond ≠ 0 else B"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                        lineNumber: 1131,
-                                                                        columnNumber: 107
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true, {
-                                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                                lineNumber: 1131,
-                                                                columnNumber: 21
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                                                children: [
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                            className: "pd-code",
-                                                                            children: "file"
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                             lineNumber: 1132,
                                                                             columnNumber: 29
                                                                         }, this)
@@ -7700,25 +7401,25 @@ function DocsSite() {
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "DISK"
+                                                                        children: "VALUES"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1132,
-                                                                        columnNumber: 71
+                                                                        columnNumber: 72
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "per op, out"
+                                                                        children: "out"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1132,
-                                                                        columnNumber: 84
+                                                                        columnNumber: 87
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "read write delete rename mkdir list exists"
+                                                                        children: "a constant: int, number, string, list"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1132,
-                                                                        columnNumber: 104
+                                                                        columnNumber: 99
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
@@ -7731,7 +7432,7 @@ function DocsSite() {
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                             className: "pd-code",
-                                                                            children: "label"
+                                                                            children: "read"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                             lineNumber: 1133,
@@ -7743,25 +7444,25 @@ function DocsSite() {
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "CONTROL"
+                                                                        children: "STATE"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1133,
-                                                                        columnNumber: 72
+                                                                        columnNumber: 71
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                         children: "out"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1133,
-                                                                        columnNumber: 88
+                                                                        columnNumber: 85
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "region name; first label = entry"
+                                                                        children: "variable value at tick start (unset = 0)"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1133,
-                                                                        columnNumber: 100
+                                                                        columnNumber: 97
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
@@ -7774,7 +7475,7 @@ function DocsSite() {
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                             className: "pd-code",
-                                                                            children: "jump"
+                                                                            children: "write"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                             lineNumber: 1134,
@@ -7786,25 +7487,25 @@ function DocsSite() {
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "CONTROL"
+                                                                        children: "STATE"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1134,
-                                                                        columnNumber: 71
+                                                                        columnNumber: 72
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "in, A"
+                                                                        children: "in"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1134,
-                                                                        columnNumber: 87
+                                                                        columnNumber: 86
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "continue at label A next tick"
+                                                                        children: "set a variable (commits after the tick)"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1134,
-                                                                        columnNumber: 101
+                                                                        columnNumber: 97
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
@@ -7817,7 +7518,7 @@ function DocsSite() {
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                             className: "pd-code",
-                                                                            children: "jumpif"
+                                                                            children: "load"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                             lineNumber: 1135,
@@ -7829,25 +7530,25 @@ function DocsSite() {
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "CONTROL"
+                                                                        children: "STATE"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1135,
-                                                                        columnNumber: 73
+                                                                        columnNumber: 71
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "in, A, B"
+                                                                        children: "A, out"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1135,
-                                                                        columnNumber: 89
+                                                                        columnNumber: 85
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "jump to A if cond ≠ 0, else B (B optional)"
+                                                                        children: "read by address: int→cell, string→variable"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1135,
-                                                                        columnNumber: 106
+                                                                        columnNumber: 100
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
@@ -7860,7 +7561,7 @@ function DocsSite() {
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                             className: "pd-code",
-                                                                            children: "in"
+                                                                            children: "store"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                             lineNumber: 1136,
@@ -7872,25 +7573,25 @@ function DocsSite() {
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "INPUT"
+                                                                        children: "STATE"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1136,
-                                                                        columnNumber: 69
+                                                                        columnNumber: 72
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "out"
+                                                                        children: "A, B"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1136,
-                                                                        columnNumber: 83
+                                                                        columnNumber: 86
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "KEY: KEYEV: MOUSE: TIME: channels"
+                                                                        children: "write by address (commits after the tick)"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1136,
-                                                                        columnNumber: 95
+                                                                        columnNumber: 99
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
@@ -7903,7 +7604,7 @@ function DocsSite() {
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                             className: "pd-code",
-                                                                            children: "print"
+                                                                            children: "operator"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                             lineNumber: 1137,
@@ -7915,25 +7616,25 @@ function DocsSite() {
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "OUTPUT"
+                                                                        children: "COMPUTE"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1137,
-                                                                        columnNumber: 72
+                                                                        columnNumber: 75
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "in"
+                                                                        children: "A, B, out"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1137,
-                                                                        columnNumber: 87
+                                                                        columnNumber: 91
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "append to the OUTPUT strip"
+                                                                        children: "add sub multiply divide lt gt eq neq"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1137,
-                                                                        columnNumber: 98
+                                                                        columnNumber: 109
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
@@ -7946,7 +7647,7 @@ function DocsSite() {
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                             className: "pd-code",
-                                                                            children: "display"
+                                                                            children: "if"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                             lineNumber: 1138,
@@ -7958,25 +7659,25 @@ function DocsSite() {
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "OUTPUT"
+                                                                        children: "COMPUTE"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1138,
-                                                                        columnNumber: 74
+                                                                        columnNumber: 69
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "in"
+                                                                        children: "in, A, B, out"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1138,
-                                                                        columnNumber: 89
+                                                                        columnNumber: 85
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "named STAGE register, persists"
+                                                                        children: "output A if cond ≠ 0 else B"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1138,
-                                                                        columnNumber: 100
+                                                                        columnNumber: 107
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
@@ -7989,7 +7690,7 @@ function DocsSite() {
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                             className: "pd-code",
-                                                                            children: "xy"
+                                                                            children: "file"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                             lineNumber: 1139,
@@ -8001,25 +7702,25 @@ function DocsSite() {
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "OUTPUT"
+                                                                        children: "DISK"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1139,
-                                                                        columnNumber: 69
+                                                                        columnNumber: 71
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "A, B"
+                                                                        children: "per op, out"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1139,
                                                                         columnNumber: 84
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "move the plotter (x, y)"
+                                                                        children: "read write delete rename mkdir list exists"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1139,
-                                                                        columnNumber: 97
+                                                                        columnNumber: 104
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
@@ -8032,7 +7733,7 @@ function DocsSite() {
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                             className: "pd-code",
-                                                                            children: "gfx"
+                                                                            children: "label"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                             lineNumber: 1140,
@@ -8044,21 +7745,21 @@ function DocsSite() {
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "SCREEN"
+                                                                        children: "CONTROL"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1140,
-                                                                        columnNumber: 70
+                                                                        columnNumber: 72
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "per op"
+                                                                        children: "out"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1140,
-                                                                        columnNumber: 85
+                                                                        columnNumber: 88
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                                        children: "cls pen px rect line circle text"
+                                                                        children: "region name; first label = entry"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                         lineNumber: 1140,
@@ -8069,29 +7770,330 @@ function DocsSite() {
                                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
                                                                 lineNumber: 1140,
                                                                 columnNumber: 21
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
+                                                                children: [
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: "pd-code",
+                                                                            children: "jump"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                            lineNumber: 1141,
+                                                                            columnNumber: 29
+                                                                        }, this)
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1141,
+                                                                        columnNumber: 25
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "CONTROL"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1141,
+                                                                        columnNumber: 71
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "in, A"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1141,
+                                                                        columnNumber: 87
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "continue at label A next tick"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1141,
+                                                                        columnNumber: 101
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true, {
+                                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                lineNumber: 1141,
+                                                                columnNumber: 21
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
+                                                                children: [
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: "pd-code",
+                                                                            children: "jumpif"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                            lineNumber: 1142,
+                                                                            columnNumber: 29
+                                                                        }, this)
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1142,
+                                                                        columnNumber: 25
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "CONTROL"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1142,
+                                                                        columnNumber: 73
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "in, A, B"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1142,
+                                                                        columnNumber: 89
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "jump to A if cond ≠ 0, else B (B optional)"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1142,
+                                                                        columnNumber: 106
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true, {
+                                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                lineNumber: 1142,
+                                                                columnNumber: 21
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
+                                                                children: [
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: "pd-code",
+                                                                            children: "in"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                            lineNumber: 1143,
+                                                                            columnNumber: 29
+                                                                        }, this)
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1143,
+                                                                        columnNumber: 25
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "INPUT"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1143,
+                                                                        columnNumber: 69
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "out"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1143,
+                                                                        columnNumber: 83
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "KEY: KEYEV: MOUSE: TIME: channels"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1143,
+                                                                        columnNumber: 95
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true, {
+                                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                lineNumber: 1143,
+                                                                columnNumber: 21
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
+                                                                children: [
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: "pd-code",
+                                                                            children: "print"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                            lineNumber: 1144,
+                                                                            columnNumber: 29
+                                                                        }, this)
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1144,
+                                                                        columnNumber: 25
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "OUTPUT"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1144,
+                                                                        columnNumber: 72
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "in"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1144,
+                                                                        columnNumber: 87
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "append to the OUTPUT strip"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1144,
+                                                                        columnNumber: 98
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true, {
+                                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                lineNumber: 1144,
+                                                                columnNumber: 21
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
+                                                                children: [
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: "pd-code",
+                                                                            children: "display"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                            lineNumber: 1145,
+                                                                            columnNumber: 29
+                                                                        }, this)
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1145,
+                                                                        columnNumber: 25
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "OUTPUT"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1145,
+                                                                        columnNumber: 74
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "in"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1145,
+                                                                        columnNumber: 89
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "named STAGE register, persists"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1145,
+                                                                        columnNumber: 100
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true, {
+                                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                lineNumber: 1145,
+                                                                columnNumber: 21
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
+                                                                children: [
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: "pd-code",
+                                                                            children: "xy"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                            lineNumber: 1146,
+                                                                            columnNumber: 29
+                                                                        }, this)
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1146,
+                                                                        columnNumber: 25
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "OUTPUT"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1146,
+                                                                        columnNumber: 69
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "A, B"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1146,
+                                                                        columnNumber: 84
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "move the plotter (x, y)"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1146,
+                                                                        columnNumber: 97
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true, {
+                                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                lineNumber: 1146,
+                                                                columnNumber: 21
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
+                                                                children: [
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: "pd-code",
+                                                                            children: "gfx"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                            lineNumber: 1147,
+                                                                            columnNumber: 29
+                                                                        }, this)
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1147,
+                                                                        columnNumber: 25
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "SCREEN"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1147,
+                                                                        columnNumber: 70
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "per op"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1147,
+                                                                        columnNumber: 85
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                                        children: "cls pen px rect line circle text"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                        lineNumber: 1147,
+                                                                        columnNumber: 100
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true, {
+                                                                fileName: "[project]/src/components/docs/DocsSite.tsx",
+                                                                lineNumber: 1147,
+                                                                columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 1124,
+                                                        lineNumber: 1131,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1122,
+                                                lineNumber: 1129,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1121,
+                                            lineNumber: 1128,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
                                             children: "OPERATOR TYPING"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1144,
+                                            lineNumber: 1151,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -8099,14 +8101,14 @@ function DocsSite() {
                                             children: "int ∘ int stays int (divide only when exact); anything with a number gives a number; comparisons give int 1/0; add also concatenates string+string and list+list."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1145,
+                                            lineNumber: 1152,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
                                             children: "HARDWARE CHANNELS"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1150,
+                                            lineNumber: 1157,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -8117,7 +8119,7 @@ function DocsSite() {
                                                     children: "KEY:"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1152,
+                                                    lineNumber: 1159,
                                                     columnNumber: 17
                                                 }, this),
                                                 " RIGHT LEFT UP DOWN SPACE A-Z 0-9 (held); ",
@@ -8126,7 +8128,7 @@ function DocsSite() {
                                                     children: "KEYEV:"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1153,
+                                                    lineNumber: 1160,
                                                     columnNumber: 33
                                                 }, this),
                                                 " LAST (name string) or a key (pressed this tick);",
@@ -8135,7 +8137,7 @@ function DocsSite() {
                                                     children: " MOUSE:"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1155,
+                                                    lineNumber: 1162,
                                                     columnNumber: 17
                                                 }, this),
                                                 " X Y L M R CLK;",
@@ -8144,21 +8146,21 @@ function DocsSite() {
                                                     children: " TIME:"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1156,
+                                                    lineNumber: 1163,
                                                     columnNumber: 17
                                                 }, this),
                                                 " TICKS MS SEC DT. Unknown reads int 0."
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1151,
+                                            lineNumber: 1158,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
                                             children: "SCREEN"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1159,
+                                            lineNumber: 1166,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -8166,14 +8168,14 @@ function DocsSite() {
                                             children: "64×64, integers (0,0) to (63,63), 16-color palette, default pen 7 (near-white), painter's order, out-of-bounds clipped."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1160,
+                                            lineNumber: 1167,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
                                             children: "ONE TICK"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1164,
+                                            lineNumber: 1171,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -8181,14 +8183,14 @@ function DocsSite() {
                                             children: "Sources seed (read and in snapshot at tick start) → the wave fires nodes → the first error aborts → writes, stores, disk, gfx and xy commit → a jump becomes the new location."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1165,
+                                            lineNumber: 1172,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
                                             children: "EDITOR"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1170,
+                                            lineNumber: 1177,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -8196,14 +8198,14 @@ function DocsSite() {
                                             children: "double-click = edit node or add from palette; drag from a node's right-edge port to wire; one wire per input port; Delete = remove selection; Ctrl/⌘+Enter = RUN; RESET = reboot (state cleared, disk kept); CLR = empty the canvas."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1171,
+                                            lineNumber: 1178,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
                                             children: "FILES"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1177,
+                                            lineNumber: 1184,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -8215,25 +8217,25 @@ function DocsSite() {
                                                     children: ".pol"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1180,
+                                                    lineNumber: 1187,
                                                     columnNumber: 29
                                                 }, this),
                                                 " format is lossless and byte-stable."
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1178,
+                                            lineNumber: 1185,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                    lineNumber: 1119,
+                                    lineNumber: 1126,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 1118,
+                                lineNumber: 1125,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("footer", {
@@ -8247,7 +8249,7 @@ function DocsSite() {
                                                 children: " src/shape-computer/isa.ts"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1189,
+                                                lineNumber: 1196,
                                                 columnNumber: 15
                                             }, this),
                                             ", verified by the test suites in",
@@ -8256,14 +8258,14 @@ function DocsSite() {
                                                 children: " scripts/"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1191,
+                                                lineNumber: 1198,
                                                 columnNumber: 15
                                             }, this),
                                             "). When the machine grows, this document grows with it."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1187,
+                                        lineNumber: 1194,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8274,32 +8276,32 @@ function DocsSite() {
                                                 children: "documentation.md"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1194,
+                                                lineNumber: 1201,
                                                 columnNumber: 37
                                             }, this),
                                             "."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1193,
+                                        lineNumber: 1200,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                lineNumber: 1186,
+                                lineNumber: 1193,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                        lineNumber: 133,
+                        lineNumber: 140,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                lineNumber: 124,
+                lineNumber: 131,
                 columnNumber: 7
             }, this)
         ]
@@ -8328,7 +8330,7 @@ function HeroWave() {
                 produced: produced
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                lineNumber: 1208,
+                lineNumber: 1215,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8343,7 +8345,7 @@ function HeroWave() {
                         children: "OUT"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                        lineNumber: 1217,
+                        lineNumber: 1224,
                         columnNumber: 9
                     }, this),
                     done ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -8351,26 +8353,26 @@ function HeroWave() {
                         children: "2"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                        lineNumber: 1218,
+                        lineNumber: 1225,
                         columnNumber: 17
                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                         className: "pd-term-empty",
                         children: "…"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                        lineNumber: 1218,
+                        lineNumber: 1225,
                         columnNumber: 58
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                lineNumber: 1216,
+                lineNumber: 1223,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/docs/DocsSite.tsx",
-        lineNumber: 1207,
+        lineNumber: 1214,
         columnNumber: 5
     }, this);
 }
@@ -8383,7 +8385,7 @@ function BuildSheet({ nodes, wires }) {
                 children: "BUILD SHEET · NODES AND WIRES"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                lineNumber: 1231,
+                lineNumber: 1238,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8401,46 +8403,46 @@ function BuildSheet({ nodes, wires }) {
                                                 children: "#"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1235,
+                                                lineNumber: 1242,
                                                 columnNumber: 24
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                 children: "name"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1235,
+                                                lineNumber: 1242,
                                                 columnNumber: 34
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                 children: "kind"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1235,
+                                                lineNumber: 1242,
                                                 columnNumber: 47
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                 children: "position"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1235,
+                                                lineNumber: 1242,
                                                 columnNumber: 60
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                 children: "config"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1235,
+                                                lineNumber: 1242,
                                                 columnNumber: 77
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1235,
+                                        lineNumber: 1242,
                                         columnNumber: 20
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                    lineNumber: 1235,
+                                    lineNumber: 1242,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -8450,14 +8452,14 @@ function BuildSheet({ nodes, wires }) {
                                                     children: i + 1
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1239,
+                                                    lineNumber: 1246,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                     children: r[0]
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1240,
+                                                    lineNumber: 1247,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -8466,48 +8468,48 @@ function BuildSheet({ nodes, wires }) {
                                                         children: r[1]
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                        lineNumber: 1241,
+                                                        lineNumber: 1248,
                                                         columnNumber: 23
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1241,
+                                                    lineNumber: 1248,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                     children: r[2]
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1242,
+                                                    lineNumber: 1249,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                     children: r[3]
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1243,
+                                                    lineNumber: 1250,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, r[0], true, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1238,
+                                            lineNumber: 1245,
                                             columnNumber: 17
                                         }, this))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                    lineNumber: 1236,
+                                    lineNumber: 1243,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                            lineNumber: 1234,
+                            lineNumber: 1241,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                        lineNumber: 1233,
+                        lineNumber: 1240,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -8522,32 +8524,32 @@ function BuildSheet({ nodes, wires }) {
                                                 children: "wire"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1251,
+                                                lineNumber: 1258,
                                                 columnNumber: 24
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                 children: "from"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1251,
+                                                lineNumber: 1258,
                                                 columnNumber: 37
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                 children: "to (port)"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                lineNumber: 1251,
+                                                lineNumber: 1258,
                                                 columnNumber: 50
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                        lineNumber: 1251,
+                                        lineNumber: 1258,
                                         columnNumber: 20
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                    lineNumber: 1251,
+                                    lineNumber: 1258,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -8557,55 +8559,55 @@ function BuildSheet({ nodes, wires }) {
                                                     children: r[0]
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1255,
+                                                    lineNumber: 1262,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                     children: r[1]
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1256,
+                                                    lineNumber: 1263,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                     children: r[2]
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                                    lineNumber: 1257,
+                                                    lineNumber: 1264,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, r[0], true, {
                                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                            lineNumber: 1254,
+                                            lineNumber: 1261,
                                             columnNumber: 17
                                         }, this))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/DocsSite.tsx",
-                                    lineNumber: 1252,
+                                    lineNumber: 1259,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/docs/DocsSite.tsx",
-                            lineNumber: 1250,
+                            lineNumber: 1257,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/DocsSite.tsx",
-                        lineNumber: 1249,
+                        lineNumber: 1256,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/docs/DocsSite.tsx",
-                lineNumber: 1232,
+                lineNumber: 1239,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/docs/DocsSite.tsx",
-        lineNumber: 1230,
+        lineNumber: 1237,
         columnNumber: 5
     }, this);
 }

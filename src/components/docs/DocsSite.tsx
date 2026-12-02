@@ -107,7 +107,14 @@ export default function DocsSite() {
         <span className="pd-brand"><span className="pd-brand-dot" />POLIAC</span>
         <span className="pd-top-meta">DOCUMENTATION · v0.2</span>
         <span className="pd-spacer" />
-        <a className="pd-toplink" href="/">OPEN THE MACHINE</a>
+        <a
+          className="pd-toplink"
+          href="https://gochan562.github.io/POLIAC/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          OPEN THE MACHINE
+        </a>
       </header>
 
       <nav className="pd-side">
