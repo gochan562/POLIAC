@@ -1,8 +1,8 @@
 'use client'
 
-import { Machine } from "../shape-computer/Machine";
+import { ShapeComputer } from "@/shape-computer/ShapeComputer";
 import "@/shape-computer/machine.css";
 
 export default function Home() {
-    return <Machine />;
+  return <ShapeComputer />;
 }

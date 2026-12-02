@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "generated": "2026-12-01T00:00:00.000Z",
+  "apps": [
+    {
+      "id": "add",
+      "name": "1+1",
+      "desc": "two int constants flow into ADD and print — the smallest program",
+      "cat": "getting-started",
+      "file": "add.pol"
+    },
+    {
+      "id": "mul",
+      "name": "2x3",
+      "desc": "2 × 3 through MUL: constants on A and B, one output",
+      "cat": "getting-started",
+      "file": "mul.pol"
+    },
+    {
+      "id": "comp",
+      "name": "2x(3+4)",
+      "desc": "operators compose: (3+4) × 2 — an output flows into the next input",
+      "cat": "getting-started",
+      "file": "comp.pol"
+    },
+    {
+      "id": "str",
+      "name": "string",
+      "desc": "a string constant prints to the console",
+      "cat": "getting-started",
+      "file": "str.pol"
+    },
+    {
+      "id": "list",
+      "name": "list",
+      "desc": "a list constant [1, 2, 3] prints — lists are values, not node kinds",
+      "cat": "getting-started",
+      "file": "list.pol"
+    },
+    {
+      "id": "counter",
+      "name": "counter",
+      "desc": "x := x + 1 every tick: read, add, write — state over time",
+      "cat": "getting-started",
+      "file": "counter.pol"
+    },
+    {
+      "id": "bounce",
+      "name": "bounce",
+      "desc": "a counter that climbs to 5 then folds back to 0",
+      "cat": "getting-started",
+      "file": "bounce.pol"
+    },
+    {
+      "id": "ram",
+      "name": "ram",
+      "desc": "memory cells: load → +1 → store, and a string parked at cell 3",
+      "cat": "getting-started",
+      "file": "ram.pol"
+    },
+    {
+      "id": "while",
+      "name": "while",
+      "desc": "a while-loop as regions: START tests x < 5, BODY increments, END halts",
+      "cat": "getting-started",
+      "file": "while.pol"
+    },
+    {
+      "id": "hello",
+      "name": "hello",
+      "desc": "hello world on the virtual display: cls, pen, then text",
+      "cat": "getting-started",
+      "file": "hello.pol"
+    },
+    {
+      "id": "array",
+      "name": "array",
+      "desc": "an array walk: INIT fills cells 0..4, the PC loops until sum = 150, via computed addresses",
+      "cat": "simulations",
+      "file": "array.pol"
+    },
+    {
+      "id": "bouncy",
+      "name": "bouncy",
+      "desc": "the DVD ball: velocity, walls, corner-detected color flips — run it under LOOP",
+      "cat": "simulations",
+      "file": "bouncy.pol"
+    },
+    {
+      "id": "chrono",
+      "name": "chrono",
+      "desc": "the clock hardware: MS, SEC, DT and TICKS readouts, live",
+      "cat": "simulations",
+      "file": "chrono.pol"
+    },
+    {
+      "id": "keymove",
+      "name": "keymove",
+      "desc": "x advances while KEY:RIGHT is held — input hardware → state → display",
+      "cat": "games",
+      "file": "keymove.pol"
+    },
+    {
+      "id": "move",
+      "name": "move",
+      "desc": "steer a shape with the arrow keys on the XY plotter — movement, no win condition yet",
+      "cat": "games",
+      "file": "move.pol"
+    },
+    {
+      "id": "pong",
+      "name": "pong",
+      "desc": "two-player pong: W/S left paddle, UP/DOWN right paddle, ball bounces and scores",
+      "cat": "games",
+      "file": "pong.pol"
+    },
+    {
+      "id": "bank",
+      "name": "bank",
+      "desc": "GOLD compounds through string-addressed state — read, load and a computed name agree",
+      "cat": "applications",
+      "file": "bank.pol"
+    },
+    {
+      "id": "paint",
+      "name": "paint",
+      "desc": "the mouse is a 1×1 brush: hold the left button to draw on the screen",
+      "cat": "applications",
+      "file": "paint.pol"
+    },
+    {
+      "id": "kbd",
+      "name": "kbd",
+      "desc": "a keyboard readout: KEYEV:LAST types each key onto the display",
+      "cat": "applications",
+      "file": "kbd.pol"
+    },
+    {
+      "id": "countdown",
+      "name": "countdown",
+      "desc": "two-counter Minsky machine: A := A−1 until zero, then halt",
+      "cat": "operating-systems",
+      "file": "countdown.pol"
+    },
+    {
+      "id": "countup",
+      "name": "countup",
+      "desc": "two-counter Minsky machine: A := A+1 forever (unbounded counting)",
+      "cat": "operating-systems",
+      "file": "countup.pol"
+    },
+    {
+      "id": "double",
+      "name": "double",
+      "desc": "two-counter Minsky machine: A := 2A by repeated INC",
+      "cat": "operating-systems",
+      "file": "double.pol"
+    },
+    {
+      "id": "halve",
+      "name": "halve",
+      "desc": "two-counter Minsky machine: A := A/2 by DECJZ loop",
+      "cat": "operating-systems",
+      "file": "halve.pol"
+    },
+    {
+      "id": "multiply",
+      "name": "multiply",
+      "desc": "four-register Minsky machine: C := A × B",
+      "cat": "operating-systems",
+      "file": "multiply.pol"
+    },
+    {
+      "id": "vfs",
+      "name": "vfs",
+      "desc": "the disk: write /docs files, list the directory, read them back",
+      "cat": "operating-systems",
+      "file": "vfs.pol"
+    }
+  ]
+}

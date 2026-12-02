@@ -1,0 +1,781 @@
+     1→"use client";
+     2→
+     3→import { useEffect, useRef, useState } from "react";
+     4→import type { Connection, Ev, Node, Program, Value } from "./types";
+     5→import { COLOR, dia, diamond, evaluate, fmt, path, poly, port, star, uid } from "./evaluator";
+     6→import { Runtime, codeToKeyName } from "./runtime";
+     7→import { DEMOS } from "./demos";
+     8→
+     9→type PalEntry = {
+    10→  kind: Node["kind"];
+    11→  label: string;
+    12→  glyph: string;
+    13→  op?: "add" | "multiply" | "divide" | "lt" | "gt" | "eq";
+    14→  val?: Value;
+    15→  name?: string;
+    16→};
+    17→
+    18→const PAL: PalEntry[] = [
+    19→  { kind: "value", label: "INT", glyph: "○", val: { valueType: "int", value: 5 } },
+    20→  { kind: "value", label: "NUM", glyph: "○", val: { valueType: "number", value: 3.14 } },
+    21→  { kind: "value", label: "STR", glyph: "○", val: { valueType: "string", value: "x" } },
+    22→  { kind: "list",  label: "LIST", glyph: "□", val: { valueType: "list", items: [
+    23→    { valueType: "int", value: 1 }, { valueType: "int", value: 2 }, { valueType: "int", value: 3 } ] } },
+    24→  { kind: "operator", label: "ADD", glyph: "□", op: "add" },
+    25→  { kind: "operator", label: "MUL", glyph: "⬟", op: "multiply" },
+    26→  { kind: "operator", label: "DIV", glyph: "★", op: "divide" },
+    27→  { kind: "operator", label: "LT",  glyph: "△", op: "lt" },
+    28→  { kind: "operator", label: "GT",  glyph: "△", op: "gt" },
+    29→  { kind: "operator", label: "EQ",  glyph: "△", op: "eq" },
+    30→  { kind: "if",      label: "IF",  glyph: "◇" },
+    31→  { kind: "read",    label: "READ", glyph: "◍", name: "x" },
+    32→  { kind: "write",   label: "WRITE",glyph: "▣", name: "x" },
+    33→  { kind: "key",     label: "KEY",  glyph: "◉", name: "RIGHT" },
+    34→  { kind: "display", label: "DISP", glyph: "▭", name: "out" },
+    35→  { kind: "xy",      label: "XY",   glyph: "▣" },
+    36→  { kind: "print",   label: "PRINT", glyph: "⬢" },
+    37→];
+    38→
+    39→function opLabel(op?: string): string {
+    40→  if (op === "add") return "+";
+    41→  if (op === "multiply") return "×";
+    42→  if (op === "divide") return "÷";
+    43→  if (op === "lt") return "<";
+    44→  if (op === "gt") return ">";
+    45→  if (op === "eq") return "=";
+    46→  return "?";
+    47→}
+    48→
+    49→function inputPorts(n: Node): Array<{ port: string; x: number; y: number }> {
+    50→  if (n.kind === "operator") {
+    51→    return [{ port: "A", ...port(n, "A") }, { port: "B", ...port(n, "B") }];
+    52→  }
+    53→  if (n.kind === "if") {
+    54→    return [{ port: "in", ...port(n, "in") }, { port: "A", ...port(n, "A") }, { port: "B", ...port(n, "B") }];
+    55→  }
+    56→  if (n.kind === "xy") {
+    57→    return [{ port: "A", ...port(n, "A") }, { port: "B", ...port(n, "B") }];
+    58→  }
+    59→  if (n.kind === "print" || n.kind === "list" || n.kind === "write" || n.kind === "display") {
+    60→    return [{ port: "in", ...port(n, "in") }];
+    61→  }
+    62→  return [];
+    63→}
+    64→
+    65→export function Machine() {
+    66→  const [prog, setProg] = useState<Program>({ nodes: [], conns: [] });
+    67→  const [sel, setSel] = useState<string | null>(null);
+    68→  const [editId, setEditId] = useState<string | null>(null);
+    69→  const [activeNodes, setActiveNodes] = useState<Set<string>>(new Set());
+    70→  const [activeConns, setActiveConns] = useState<Set<string>>(new Set());
+    71→  const [produced, setProduced] = useState<Record<string, Value>>({});
+    72→  const [outs, setOuts] = useState<Value[]>([]);
+    73→  const [errs, setErrs] = useState<string[]>([]);
+    74→  const [running, setRunning] = useState(false);
+    75→  const [looping, setLooping] = useState(false);
+    76→  const [stageTick, setStageTick] = useState(0);
+    77→  const [dragConn, setDragConn] = useState<{ from: string; x: number; y: number } | null>(null);
+    78→  const [highlightPort, setHighlightPort] = useState<{ id: string; port: string } | null>(null);
+    79→  // Canvas view: pan offset (screen px) + zoom factor.
+    80→  const [view, setView] = useState({ x: 0, y: 0, zoom: 1 });
+    81→  const viewRef = useRef(view);
+    82→  viewRef.current = view;
+    83→
+    84→  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    85→  const svgRef = useRef<SVGSVGElement | null>(null);
+    86→  const rt = useRef<Runtime>(new Runtime());
+    87→  const loopTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+    88→
+    89→  const addNode = (p: PalEntry, x: number, y: number) => {
+    90→    const n: Node = { id: uid("n"), kind: p.kind, x, y, value: p.val, op: p.op, name: p.name };
+    91→    setProg((s) => ({ ...s, nodes: [...s.nodes, n] }));
+    92→    setSel(n.id);
+    93→  };
+    94→  const moveNode = (id: string, x: number, y: number) =>
+    95→    setProg((s) => ({ ...s, nodes: s.nodes.map((n) => (n.id === id ? { ...n, x, y } : n)) }));
+    96→  const delNode = (id: string) =>
+    97→    setProg((s) => ({ nodes: s.nodes.filter((n) => n.id !== id), conns: s.conns.filter((c) => c.from !== id && c.to !== id) }));
+    98→  const delConn = (id: string) => setProg((s) => ({ ...s, conns: s.conns.filter((c) => c.id !== id) }));
+    99→  const link = (from: string, to: string, portArg?: "A" | "B") =>
+   100→    setProg((s) => {
+   101→      const filtered = s.conns.filter((c) =>
+   102→        c.to === to ? (portArg ? c.port !== portArg : false) : true
+   103→      );
+   104→      if (filtered.some((c) => c.from === from && c.to === to && c.port === portArg)) return s;
+   105→      const c: Connection = { id: uid("c"), from, to, port: portArg };
+   106→      return { ...s, conns: [...filtered, c] };
+   107→    });
+   108→  const clear = () => {
+   109→    if (!prog.nodes.length) return;
+   110→    if (!confirm("CLEAR machine?")) return;
+   111→    stopLoop();
+   112→    rt.current.reset();
+   113→    setProg({ nodes: [], conns: [] });
+   114→    setOuts([]); setErrs([]); setActiveNodes(new Set()); setActiveConns(new Set()); setProduced({}); setSel(null);
+   115→    setView({ x: 0, y: 0, zoom: 1 });
+   116→    setStageTick(t => t + 1);
+   117→  };
+   118→  const loadDemo = (id: string) => {
+   119→    const d = DEMOS.find((x) => x.id === id);
+   120→    if (!d) return;
+   121→    stopLoop();
+   122→    rt.current.reset();
+   123→    const map = new Map<string, string>();
+   124→    const nodes = d.program.nodes.map((n) => { const id = uid("n"); map.set(n.id, id); return { ...n, id }; });
+   125→    const conns = d.program.conns.map((c) => ({ ...c, id: uid("c"), from: map.get(c.from)!, to: map.get(c.to)! }));
+   126→    setProg({ nodes, conns });
+   127→    setOuts([]); setErrs([]); setActiveNodes(new Set()); setActiveConns(new Set()); setProduced({}); setSel(null);
+   128→    setView({ x: 0, y: 0, zoom: 1 });
+   129→    setStageTick(t => t + 1);
+   130→  };
+   131→  const setValue = (id: string, v: Value) =>
+   132→    setProg((s) => ({ ...s, nodes: s.nodes.map((n) => (n.id === id ? { ...n, value: v } : n)) }));
+   133→  const setName = (id: string, name: string) =>
+   134→    setProg((s) => ({ ...s, nodes: s.nodes.map((n) => (n.id === id ? { ...n, name } : n)) }));
+   135→
+   136→  const run = () => {
+   137→    if (timer.current) clearTimeout(timer.current);
+   138→    setActiveNodes(new Set()); setActiveConns(new Set()); setProduced({});
+   139→    setOuts([]); setErrs([]); setRunning(true);
+   140→    const r = rt.current.tick(prog);
+   141→    setStageTick(t => t + 1);
+   142→    if (!r.evs.length) { setRunning(false); if (r.errs.length) setErrs(r.errs); return; }
+   143→    let i = 0;
+   144→    const aN = new Set<string>(), aC = new Set<string>();
+   145→    const prod = {};
+   146→    const tick = () => {
+   147→      if (i >= r.evs.length) {
+   148→        setRunning(false); setActiveNodes(new Set()); setActiveConns(new Set());
+   149→        if (r.errs.length) setErrs(r.errs);
+   150→        return;
+   151→      }
+   152→      const e: Ev = r.evs[i++];
+   153→      if (e.type === "node") { aN.add(e.id); setActiveNodes(new Set(aN)); }
+   154→      else if (e.type === "conn") { aC.add(e.id); setActiveConns(new Set(aC)); }
+   155→      else if (e.type === "produce") { prod[e.id] = e.value; setProduced({ ...prod }); }
+   156→      else if (e.type === "out") setOuts((p) => [...p, e.value]);
+   157→      else if (e.type === "err") {
+   158→        setErrs((p) => [...p, e.msg]);
+   159→        if (e.id) setActiveNodes(new Set([e.id]));
+   160→      }
+   161→      timer.current = setTimeout(tick, 180);
+   162→    };
+   163→    timer.current = setTimeout(tick, 50);
+   164→  };
+   165→
+   166→  const startLoop = () => {
+   167→    stopLoop();
+   168→    setLooping(true);
+   169→    setActiveNodes(new Set()); setActiveConns(new Set()); setOuts([]); setErrs([]);
+   170→    loopTimer.current = setInterval(() => {
+   171→      const r = rt.current.tick(prog);
+   172→      setStageTick(t => t + 1);
+   173→      const aN = new Set<string>();
+   174→      const aC = new Set<string>();
+   175→      for (const e of r.evs) {
+   176→        if (e.type === "node") aN.add(e.id);
+   177→        if (e.type === "conn") aC.add(e.id);
+   178→      }
+   179→      setActiveNodes(aN); setActiveConns(aC);
+   180→      setProduced({ ...r.produced });
+   181→      if (r.errs.length) setErrs(r.errs);
+   182→    }, 200);
+   183→  };
+   184→  const stopLoop = () => {
+   185→    if (loopTimer.current) { clearInterval(loopTimer.current); loopTimer.current = null; }
+   186→    setLooping(false);
+   187→    setActiveNodes(new Set()); setActiveConns(new Set());
+   188→  };
+   189→  const reset = () => {
+   190→    rt.current.reset();
+   191→    setOuts([]); setErrs([]); setActiveNodes(new Set()); setActiveConns(new Set()); setProduced({});
+   192→    setStageTick(t => t + 1);
+   193→  };
+   194→
+   195→  useEffect(() => () => {
+   196→    if (timer.current) clearTimeout(timer.current);
+   197→    if (loopTimer.current) clearInterval(loopTimer.current);
+   198→  }, []);
+   199→
+   200→  // wheel zoom (non-passive listener so preventDefault works)
+   201→  useEffect(() => {
+   202→    const svg = svgRef.current;
+   203→    if (!svg) return;
+   204→    const onWheel = (e: WheelEvent) => {
+   205→      e.preventDefault();
+   206→      const rect = svg.getBoundingClientRect();
+   207→      if (!rect) return;
+   208→      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+   209→      const v = viewRef.current;
+   210→      const cx = (mx - v.x) / v.zoom, cy = (my - v.y) / v.zoom;
+   211→      const factor = e.deltaY < 0 ? 1.1 : 1 / 1.1;
+   212→      const newZoom = Math.max(0.25, Math.min(4, v.zoom * factor));
+   213→      setView({ zoom: newZoom, x: mx - cx * newZoom, y: my - cy * newZoom });
+   214→    };
+   215→    svg.addEventListener("wheel", onWheel, { passive: false });
+   216→    return () => svg.removeEventListener("wheel", onWheel);
+   217→  }, []);
+   218→
+   219→  useEffect(() => {
+   220→    const onKey = (e: KeyboardEvent) => {
+   221→      const t = e.target as HTMLElement;
+   222→      const inField = t.tagName === "INPUT" || t.tagName === "TEXTAREA";
+   223→      if ((e.key === "Delete" || e.key === "Backspace") && !inField) {
+   224→        if (sel) {
+   225→          e.preventDefault();
+   226→          if (prog.nodes.some((n) => n.id === sel)) delNode(sel);
+   227→          else delConn(sel);
+   228→        }
+   229→        return;
+   230→      }
+   231→      if (e.key === "Escape") { setSel(null); return; }
+   232→      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); run(); return; }
+   233→      const kn = codeToKeyName(e.code);
+   234→      if (kn) {
+   235→        e.preventDefault();
+   236→        rt.current.setKey(kn, true);
+   237→        setStageTick(t => t + 1);
+   238→      }
+   239→    };
+   240→    const onUp = (e: KeyboardEvent) => {
+   241→      const kn = codeToKeyName(e.code);
+   242→      if (kn) {
+   243→        rt.current.setKey(kn, false);
+   244→        setStageTick(t => t + 1);
+   245→      }
+   246→    };
+   247→    window.addEventListener("keydown", onKey);
+   248→    window.addEventListener("keyup", onUp);
+   249→    return () => {
+   250→      window.removeEventListener("keydown", onKey);
+   251→      window.removeEventListener("keyup", onUp);
+   252→    };
+   253→  }, [sel, prog]);
+   254→
+   255→  const toCanvas = (cx: number, cy: number) => {
+   256→    const r = svgRef.current?.getBoundingClientRect();
+   257→    const v = viewRef.current;
+   258→    return { x: (cx - (r?.left ?? 0) - v.x) / v.zoom, y: (cy - (r?.top ?? 0) - v.y) / v.zoom };
+   259→  };
+   260→  const startNodeDrag = (id: string, e: React.MouseEvent) => {
+   261→    if (e.button !== 0) return;
+   262→    e.stopPropagation();
+   263→    setSel(id);
+   264→    const n = prog.nodes.find((x) => x.id === id);
+   265→    if (!n) return;
+   266→    const p = toCanvas(e.clientX, e.clientY);
+   267→    const ox = p.x - n.x, oy = p.y - n.y;
+   268→    const move = (ev: MouseEvent) => { const cp = toCanvas(ev.clientX, ev.clientY); moveNode(id, cp.x - ox, cp.y - oy); };
+   269→    const up = () => { window.removeEventListener("mousemove", move); window.removeEventListener("mouseup", up); };
+   270→    window.addEventListener("mousemove", move); window.addEventListener("mouseup", up);
+   271→  };
+   272→  const startConn = (id: string, e: React.MouseEvent) => {
+   273→    if (e.button !== 0) return;
+   274→    e.stopPropagation();
+   275→    const p = toCanvas(e.clientX, e.clientY);
+   276→    setDragConn({ from: id, x: p.x, y: p.y });
+   277→    const nearRef: { id: string; port: string } | null = { id: "", port: "" };
+   278→    const move = (ev: MouseEvent) => {
+   279→      const cp = toCanvas(ev.clientX, ev.clientY);
+   280→      setDragConn((d) => (d ? { ...d, x: cp.x, y: cp.y } : d));
+   281→      let near: { id: string; port: string } | null = null;
+   282→      for (const n of prog.nodes) {
+   283→        if (n.id === id) continue;
+   284→        for (const pp of inputPorts(n)) {
+   285→          const dx = pp.x - cp.x, dy = pp.y - cp.y;
+   286→          if (Math.sqrt(dx * dx + dy * dy) < 24) near = { id: n.id, port: pp.port };
+   287→        }
+   288→      }
+   289→      if (near) {
+   290→        nearRef.id = near.id; nearRef.port = near.port;
+   291→        setHighlightPort(near);
+   292→      } else {
+   293→        nearRef.id = ""; nearRef.port = "";
+   294→        setHighlightPort(null);
+   295→      }
+   296→    };
+   297→    const up = () => {
+   298→      window.removeEventListener("mousemove", move); window.removeEventListener("mouseup", up);
+   299→      setDragConn(null);
+   300→      if (nearRef.id) {
+   301→        link(id, nearRef.id, nearRef.port === "in" ? undefined : (nearRef.port as "A" | "B"));
+   302→      }
+   303→      setHighlightPort(null);
+   304→    };
+   305→    window.addEventListener("mousemove", move); window.addEventListener("mouseup", up);
+   306→  };
+   307→  // background pan: drag on empty canvas pans the view
+   308→  const onCanvasMouseDown = (e: React.MouseEvent) => {
+   309→    if (e.button !== 0) return;
+   310→    const tgt = e.target as Element;
+   311→    if (tgt.tagName !== "svg" && tgt.id !== "mc-bg") return;
+   312→    setSel(null);
+   313→    let lastX = e.clientX, lastY = e.clientY;
+   314→    const move = (ev: MouseEvent) => {
+   315→      const dx = ev.clientX - lastX, dy = ev.clientY - lastY;
+   316→      lastX = ev.clientX; lastY = ev.clientY;
+   317→      const v = viewRef.current;
+   318→      setView({ ...v, x: v.x + dx, y: v.y + dy });
+   319→    };
+   320→    const up = () => { window.removeEventListener("mousemove", move); window.removeEventListener("mouseup", up); };
+   321→    window.addEventListener("mousemove", move); window.addEventListener("mouseup", up);
+   322→  };
+   323→
+   324→  const editing = prog.nodes.find((n) => n.id === editId);
+   325→
+   326→  void stageTick;
+   327→  const stateSnap = rt.current.stateSnapshot();
+   328→  const displaySnap: Array<{ name: string; value: Value }> = Array.from(rt.current.displays.entries()).map(([name, value]) => ({ name, value }));
+   329→  const xyPos = rt.current.xy;
+   330→  const heldKeys = Array.from(rt.current.inputs);
+   331→
+   332→  return (
+   333→    <div className="mc">
+   334→      <header className="mc-bar">
+   335→        <span className="mc-title">SHAPE COMPUTER</span>
+   336→        <span className="mc-meta">v0.1 · runtime</span>
+   337→        <span className="mc-spacer" />
+   338→        {DEMOS.map((d) => (
+   339→          <button key={d.id} className="mc-btn mc-btn-ghost" onClick={() => loadDemo(d.id)} title={d.name}>{d.name}</button>
+   340→        ))}
+   341→        <button className="mc-btn mc-btn-warn" onClick={clear} disabled={running || looping}>CLR</button>
+   342→        <button className="mc-btn mc-btn-warn" onClick={reset} disabled={running}>RESET</button>
+   343→        <button className="mc-btn mc-btn-ghost" onClick={running ? undefined : run} disabled={running || looping}>{running ? "..." : "RUN"}</button>
+   344→        <button className={`mc-btn mc-btn-go ${looping ? "is-on" : ""}`} onClick={() => (looping ? stopLoop() : startLoop())} disabled={running}>{looping ? "STOP" : "LOOP"}</button>
+   345→      </header>
+   346→
+   347→      <div className="mc-main">
+   348→        <aside className="mc-side">
+   349→          <div className="mc-side-hdr">INSTRUCTIONS</div>
+   350→          {PAL.map((p) => (
+   351→            <button
+   352→              key={p.label}
+   353→              className="mc-inst"
+   354→              draggable
+   355→              onDragStart={(e) => { e.dataTransfer.setData("mc", JSON.stringify(p)); e.dataTransfer.effectAllowed = "copy"; }}
+   356→              onDoubleClick={() => addNode(p, 280, 240)}
+   357→              title={p.label}
+   358→            >
+   359→              <span className="mc-inst-glyph">{p.glyph}</span>
+   360→              <span className="mc-inst-label">{p.label}</span>
+   361→            </button>
+   362→          ))}
+   363→          <div className="mc-side-foot">
+   364→            <div className="mc-leg"><i style={{ background: COLOR.int }} /> INT</div>
+   365→            <div className="mc-leg"><i style={{ background: COLOR.number }} /> NUM</div>
+   366→            <div className="mc-leg"><i style={{ background: COLOR.string }} /> STR</div>
+   367→            <div className="mc-leg"><i style={{ background: COLOR.list }} /> LIST</div>
+   368→            <div className="mc-leg"><i style={{ background: COLOR.read }} /> READ</div>
+   369→            <div className="mc-leg"><i style={{ background: COLOR.write }} /> WRITE</div>
+   370→            <div className="mc-leg"><i style={{ background: COLOR.key }} /> KEY</div>
+   371→            <div className="mc-leg"><i style={{ background: COLOR.if }} /> IF</div>
+   372→            <div className="mc-leg"><i style={{ background: COLOR.display }} /> DISP</div>
+   373→            <div className="mc-leg"><i style={{ background: COLOR.xy }} /> XY</div>
+   374→          </div>
+   375→        </aside>
+   376→
+   377→        <div className="mc-canvas-wrap">
+   378→          <svg
+   379→            ref={svgRef}
+   380→            className="mc-canvas"
+   381→            onMouseDown={onCanvasMouseDown}
+   382→            onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; }}
+   383→            onDrop={(e) => {
+   384→              e.preventDefault();
+   385→              const raw = e.dataTransfer.getData("mc");
+   386→              if (!raw) return;
+   387→              const p = JSON.parse(raw) as PalEntry;
+   388→              const pos = toCanvas(e.clientX, e.clientY);
+   389→              addNode(p, pos.x, pos.y);
+   390→            }}
+   391→          >
+   392→            <defs>
+   393→              <pattern id="mc-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+   394→                <circle cx="0.5" cy="0.5" r="0.6" fill="#1a2433" />
+   395→              </pattern>
+   396→              <marker id="mc-arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+   397→                <path d="M0,0 L6,3 L0,6 z" fill={COLOR.conn} />
+   398→              </marker>
+   399→              <marker id="mc-arr-a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+   400→                <path d="M0,0 L6,3 L0,6 z" fill={COLOR.connActive} />
+   401→              </marker>
+   402→            </defs>
+   403→            <rect id="mc-bg" width="100%" height="100%" fill="url(#mc-grid)" />
+   404→
+   405→            <g transform={`translate(${view.x}, ${view.y}) scale(${view.zoom})`}>
+   406→              {/* connections */}
+   407→              {prog.conns.map((c) => {
+   408→                const f = prog.nodes.find((n) => n.id === c.from);
+   409→                const t = prog.nodes.find((n) => n.id === c.to);
+   410→                if (!f || !t) return null;
+   411→                const a = port(f, "out");
+   412→                const tp = c.port ?? "in";
+   413→                const b = port(t, tp);
+   414→                const active = activeConns.has(c.id);
+   415→                return (
+   416→                  <path
+   417→                    key={c.id}
+   418→                    d={path(a, b)}
+   419→                    className={`mc-conn ${active ? "is-active" : ""} ${sel === c.id ? "is-sel" : ""}`}
+   420→                    fill="none"
+   421→                    stroke={active ? COLOR.connActive : COLOR.conn}
+   422→                    strokeWidth={active ? 2 : 1.25}
+   423→                    markerEnd={active ? "url(#mc-arr-a)" : "url(#mc-arr)"}
+   424→                    onClick={(e) => { e.stopPropagation(); setSel(c.id); }}
+   425→                  />
+   426→                );
+   427→              })}
+   428→
+   429→              {/* dragging preview */}
+   430→              {dragConn && (() => {
+   431→                const f = prog.nodes.find((n) => n.id === dragConn.from);
+   432→                if (!f) return null;
+   433→                const a = port(f, "out");
+   434→                return <path d={path(a, { x: dragConn.x, y: dragConn.y })} fill="none" stroke={COLOR.connActive} strokeWidth="1.5" strokeDasharray="4 3" />;
+   435→              })()}
+   436→
+   437→              {/* nodes */}
+   438→              {prog.nodes.map((n) => {
+   439→                const isSel = sel === n.id;
+   440→                const isAct = activeNodes.has(n.id);
+   441→                const pv = produced[n.id];
+   442→                const v = pv ?? n.value;
+   443→                const stroke =
+   444→                  n.kind === "value" || n.kind === "list"
+   445→                    ? (v ? COLOR[v.valueType] : COLOR.op)
+   446→                    : n.kind === "read" ? COLOR.read
+   447→                    : n.kind === "write" ? COLOR.write
+   448→                    : n.kind === "key" ? COLOR.key
+   449→                    : n.kind === "if" ? COLOR.if
+   450→                    : n.kind === "display" ? COLOR.display
+   451→                    : n.kind === "xy" ? COLOR.xy
+   452→                    : COLOR.op;
+   453→                return (
+   454→                  <g key={n.id} transform={`translate(${n.x},${n.y})`} className={`mc-node ${isSel ? "is-sel" : ""} ${isAct ? "is-active" : ""}`}>
+   455→                    {isAct && <circle r={40} fill="none" stroke={stroke} strokeWidth="0.6" opacity="0.5" className="mc-halo" />}
+   456→
+   457→                    {n.kind === "value" && (() => {
+   458→                      const r = dia(v) / 2;
+   459→                      return (
+   460→                        <>
+   461→                          <circle r={r} fill={stroke} stroke={isSel ? "#fff" : stroke} strokeWidth={isSel ? 2 : 1} opacity="0.95"
+   462→                            onMouseDown={(e) => startNodeDrag(n.id, e)}
+   463→                            onDoubleClick={() => setEditId(n.id)} />
+   464→                          <text textAnchor="middle" dy="0.35em" className="mc-label" fill="#08131f">{fmt(v)}</text>
+   465→                          <circle cx={r} cy={0} r="6" fill="#08131f" stroke={stroke} strokeWidth="1.5" className="mc-port" onMouseDown={(e) => startConn(n.id, e)} />
+   466→                        </>
+   467→                      );
+   468→                    })()}
+   469→
+   470→                    {n.kind === "read" && (() => {
+   471→                      const cv = rt.current.readVar(n.name ?? "_");
+   472→                      const r = dia(cv) / 2;
+   473→                      return (
+   474→                        <>
+   475→                          <circle r={r} fill={stroke} stroke={isSel ? "#fff" : stroke} strokeWidth={isSel ? 2 : 1} opacity="0.95"
+   476→                            onMouseDown={(e) => startNodeDrag(n.id, e)}
+   477→                            onDoubleClick={() => setEditId(n.id)} />
+   478→                          <text textAnchor="middle" dy="-0.1em" className="mc-label-sm" fill="#08131f">{n.name ?? "_"}</text>
+   479→                          <text textAnchor="middle" dy="1em" className="mc-label" fill="#08131f">{fmt(cv)}</text>
+   480→                          <circle cx={r} cy={0} r="6" fill="#08131f" stroke={stroke} strokeWidth="1.5" className="mc-port" onMouseDown={(e) => startConn(n.id, e)} />
+   481→                        </>
+   482→                      );
+   483→                    })()}
+   484→
+   485→                    {n.kind === "key" && (() => {
+   486→                      const pressed = rt.current.isKey((n.name ?? "").toUpperCase());
+   487→                      const r = 18;
+   488→                      return (
+   489→                        <>
+   490→                          <circle r={r} fill={pressed ? stroke : "#0d1626"} stroke={isSel ? "#fff" : stroke} strokeWidth={isSel ? 2 : 1.5} opacity={pressed ? 0.95 : 0.6}
+   491→                            onMouseDown={(e) => startNodeDrag(n.id, e)}
+   492→                            onDoubleClick={() => setEditId(n.id)} />
+   493→                          <text textAnchor="middle" dy="-0.1em" className="mc-label-sm" fill={pressed ? "#08131f" : stroke}>{(n.name ?? "?").slice(0, 5)}</text>
+   494→                          <text textAnchor="middle" dy="1em" className="mc-label" fill={pressed ? "#08131f" : stroke}>{pressed ? "1" : "0"}</text>
+   495→                          <circle cx={r} cy={0} r="6" fill="#08131f" stroke={stroke} strokeWidth="1.5" className="mc-port" onMouseDown={(e) => startConn(n.id, e)} />
+   496→                        </>
+   497→                      );
+   498→                    })()}
+   499→
+   500→                    {n.kind === "list" && (() => {
+   501→                      const w = 80, h = 36;
+   502→                      return (
+   503→                        <>
+   504→                          <rect x={-w / 2} y={-h / 2} width={w} height={h} rx="2" fill="#0d1626" stroke={isSel ? "#fff" : COLOR.list} strokeWidth={isSel ? 1.5 : 1}
+   505→                            onMouseDown={(e) => startNodeDrag(n.id, e)}
+   506→                            onDoubleClick={() => setEditId(n.id)} />
+   507→                          <text textAnchor="middle" dy="0.35em" className="mc-label" fill={COLOR.list}>{fmt(v)}</text>
+   508→                          <circle cx={-w / 2} cy={0} r="6" fill="#08131f" stroke={COLOR.list} strokeWidth="1.5" className="mc-port"
+   509→                            onMouseDown={(e) => e.stopPropagation()} />
+   510→                          <circle cx={w / 2} cy={0} r="6" fill="#08131f" stroke={COLOR.list} strokeWidth="1.5" className="mc-port" onMouseDown={(e) => startConn(n.id, e)} />
+   511→                        </>
+   512→                      );
+   513→                    })()}
+   514→
+   515→                    {n.kind === "operator" && (() => {
+   516→                      const h = 28;
+   517→                      let pts = "", lab = opLabel(n.op);
+   518→                      if (n.op === "add")            pts = poly(4, h);
+   519→                      else if (n.op === "multiply")  pts = poly(5, h);
+   520→                      else if (n.op === "divide")    pts = star(5, h * 1.15, h * 0.5);
+   521→                      else                            pts = poly(3, h * 1.15);
+   522→                      const aP = port(n, "A"), bP = port(n, "B"), oP = port(n, "out");
+   523→                      return (
+   524→                        <>
+   525→                          <polygon points={pts} fill="#0d1626" stroke={isSel ? "#fff" : COLOR.op} strokeWidth={isSel ? 2 : 1.25}
+   526→                            onMouseDown={(e) => startNodeDrag(n.id, e)} />
+   527→                          <text textAnchor="middle" dy="0.35em" className="mc-label" fill={COLOR.op}>{lab}</text>
+   528→                          {pv && (
+   529→                            <g transform={`translate(${h + 18}, 0)`}>
+   530→                              <circle r={dia(pv) / 2} fill={COLOR[pv.valueType]} stroke={COLOR[pv.valueType]} strokeWidth="1" opacity="0.95" className="mc-produced" />
+   531→                              <text textAnchor="middle" dy="0.35em" className="mc-label" fill="#08131f">{fmt(pv)}</text>
+   532→                            </g>
+   533→                          )}
+   534→                          <circle cx={aP.x - n.x} cy={aP.y - n.y} r="6" fill="#08131f" stroke={COLOR.op} strokeWidth="1.5"
+   535→                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "A" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+   536→                          <circle cx={bP.x - n.x} cy={bP.y - n.y} r="6" fill="#08131f" stroke={COLOR.op} strokeWidth="1.5"
+   537→                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "B" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+   538→                          <circle cx={oP.x - n.x} cy={oP.y - n.y} r="6" fill="#08131f" stroke={COLOR.op} strokeWidth="1.5" className="mc-port" onMouseDown={(e) => startConn(n.id, e)} />
+   539→                        </>
+   540→                      );
+   541→                    })()}
+   542→
+   543→                    {n.kind === "if" && (() => {
+   544→                      const h = 32;
+   545→                      const pts = diamond(h);
+   546→                      const iP = port(n, "in"), aP = port(n, "A"), bP = port(n, "B"), oP = port(n, "out");
+   547→                      return (
+   548→                        <>
+   549→                          <polygon points={pts} fill="#0d1626" stroke={isSel ? "#fff" : COLOR.if} strokeWidth={isSel ? 2 : 1.25}
+   550→                            onMouseDown={(e) => startNodeDrag(n.id, e)} />
+   551→                          <text textAnchor="middle" dy="0.35em" className="mc-label-sm" fill={COLOR.if}>IF</text>
+   552→                          {pv && (
+   553→                            <g transform={`translate(${h + 18}, 0)`}>
+   554→                              <circle r={dia(pv) / 2} fill={COLOR[pv.valueType]} stroke={COLOR[pv.valueType]} strokeWidth="1" opacity="0.95" className="mc-produced" />
+   555→                              <text textAnchor="middle" dy="0.35em" className="mc-label" fill="#08131f">{fmt(pv)}</text>
+   556→                            </g>
+   557→                          )}
+   558→                          <circle cx={iP.x - n.x} cy={iP.y - n.y} r="6" fill="#08131f" stroke={COLOR.if} strokeWidth="1.5"
+   559→                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "in" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+   560→                          <circle cx={aP.x - n.x} cy={aP.y - n.y} r="6" fill="#08131f" stroke={COLOR.if} strokeWidth="1.5"
+   561→                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "A" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+   562→                          <circle cx={bP.x - n.x} cy={bP.y - n.y} r="6" fill="#08131f" stroke={COLOR.if} strokeWidth="1.5"
+   563→                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "B" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+   564→                          <circle cx={oP.x - n.x} cy={oP.y - n.y} r="6" fill="#08131f" stroke={COLOR.if} strokeWidth="1.5" className="mc-port" onMouseDown={(e) => startConn(n.id, e)} />
+   565→                        </>
+   566→                      );
+   567→                    })()}
+   568→
+   569→                    {n.kind === "write" && (() => {
+   570→                      const h = 32;
+   571→                      const pts = poly(5, h);
+   572→                      const iP = port(n, "in");
+   573→                      return (
+   574→                        <>
+   575→                          <polygon points={pts} fill="#0d1626" stroke={isSel ? "#fff" : COLOR.write} strokeWidth={isSel ? 2 : 1.25}
+   576→                            onMouseDown={(e) => startNodeDrag(n.id, e)}
+   577→                            onDoubleClick={() => setEditId(n.id)} />
+   578→                          <text textAnchor="middle" dy="-0.1em" className="mc-label-sm" fill={COLOR.write}>WRITE</text>
+   579→                          <text textAnchor="middle" dy="1em" className="mc-label" fill={COLOR.write}>{n.name ?? "_"}</text>
+   580→                          <circle cx={iP.x - n.x} cy={iP.y - n.y} r="6" fill="#08131f" stroke={COLOR.write} strokeWidth="1.5"
+   581→                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "in" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+   582→                        </>
+   583→                      );
+   584→                    })()}
+   585→
+   586→                    {n.kind === "display" && (() => {
+   587→                      const w = 70, h = 32;
+   588→                      const iP = port(n, "in");
+   589→                      const cv = rt.current.displays.get(n.name ?? "_");
+   590→                      return (
+   591→                        <>
+   592→                          <rect x={-w / 2} y={-h / 2} width={w} height={h} rx="1" fill="#0d1626" stroke={isSel ? "#fff" : COLOR.display} strokeWidth={isSel ? 1.5 : 1}
+   593→                            onMouseDown={(e) => startNodeDrag(n.id, e)}
+   594→                            onDoubleClick={() => setEditId(n.id)} />
+   595→                          <text textAnchor="middle" dy="-0.15em" className="mc-label-sm" fill={COLOR.display}>DISP</text>
+   596→                          <text textAnchor="middle" dy="1em" className="mc-label" fill={COLOR.display}>{cv ? fmt(cv) : "—"}</text>
+   597→                          <circle cx={iP.x - n.x} cy={iP.y - n.y} r="6" fill="#08131f" stroke={COLOR.display} strokeWidth="1.5"
+   598→                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "in" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+   599→                        </>
+   600→                      );
+   601→                    })()}
+   602→
+   603→                    {n.kind === "xy" && (() => {
+   604→                      const h = 32;
+   605→                      const aP = port(n, "A"), bP = port(n, "B");
+   606→                      return (
+   607→                        <>
+   608→                          <rect x={-h} y={-h} width={h * 2} height={h * 2} rx="1" fill="#0d1626" stroke={isSel ? "#fff" : COLOR.xy} strokeWidth={isSel ? 1.5 : 1.25}
+   609→                            onMouseDown={(e) => startNodeDrag(n.id, e)} />
+   610→                          <text textAnchor="middle" dy="-0.1em" className="mc-label-sm" fill={COLOR.xy}>XY</text>
+   611→                          {xyPos && <text textAnchor="middle" dy="1em" className="mc-label" fill={COLOR.xy}>{Math.round(xyPos.x)},{Math.round(xyPos.y)}</text>}
+   612→                          <circle cx={aP.x - n.x} cy={aP.y - n.y} r="6" fill="#08131f" stroke={COLOR.xy} strokeWidth="1.5"
+   613→                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "A" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+   614→                          <circle cx={bP.x - n.x} cy={bP.y - n.y} r="6" fill="#08131f" stroke={COLOR.xy} strokeWidth="1.5"
+   615→                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "B" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+   616→                        </>
+   617→                      );
+   618→                    })()}
+   619→
+   620→                    {n.kind === "print" && (() => {
+   621→                      const h = 32;
+   622→                      const pts = poly(6, h * 1.1, 0);
+   623→                      const iP = port(n, "in");
+   624→                      return (
+   625→                        <>
+   626→                          <polygon points={pts} fill="#0d1626" stroke={isSel ? "#fff" : COLOR.op} strokeWidth={isSel ? 2 : 1.25}
+   627→                            onMouseDown={(e) => startNodeDrag(n.id, e)} />
+   628→                          <text textAnchor="middle" dy="-0.15em" className="mc-label-sm" fill={COLOR.op}>PRINT</text>
+   629→                          {pv && <text textAnchor="middle" dy="1.1em" className="mc-label" fill={COLOR[pv.valueType]}>{fmt(pv)}</text>}
+   630→                          <circle cx={iP.x - n.x} cy={iP.y - n.y} r="6" fill="#08131f" stroke={COLOR.op} strokeWidth="1.5"
+   631→                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "in" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+   632→                        </>
+   633→                      );
+   634→                    })()}
+   635→                  </g>
+   636→                );
+   637→              })}
+   638→            </g>
+   639→          </svg>
+   640→        </div>
+   641→
+   642→        <aside className="mc-stage">
+   643→          <div className="mc-stage-hdr">STAGE</div>
+   644→          <div className="mc-stage-sec">
+   645→            <div className="mc-stage-sub">STATE</div>
+   646→            {Object.keys(stateSnap).length === 0
+   647→              ? <div className="mc-stage-empty">—</div>
+   648→              : Object.entries(stateSnap).map(([k, v]) => (
+   649→                  <div key={k} className="mc-stage-row">
+   650→                    <span className="mc-stage-k">{k}</span>
+   651→                    <span className="mc-stage-v" style={{ color: COLOR[v.valueType] }}>{fmt(v)}</span>
+   652→                  </div>
+   653→                ))}
+   654→          </div>
+   655→          <div className="mc-stage-sec">
+   656→            <div className="mc-stage-sub">DISPLAY</div>
+   657→            {displaySnap.length === 0
+   658→              ? <div className="mc-stage-empty">—</div>
+   659→              : displaySnap.map(({ name, value }) => (
+   660→                  <div key={name} className="mc-stage-row">
+   661→                    <span className="mc-stage-k">{name}</span>
+   662→                    <span className="mc-stage-v" style={{ color: COLOR[value.valueType] }}>{fmt(value)}</span>
+   663→                  </div>
+   664→                ))}
+   665→          </div>
+   666→          <div className="mc-stage-sec">
+   667→            <div className="mc-stage-sub">XY</div>
+   668→            <div className="mc-xy-pad">
+   669→              {xyPos ? (
+   670→                <div className="mc-xy-dot" style={{
+   671→                  left: `${Math.max(0, Math.min(100, ((xyPos.x + 50) / 100) * 100))}%`,
+   672→                  top:  `${Math.max(0, Math.min(100, ((xyPos.y + 50) / 100) * 100))}%`,
+   673→                }} />
+   674→              ) : <div className="mc-stage-empty">—</div>}
+   675→            </div>
+   676→          </div>
+   677→          <div className="mc-stage-sec">
+   678→            <div className="mc-stage-sub">KEYS</div>
+   679→            {heldKeys.length === 0
+   680→              ? <div className="mc-stage-empty">—</div>
+   681→              : heldKeys.map((k) => (
+   682→                  <div key={k} className="mc-stage-row">
+   683→                    <span className="mc-stage-k">{k}</span>
+   684→                    <span className="mc-stage-v" style={{ color: COLOR.key }}>1</span>
+   685→                  </div>
+   686→                ))}
+   687→          </div>
+   688→        </aside>
+   689→      </div>
+   690→
+   691→      <footer className="mc-out">
+   692→        <span className="mc-out-prompt">OUTPUT&gt;</span>
+   693→        {outs.length === 0 && errs.length === 0 && <span className="mc-out-empty">{running ? "executing…" : looping ? `tick #${rt.current.tickCount}` : "—"}</span>}
+   694→        {outs.map((o, i) => (
+   695→          <span key={i} className="mc-out-val" style={{ color: COLOR[o.valueType] }}>{fmt(o)}</span>
+   696→        ))}
+   697→        {errs.map((m, i) => (
+   698→          <span key={i} className="mc-out-err">{m}</span>
+   699→        ))}
+   700→        {looping && <span className="mc-out-empty">| tick {rt.current.tickCount}</span>}
+   701→      </footer>
+   702→
+   703→      {editing && (
+   704→        <div className="mc-edit" onMouseDown={() => setEditId(null)}>
+   705→          <form className="mc-edit-form" onMouseDown={(e) => e.stopPropagation()} onSubmit={(e) => { e.preventDefault(); setEditId(null); }}>
+   706→            <div className="mc-edit-hdr">EDIT {editing.kind.toUpperCase()}</div>
+   707→
+   708→            {(editing.kind === "read" || editing.kind === "write" || editing.kind === "key" || editing.kind === "display") && (
+   709→              <div className="mc-edit-row">
+   710→                <label>NAME</label>
+   711→                <input autoFocus className="mc-edit-input" type="text"
+   712→                  defaultValue={editing.name ?? ""}
+   713→                  onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); (e.target as HTMLInputElement).blur(); setEditId(null); } }}
+   714→                  onChange={(e) => setName(editing.id, e.target.value.toUpperCase())}
+   715→                />
+   716→                {editing.kind === "key" && (
+   717→                  <div className="mc-edit-hint">arrows / space → LEFT, RIGHT, UP, DOWN, SPACE</div>
+   718→                )}
+   719→              </div>
+   720→            )}
+   721→
+   722→            {(editing.kind === "value" || editing.kind === "list") && (
+   723→              <>
+   724→                <div className="mc-edit-row">
+   725→                  <label>TYPE</label>
+   726→                  <div className="mc-edit-types">
+   727→                    {(["int", "number", "string", "list"] as const).map((t) => (
+   728→                      <button key={t} type="button" className={`mc-edit-type ${editing.value?.valueType === t ? "is-on" : ""}`} style={{ borderColor: editing.value?.valueType === t ? COLOR[t] : undefined }}
+   729→                        onClick={() => {
+   730→                          if (t === "list") setValue(editing.id, { valueType: "list", items: editing.value?.valueType === "list" ? editing.value.items : [{ valueType: "int", value: 1 }] });
+   731→                          else if (t === "string") setValue(editing.id, { valueType: "string", value: String(editing.value?.value ?? "x") });
+   732→                          else setValue(editing.id, { valueType: t, value: t === "int" ? Math.round(Number(editing.value?.value ?? 0)) : Number(editing.value?.value ?? 0) });
+   733→                        }}>{t}</button>
+   734→                    ))}
+   735→                  </div>
+   736→                </div>
+   737→                {editing.value?.valueType === "list" ? (
+   738→                  <div className="mc-edit-row">
+   739→                    <label>ITEMS (comma-sep)</label>
+   740→                    <input autoFocus className="mc-edit-input"
+   741→                      defaultValue={(editing.value.items ?? []).map((i) => i.valueType === "string" ? `"${i.value}"` : String(i.value)).join(",")}
+   742→                      onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); (e.target as HTMLInputElement).blur(); setEditId(null); } }}
+   743→                      onChange={(e) => {
+   744→                        const raw = e.target.value.split(",").map((s) => s.trim()).filter(Boolean);
+   745→                        const items: Value[] = raw.map((s) => {
+   746→                          if (s.startsWith('"') && s.endsWith('"')) return { valueType: "string", value: s.slice(1, -1) };
+   747→                          const n = Number(s);
+   748→                          if (!isNaN(n)) return { valueType: Number.isInteger(n) ? "int" : "number", value: n };
+   749→                          return { valueType: "string", value: s };
+   750→                        });
+   751→                        setValue(editing.id, { valueType: "list", items });
+   752→                      }}
+   753→                    />
+   754→                  </div>
+   755→                ) : (
+   756→                  <div className="mc-edit-row">
+   757→                    <label>VALUE</label>
+   758→                    <input autoFocus className="mc-edit-input" type={editing.value?.valueType === "string" ? "text" : "number"}
+   759→                      defaultValue={String(editing.value?.value ?? "")}
+   760→                      onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); (e.target as HTMLInputElement).blur(); setEditId(null); } }}
+   761→                      onChange={(e) => {
+   762→                        const t = editing.value?.valueType ?? "int";
+   763→                        if (t === "string") setValue(editing.id, { valueType: "string", value: e.target.value });
+   764→                        else { const n = Number(e.target.value); setValue(editing.id, { valueType: t, value: t === "int" ? Math.round(n) : n }); }
+   765→                      }}
+   766→                    />
+   767→                  </div>
+   768→                )}
+   769→              </>
+   770→            )}
+   771→
+   772→            <div className="mc-edit-foot">
+   773→              <button type="button" className="mc-btn mc-btn-ghost" onClick={() => setEditId(null)}>CLOSE</button>
+   774→            </div>
+   775→          </form>
+   776→        </div>
+   777→      )}
+   778→    </div>
+   779→  );
+   780→}
+   781→

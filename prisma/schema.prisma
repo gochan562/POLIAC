@@ -1,0 +1,15 @@
+// Prisma schema placeholder. POLIAC does not use a database,
+// but the dev harness expects this file to exist.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../db/custom.db"
+}
+
+model Placeholder {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+}
