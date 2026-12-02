@@ -42,7 +42,10 @@ export type AppMeta = {
 export type AppManifest = { version: number; generated: string; apps: AppMeta[] };
 
 // The library root — static files served by Next.js from public/.
-export const LIB_URL = "/pol";
+const BASE_PATH =
+    process.env.NODE_ENV === "production" ? "/POLIAC" : "";
+
+export const LIB_URL = `${BASE_PATH}/pol`;
 const MANIFEST_URL = `${LIB_URL}/manifest.json`;
 
 // Fetch and validate the manifest. Throws with a clear message when the
