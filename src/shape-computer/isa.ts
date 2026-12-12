@@ -51,7 +51,7 @@
 // state space, four nodes — ergonomic names for hands, computed
 // addresses for algorithms.
 
-import type { FileOp, GfxOp, Node, Operator } from "./types";
+import type { FileOp, GfxOp, LogicOp, Node, Operator, Value } from "./types";
 
 export type PortName = "A" | "B" | "C" | "in";
 
@@ -74,6 +74,46 @@ export const GFX_OPS: readonly GfxOp[] =
 
 export const FILE_OPS: readonly FileOp[] =
     ["read", "write", "delete", "rename", "mkdir", "list", "exists"];
+
+// The gate vocabulary: real Boolean truth tables over 1-bit signals.
+// Inputs must be exactly int 0 or 1 — anything else is invalid access,
+// never a numeric approximation.
+export const GATE_OPS: readonly LogicOp[] =
+    ["and", "or", "not", "xor", "nand", "nor", "xnor"];
+
+// ---- typed buses (ISA v3) ----
+// A wire may declare a width in bits (Connection.width). ABSENT = the
+// legacy word wire (any value — every existing program unchanged).
+// PRESENT = a typed bus: values are range-checked unsigned integers.
+// Widths are 1..32 bits; the editor offers the standard word sizes.
+// All bus math is ARITHMETIC (Math.pow(2, w) / div / mod): JS bitwise
+// operators are signed 32-bit and would corrupt 32-bit values.
+export const MAX_BUS = 32;
+export const BUS_WIDTHS: readonly number[] = [1, 4, 8, 16, 32];
+
+export const isBusWidth = (w: unknown): w is number =>
+    typeof w === "number" && Number.isInteger(w) && w >= 1 && w <= MAX_BUS;
+
+// the largest unsigned value a W-bit bus carries (exact: ≤ 2^32-1)
+export const busMax = (w: number): number => Math.pow(2, w) - 1;
+
+// bit i of an unsigned value — arithmetic, no bitwise operators
+export const bitOf = (v: number, i: number): number =>
+    Math.floor(v / Math.pow(2, i)) % 2;
+
+// A strict bit: exactly int 0 or 1 (the gate input discipline).
+export const asBit = (v: Value | undefined): number | null => {
+    if (!v || !num(v)) return null;
+    const n = asNum(v);
+    return (n === 0 || n === 1) ? n : null;
+};
+
+function num(v?: Value): v is Value & { value: number } {
+    return !!v && (v.valueType === "int" || v.valueType === "number");
+}
+function asNum(v: Value): number {
+    return typeof v.value === "number" ? v.value : parseFloat(String(v.value));
+}
 
 // ---- hardware input channels (the `in` node's namespace) ----
 // name = "DEV:CHANNEL", uppercased on read. Unknown device or channel
@@ -141,16 +181,29 @@ const GFX_PORTS: Record<GfxOp, readonly PortSpec[]> = {
     text:  [{ port: "A", label: "x" }, { port: "B", label: "y" }, { port: "in", label: "string" }],
 };
 
+const GATE_PORTS: Record<LogicOp, readonly PortSpec[]> = {
+    and:  [{ port: "A", label: "a" }, { port: "B", label: "b" }],
+    or:   [{ port: "A", label: "a" }, { port: "B", label: "b" }],
+    xor:  [{ port: "A", label: "a" }, { port: "B", label: "b" }],
+    nand: [{ port: "A", label: "a" }, { port: "B", label: "b" }],
+    nor:  [{ port: "A", label: "a" }, { port: "B", label: "b" }],
+    xnor: [{ port: "A", label: "a" }, { port: "B", label: "b" }],
+    not:  [{ port: "in", label: "in" }],
+};
+
 // The port order in each list is also the drawing order in the editor.
-export function inputsOf(n: Pick<Node, "kind" | "op">): readonly PortSpec[] {
+export function inputsOf(n: Pick<Node, "kind" | "op" | "width">): readonly PortSpec[] {
     switch (n.kind) {
         case "value":
         case "read":
         case "in":
         case "label":
+        case "comp": // expanded before evaluation; the editor resolves pins from the def
             return [];
         case "operator":
             return OP_PORTS[(n.op as Operator) ?? "add"] ?? OP_PORTS.add;
+        case "gate":
+            return GATE_PORTS[(n.op as LogicOp) ?? "and"] ?? GATE_PORTS.and;
         case "if":
             return [{ port: "in", label: "cond" }, { port: "A", label: "true" }, { port: "B", label: "false" }];
         case "jump":
@@ -175,28 +228,100 @@ export function inputsOf(n: Pick<Node, "kind" | "op">): readonly PortSpec[] {
         case "print":
         case "display":
             return [{ port: "in", label: "value" }];
+        // ---- hardware primitives (ISA v3) ----
+        case "dff":   // A = D (data), B = CLK (load while 1)
+            return [{ port: "A", label: "D" }, { port: "B", label: "clk" }];
+        case "reg":   // A = data bus, B = load
+            return [{ port: "A", label: "data" }, { port: "B", label: "load" }];
+        case "mux":   // in = sel (0 → A, 1 → B), A/B = data
+            return [{ port: "in", label: "sel" }, { port: "A", label: "data0" }, { port: "B", label: "data1" }];
+        case "demux": // in = data, A = sel → Y0/Y1
+            return [{ port: "in", label: "data" }, { port: "A", label: "sel" }];
+        case "split": // a bus of exactly `width` bits → one 1-bit pin per bit
+            return [{ port: "in", label: "bus" }];
+        case "join":  // A = low bits, B = high bits → one wider bus
+            return [{ port: "A", label: "low" }, { port: "B", label: "high" }];
+        case "slice": // bus → the width-bit field starting at bit `index`
+            return [{ port: "in", label: "bus" }];
+        case "pin":   // a chip's leg: pass-through (in leg forwards inward, out leg outward)
+            return [{ port: "in", label: "in" }];
     }
 }
 
 // Fire readiness: every non-optional declared input has arrived.
-export function ready(n: Pick<Node, "kind" | "op">, ps: { A?: unknown; B?: unknown; C?: unknown; in?: unknown }): boolean {
+export function ready(n: Pick<Node, "kind" | "op" | "width">, ps: { A?: unknown; B?: unknown; C?: unknown; in?: unknown }): boolean {
     return inputsOf(n).every((p) => p.optional || ps[p.port] !== undefined);
+}
+
+// ---- output pins (ISA v3) ----
+// Most parts have one output ("out"). Multi-output parts name their pins:
+// a DFF drives Q (primary) and nQ (inverted); a DEMUX drives Y0/Y1; a
+// SPLIT breaks out one 1-bit pin per bit of its declared width.
+
+export function outPinsOf(n: Pick<Node, "kind" | "width">): readonly string[] {
+    switch (n.kind) {
+        case "dff": return ["Q", "nQ"];
+        case "demux": return ["Y0", "Y1"];
+        case "split": {
+            const w = n.width ?? 1;
+            return Array.from({ length: isBusWidth(w) ? w : 1 }, (_, i) => `b${i}`);
+        }
+        default: return ["out"];
+    }
+}
+
+// The natural width of a part's output, when it is fixed by the part
+// (null = word-level or wire-derived — the fire-time check decides).
+// The fire-time check compares this against each outgoing wire's
+// DECLARED width; undeclared (word) wires are always allowed.
+export function staticOutWidth(n: Pick<Node, "kind" | "width">): number | null {
+    switch (n.kind) {
+        case "gate": case "dff": case "split": return 1;
+        case "reg": case "slice": return isBusWidth(n.width) ? n.width : null;
+        default: return null;
+    }
+}
+
+// ---- input width requirements (ISA v3) ----
+// What width an input wire must declare for strict parts:
+//   null           a word port — any wire, no width constraint
+//   { bits, strict: false }  a declared wire must be exactly `bits`
+//                          wide, but word wires are allowed (gates: the
+//                          value's bit-check is the real gatekeeper)
+//   { bits, strict: true }   the wire MUST declare exactly `bits` bits
+//                          (reg data, split: bit indexing is meaningless
+//                          on an undeclared word)
+export type WidthReq = { bits: number; strict: boolean } | null;
+
+export function inWidthReq(n: Pick<Node, "kind" | "op" | "width" | "index">, port: string): WidthReq {
+    switch (n.kind) {
+        case "gate": case "dff": return { bits: 1, strict: false };
+        case "mux": return port === "in" ? { bits: 1, strict: false } : null;
+        case "demux": return port === "A" ? { bits: 1, strict: false } : null;
+        case "reg": return port === "A" ? (isBusWidth(n.width) ? { bits: n.width, strict: true } : null) : { bits: 1, strict: false };
+        case "split": return isBusWidth(n.width) ? { bits: n.width, strict: true } : null;
+        // slice taps a field of a possibly WIDER bus — the ≥ index+width
+        // check happens at fire time, where the delivered wire width is known
+        default: return null; // join checks both declared widths at fire
+    }
 }
 
 // ---- error vocabulary (single format: ERROR: NAME - ...) ----
 // NAME is op-based where the op IS the node (ADD, FREAD, GFX RECT),
 // kind-based otherwise (IF, JUMP, LOAD…).
 
-export function nodeName(n: Pick<Node, "kind" | "op">): string {
+export function nodeName(n: Pick<Node, "kind" | "op" | "dir">): string {
     if (n.kind === "operator") return String(n.op ?? "").toUpperCase();
     if (n.kind === "file") return `F${String(n.op ?? "").toUpperCase()}`;
     if (n.kind === "gfx") return `GFX ${String(n.op ?? "").toUpperCase()}`;
+    if (n.kind === "gate") return String(n.op ?? "").toUpperCase();
+    if (n.kind === "pin") return n.dir === "out" ? "PIN.OUT" : "PIN.IN";
     return n.kind.toUpperCase();
 }
 
 // "waiting for N input(s)" — the message a node reports when the tick
 // ended with incomplete inputs. Optional ports never count as missing.
-export function waitingFor(n: Pick<Node, "kind" | "op">, ps: { A?: unknown; B?: unknown; C?: unknown; in?: unknown }): string {
+export function waitingFor(n: Pick<Node, "kind" | "op" | "width" | "dir">, ps: { A?: unknown; B?: unknown; C?: unknown; in?: unknown }): string {
     const need = inputsOf(n);
     const missing = need.filter((p) => !p.optional && ps[p.port] === undefined).length;
     // legacy detail suffixes kept: they say WHAT the node is missing
@@ -208,6 +333,6 @@ export function waitingFor(n: Pick<Node, "kind" | "op">, ps: { A?: unknown; B?: 
 }
 
 // The message for an input-less sink that never fired.
-export function noInput(n: Pick<Node, "kind" | "op">): string {
+export function noInput(n: Pick<Node, "kind" | "op" | "dir">): string {
     return `ERROR: ${nodeName(n)} - no input`;
 }

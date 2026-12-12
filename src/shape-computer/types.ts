@@ -13,7 +13,7 @@ export type Value = {
     items?: Value[];
 };
 
-// The node kinds of the POLIAC ISA v2 (§20 — see isa.ts, the
+// The node kinds of the POLIAC ISA (§20 — see isa.ts, the
 // single source of truth for ports, roles and error vocabulary):
 //
 //   sources:  value (any constant), read (variable), in (hardware input
@@ -23,6 +23,10 @@ export type Value = {
 //   sinks:    write, store (state write by value address), print,
 //             display, xy, gfx (display command)
 //   control:  label, jump, jumpif (regions + program counter)
+//   logic:    gate (1-bit boolean ops), dff (D flip-flop), reg (clocked
+//             register), mux, demux — real digital hardware primitives
+//   buses:    split (bus → bits), join (buses → bus), slice (bit field)
+//   chips:    pin (component boundary leg), comp (component instance)
 //
 // `in` replaced the four former input-hardware kinds (key/keyev/mouse/
 // time — identical contracts, four shapes); `list` folded into `value`
@@ -38,9 +42,18 @@ export type NodeKind =
     | "if"
     | "label" | "jump" | "jumpif"
     | "display" | "xy"
-    | "gfx";
+    | "gfx"
+    // hardware primitives (ISA v3): genuine Boolean logic, stateful
+    // parts and typed buses — see docs/ISA.md, the LOGIC/BUS sections
+    | "gate" | "dff" | "reg" | "mux" | "demux"
+    | "split" | "join" | "slice"
+    | "pin" | "comp";
 
 export type Operator = "add" | "sub" | "multiply" | "divide" | "lt" | "gt" | "eq" | "neq";
+
+// The gate vocabulary: real Boolean truth tables over 1-bit signals —
+// never numeric arithmetic approximations (inputs must be exactly 0/1).
+export type LogicOp = "and" | "or" | "not" | "xor" | "nand" | "nor" | "xnor";
 
 // Virtual filesystem operations (§17). One `file` node performs one op;
 // the disk is a directory tree owned by the Runtime (see fs.ts). Reads
@@ -73,17 +86,43 @@ export type Node = {
     y: number;
     //value nodes
     value?: Value;
-    //operator / gfx / file nodes
-    op?: Operator | GfxOp | FileOp;
+    //operator / gfx / file / gate nodes
+    op?: Operator | GfxOp | FileOp | LogicOp;
     name?: string;
+    // bus parts: declared signal width in bits (reg/split/slice; 1..32)
+    width?: number;
+    // slice: the low bit of the extracted field (0..31)
+    index?: number;
+    // pin: which side of the chip boundary this leg sits on
+    dir?: "in" | "out";
+    // comp: the component definition this instance references
+    ref?: string;
 };
 
 export type Connection = {
   id: string
   from: string
   to: string
-  port?: "A" | "B" | "C" | "in"
+  port?: "A" | "B" | "C" | "in" | string // component pins may use any name
+  // which output pin of the source the wire leaves (default "out";
+  // multi-output parts — dff nQ, demux Y0/Y1, split b0.. — name theirs)
+  fromPort?: string
+  // declared bus width in bits (1..32). ABSENT = a word wire: the
+  // legacy untyped connection (any value, existing programs unchanged).
+  // PRESENT = a typed bus: values are range-checked unsigned integers.
+  width?: number
 }
+
+// A reusable component ("chip"): a named sub-circuit stored on the
+// Program. Its boundary legs are `pin` nodes inside `nodes`; everything
+// remains ordinary inspectable circuitry. See graph.ts (expansion) and
+// docs/ISA.md.
+export type ComponentDef = {
+    id: string;
+    name: string;
+    nodes: Node[];
+    conns: Connection[];
+};
 
 // The unified state view handed to evaluate(): ONE address space where
 // a NUMBER key is a memory cell and a STRING key is a named variable
@@ -91,7 +130,20 @@ export type Connection = {
 // stores commit back in the Runtime after the tick (same as write).
 export type Mem = ReadonlyMap<number | string, Value>;
 
-export type Program = { nodes: Node[]; conns : Connection[]};
+export type Program = { nodes: Node[]; conns : Connection[]; components?: ComponentDef[] };
+
+// Optional execution environment for evaluate(): what the Runtime
+// injects beyond the program itself. Absent = pure evaluation with
+// exactly the previous semantics (docs, tests, one-shot evaluation).
+//   injects  node id → tick-start value for read/in sources (replaces
+//            the old per-tick program copy)
+//   ff       node id → stored state of the flip-flops/registers (dff,
+//            reg): their Q output reads the TICK-START value; new state
+//            comes back as Result.ffNext and commits after the tick
+export type EvalEnv = {
+    injects?: ReadonlyMap<string, Value>;
+    ff?: ReadonlyMap<string, Value>;
+};
 
 //Execution events for visualization
 export type Ev =
@@ -125,4 +177,9 @@ export type Result = {
     // next control location (label name) when a jump fired this tick;
     // absent when no jump fired — a flow program then halts (see §12)
     pc?: string;
+    // next-state captures of the stateful logic parts (dff/reg): node id
+    // → the value to store at the tick boundary. The Runtime commits it
+    // after evaluation, so the part's Q output reads its PREVIOUS state
+    // during the tick (the register discipline — no same-tick feedback)
+    ffNext?: Record<string, Value>;
 };

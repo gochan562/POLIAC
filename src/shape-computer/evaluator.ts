@@ -1,5 +1,6 @@
-import type { Connection, Ev, FileOp, GfxCmd, GfxOp, Mem, Node, Program, Result, Value} from "./types";
-import { inputsOf, isSource, noInput, ready, waitingFor } from "./isa";
+import type { Connection, EvalEnv, Ev, FileOp, GfxCmd, GfxOp, LogicOp, Mem, Node, Program, Result, Value} from "./types";
+import { asBit, bitOf, busMax, inWidthReq, inputsOf, isBusWidth, isSource, noInput, nodeName, outPinsOf, ready, staticOutWidth, waitingFor, MAX_BUS } from "./isa";
+import { getCompiled } from "./graph";
 import { cloneFs, decodeFile, encodeValue, fsDelete, fsExists, fsListDir, fsMkdir, fsReadFile, fsRename, fsWriteFile, newFs, type FsDir, type FsErr, type FsOp } from "./fs";
 
 const num = (v?: Value): v is Value & { value: number} =>
@@ -62,26 +63,6 @@ function apply(op: string, a:Value, b:Value):{ok:true; v: Value} | {ok:false; ms
     return {ok: false, msg: "ERROR: UNKNOWN OPERATOR"};
 }
 
-// cycle check: DFS, gray = in-progress
-function hasCycle(p:Program): string[] {
-    const st: Record<string, "w"|"g"|"b"> = {};
-    p.nodes.forEach(n => st[n.id] = "w");
-    const cyc: string[] = [];
-    const out = (id:string) => p.conns.filter((c) => c.from === id);
-    const visit = (id: string)=> {
-        if (st[id] === "g") {
-            cyc.push(id);
-            return;
-        }
-        if (st[id] === "b") return;
-        st[id] = "g";
-        for (const c of out (id)) visit(c.to);
-        st[id] = "b";
-    };
-    p.nodes.forEach((n) => st[n.id] === "w" && visit(n.id));
-    return cyc;
-}
-
 // Control flow — the region a label owns (§12): everything reachable from
 // the label through wires that carry flow, plus every node feeding an
 // active node (its data dependencies must fire so the region has inputs).
@@ -89,34 +70,22 @@ function hasCycle(p:Program): string[] {
 // they never activate (a jumpif must not re-fire inside the region it
 // jumps TO). Labels always seed, so a pulled label still delivers its
 // name string without activating its own region.
-function activeSet(p: Program, entry: Node): Set<string> {
-    const byId = new Map(p.nodes.map((n) => [n.id, n]));
-    const isTargetWire = (c: Connection) => {
-        const t = byId.get(c.to);
-        return !!t && ((t.kind === "jump" && c.port === "A") ||
-            (t.kind === "jumpif" && (c.port === "A" || c.port === "B")));
-    };
-    const act = new Set<string>([entry.id]);
-    const stack = [entry.id];
-    while (stack.length) {
-        const id = stack.pop()!;
-        for (const c of p.conns.filter((cc) => cc.from === id)) {
-            if (isTargetWire(c) || act.has(c.to)) continue;
-            act.add(c.to);
-            stack.push(c.to);
-        }
+// (The traversal itself lives in graph.ts: forward DFS + one reverse BFS
+// over precomputed adjacency, compiled once per program version.)
+
+// A produced value has a natural width on width-typed parts; a wire that
+// declares a DIFFERENT width is a wiring fault — refused at execution
+// (the editor blocks it interactively; this is the backstop). natW ===
+// null (word-level parts) accepts any wire.
+function checkOutWidths(t: Node, natW: number | null, pin: string, conns: readonly Connection[]): string | null {
+    if (natW === null) return null;
+    for (const c of conns) {
+        if (c.from !== t.id) continue;
+        if ((c.fromPort ?? "out") !== pin) continue;
+        if (c.width !== undefined && c.width !== natW)
+            return `ERROR: WIDTH - ${nodeName(t)} output is ${natW} bit${natW === 1 ? "" : "s"} (wire declares ${c.width})`;
     }
-    // backward fixpoint: feeders of active nodes become active (their
-    // values must be produced), but activation does not spread onward
-    // from them to their other consumers
-    let changed = true;
-    while (changed) {
-        changed = false;
-        for (const c of p.conns) {
-            if (act.has(c.to) && !act.has(c.from)) { act.add(c.from); changed = true; }
-        }
-    }
-    return act;
+    return null;
 }
 
 // ---- virtual filesystem (§17) ----
@@ -199,7 +168,12 @@ function gfxCommand(n: Node, ps: { A?: Value; B?: Value; C?: Value; in?: Value }
 // discipline. Mutations are validated against a LAZY CLONE that accumulates
 // the tick's accepted ops (fsWork), and land in r.fsops for the Runtime to
 // replay on the live disk after the tick.
-export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDir = newFs()): Result {
+//
+// `env` carries what the Runtime injects beyond the program: the
+// tick-start values of read/in sources (by node id — no program copy is
+// built per tick) and the stored state of the flip-flops/registers.
+// Omitted = pure evaluation with exactly the original semantics.
+export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDir = newFs(), env: EvalEnv = {}): Result {
     const evs: Ev[] = [];
     const outs: Value[] = [];
     const errs: string[] = [];
@@ -211,23 +185,37 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
     const work = (): FsDir => (fsWork ??= cloneFs(fs));
     const displays: Result["displays"] = [];
     const gfx: GfxCmd[] = [];
+    const ffNext: Record<string, Value> = {}; // stateful parts' tick-boundary captures
     let xy : Result["xy"] = null;
     let nextPc: string | undefined;
     let active: Set<string> | null = null; // control flow: this tick's region
-    if (!p.nodes.length) return {evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc};
-
-    // cycle check
-    const cyc = hasCycle(p);
-    if (cyc.length){
-        const m = "ERROR: CIRCULAR DEPENDENCY";
-        evs.push({ type: "err", msg: m, id: cyc[0]});
+    const finish = (): Result => ({ evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc, ffNext });
+    // error + abort (one shape for every invalid input — id highlights the node)
+    const fail = (m: string, id?: string): Result => {
+        evs.push({ type: "err", msg: m, id });
         errs.push(m);
-        return {evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc};
+        return finish();
+    };
+    if (!p.nodes.length) return finish();
+
+    // the compiled graph: adjacency, cycle check, component expansion and
+    // region analysis — computed once per program version and cached
+    const g = getCompiled(p);
+    if (g.expandError) {
+        evs.push({ type: "err", msg: g.expandError.msg, id: g.expandError.id });
+        errs.push(g.expandError.msg);
+        return finish();
+    }
+    if (g.cycle) {
+        const m = "ERROR: CIRCULAR DEPENDENCY";
+        evs.push({ type: "err", msg: m, id: g.cycle });
+        errs.push(m);
+        return finish();
     }
 
     // ---- control flow: labels partition the program into regions ----
     // Programs without labels evaluate exactly as before (active = null).
-    const labelNodes = p.nodes.filter((n) => n.kind === "label");
+    const labelNodes = g.nodes.filter((n) => n.kind === "label");
     const labelByName = new Map<string, Node>();
     if (labelNodes.length) {
         for (const l of labelNodes) {
@@ -236,7 +224,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                 const m = `ERROR: LABEL - duplicate name "${nm}"`;
                 evs.push({type: "err", msg: m, id: l.id});
                 errs.push(m);
-                return {evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc};
+                return finish();
             }
             labelByName.set(nm, l);
         }
@@ -244,28 +232,39 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
             // a location that no longer exists in this program: execute
             // nothing (freeze) — an invalid location can never corrupt
             // runtime state by restarting mid-state
-            return {evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc};
+            return finish();
         }
         // the entry point is the FIRST label in the program; an explicit
         // pc (from the Runtime) starts at its region
         const entry = labelByName.get(pc ?? (labelNodes[0].name ?? ""))!;
-        active = activeSet(p, entry);
+        active = g.active(entry.id);
     }
-    const nodeById = new Map(p.nodes.map((n) => [n.id, n]));
-    const out = (id:string) => p.conns.filter((c) => c.from === id);
+    const nodeById = g.nodeById;
+    const out = (id: string) => g.outOf.get(id) ?? [];
 
     const valAt : Record<string, Value> = {};
     const done: Record<string, boolean> = {};
     const ports: Record<string, {A?: Value; B?: Value; C?: Value; in?: Value}> = {};
+    // altVal: values on SECONDARY output pins (dff nQ, demux Y1, split b1..)
+    // keyed `${nodeId}·${pin}`; valAt holds every node's primary output
+    const altVal: Record<string, Value> = {};
+    // portW: the DECLARED width each delivered wire had (0 = word wire),
+    // for the wire-derived widths of mux/demux/join
+    const portW: Record<string, Record<string, number>> = {};
     const q: string[] = [];
 
     // seed — the sources (isa.ts): constants, runtime-injected reads
-    // (read = variables, in = hardware channels), and labels
-    for (const n of p.nodes) {
-        if ((n.kind === "value" || n.kind === "read" || n.kind === "in") && n.value){
-            valAt[n.id] = n.value;
-            done[n.id] = true;
-            q.push(n.id);
+    // (read = variables, in = hardware channels), and labels. env.injects
+    // carries the Runtime's tick-start values by node id (no program copy
+    // per tick); a pure evaluate() call seeds from the node's own value.
+    for (const n of g.nodes) {
+        if (n.kind === "value" || n.kind === "read" || n.kind === "in") {
+            const sv = env.injects?.get(n.id) ?? n.value;
+            if (sv) {
+                valAt[n.id] = sv;
+                done[n.id] = true;
+                q.push(n.id);
+            }
         }
         // labels ALWAYS seed: their name string is a jump target, and the
         // active region reads it even while the label's own region is idle
@@ -274,22 +273,84 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
             done[n.id] = true;
             q.push(n.id);
         }
+        // stateful logic parts seed their Q output from the stored state
+        // (tick-start snapshot — the register discipline) and deliver it
+        // immediately; their own fire (a possible state capture) happens
+        // when D/data and clk/load arrive. NOT done: an unwired flip-flop
+        // reports waiting, like any other part with missing inputs.
+        if (n.kind === "dff" || n.kind === "reg") {
+            const qv: Value = env.ff?.get(n.id) ?? { valueType: "int", value: 0 };
+            valAt[n.id] = qv;
+            if (n.kind === "dff") altVal[`${n.id}·nQ`] = { valueType: "int", value: asBit(qv) === 1 ? 0 : 1 };
+            q.push(n.id);
+        }
     }
-    while (q.length) {
-        const src = q.shift()!;
-        const sv = valAt[src];
-        if (!sv) continue;
+    // Wire pickup: which value leaves the source. The primary output is
+    // `valAt` (explicitly naming it — "Q", "Y0", "b0" — also reads it);
+    // any other fromPort reads the secondary-pin map.
+    const resolvePin = (srcId: string, pin: string | undefined): Value | undefined => {
+        if (!pin || pin === "out") return valAt[srcId];
+        const snode = nodeById.get(srcId);
+        if (snode && outPinsOf(snode)[0] === pin) return valAt[srcId];
+        return altVal[`${srcId}·${pin}`];
+    };
+
+    // head-index FIFO (never Array.shift — O(N²) on long queues). The
+    // order is exactly the old shift() order.
+    for (let head = 0; head < q.length; head++) {
+        const src = q[head];
+        if (valAt[src] === undefined) continue; // nothing to deliver (no value seeded)
         for (const c of out(src)) {
             const t = nodeById.get(c.to);
             if (!t) continue;
             // control flow: only the active label's region executes this
             // tick — inactive nodes neither fire nor error
             if (active && !active.has(t.id)) continue;
+            const sv = resolvePin(src, c.fromPort);
+            if (!sv) continue; // named a pin that does not exist (editor prevents) — skip like a missing node
             evs.push({ type: "conn", id: c.id });
             evs.push({ type: "node", id: t.id });
             if (!ports[t.id]) ports[t.id] = {};
             const p = c.port ?? "in";
             ports[t.id][p] = sv;
+            // wire discipline (ISA v3): a DECLARED bus (Connection.width)
+            // carries unsigned integers that must fit; an undeclared wire
+            // is the legacy word wire. Width-strict parts (reg data,
+            // split) additionally demand a declared wire of exactly the
+            // right width; gates demand declared wires to be 1 bit.
+            {
+                const bw = c.width;
+                if (bw !== undefined) {
+                    if (!isBusWidth(bw)) {
+                        const m = `ERROR: BUS - invalid wire width ${bw} (need 1..${32})`;
+                        evs.push({ type: "err", msg: m, id: t.id });
+                        errs.push(m);
+                        return finish();
+                    }
+                    const nv = num(sv) ? asNum(sv) : NaN;
+                    if (!Number.isInteger(nv) || nv < 0 || nv > busMax(bw)) {
+                        const m = Number.isInteger(nv) && nv >= 0
+                            ? `ERROR: BUS - value ${sv.value} does not fit a ${bw}-bit wire`
+                            : `ERROR: BUS - value ${fmt(sv)} is not a bus value (need an unsigned integer)`;
+                        evs.push({ type: "err", msg: m, id: t.id });
+                        errs.push(m);
+                        return finish();
+                    }
+                }
+                const wr = inWidthReq(t, p);
+                if (wr) {
+                    const declared = c.width;
+                    const ok = declared === undefined ? !wr.strict : declared === wr.bits;
+                    if (!ok) {
+                        const got = declared === undefined ? "no declared width" : `${declared} bit${declared === 1 ? "" : "s"}`;
+                        const m = `ERROR: WIDTH - ${nodeName(t)} input needs a ${wr.bits}-bit wire (got ${got})`;
+                        evs.push({ type: "err", msg: m, id: t.id });
+                        errs.push(m);
+                        return finish();
+                    }
+                }
+            }
+            if (c.width !== undefined) (portW[t.id] ??= {})[p] = c.width;
             if (t.kind === "operator" && !done[t.id]){
                 const ps = ports[t.id];
                 if (ready(t, ps)) {
@@ -297,7 +358,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                     if ("msg" in r) {
                         evs.push({ type: "err", msg: r.msg, id: t.id });
                         errs.push(r.msg);
-                        return { evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc };
+                        return finish();
                     }
 
                     valAt[t.id] = r.v;
@@ -317,7 +378,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                         const m = "ERROR: IF - invalid condition (need number)";
                         evs.push({type: "err", msg: m, id: t.id});
                         errs.push(m);
-                        return { evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc };
+                        return finish();
                     }
                     const result = asNum(ps.in) !== 0 ? ps.A! : ps.B!;
                     valAt[t.id] = result;
@@ -339,7 +400,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                             : "ERROR: JUMP - invalid target (need label name string)";
                         evs.push({ type: "err", msg: m, id: t.id });
                         errs.push(m);
-                        return { evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc };
+                        return finish();
                     }
                     done[t.id] = true;
                     nextPc = tgt.name ?? "";
@@ -356,7 +417,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                         const m = "ERROR: JUMPIF - invalid condition (need number)";
                         evs.push({ type: "err", msg: m, id: t.id });
                         errs.push(m);
-                        return { evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc };
+                        return finish();
                     }
                     done[t.id] = true;
                     const take = asNum(ps.in) !== 0;
@@ -369,7 +430,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                                 : "ERROR: JUMPIF - invalid target (need label name string)";
                             evs.push({ type: "err", msg: m, id: t.id });
                             errs.push(m);
-                            return { evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc };
+                            return finish();
                         }
                         nextPc = tgt.name ?? "";
                         evs.push({ type: "jump", id: t.id, target: nextPc });
@@ -397,7 +458,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                         const m = "ERROR: LOAD - invalid address (need integer >= 0 or a string name)";
                         evs.push({type: "err", msg: m, id: t.id});
                         errs.push(m);
-                        return { evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc };
+                        return finish();
                     }
                     // tick-start state snapshot; uninitialized -> int 0
                     const v = mem.get(a) ?? {valueType: "int", value: 0};
@@ -420,7 +481,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                         const m = "ERROR: STORE - invalid address (need integer >= 0 or a string name)";
                         evs.push({type: "err", msg: m, id: t.id});
                         errs.push(m);
-                        return { evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc };
+                        return finish();
                     }
                     done[t.id] = true;
                     evs.push({type: "store", addr: a, value: ps.B!});
@@ -440,7 +501,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                     const fail = (msg: string) => {
                         evs.push({ type: "err", msg, id: t.id });
                         errs.push(msg);
-                        return { evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc };
+                        return finish();
                     };
                     if (ps.A?.valueType !== "string") return fail(`${F} - path must be a string`);
                     if (fop === "rename" && ps.B?.valueType !== "string") return fail(`${F} - destination must be a string`);
@@ -513,18 +574,209 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                     if ("msg" in g) {
                         evs.push({ type: "err", msg: g.msg, id: t.id });
                         errs.push(g.msg);
-                        return { evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc };
+                        return finish();
                     }
                     done[t.id] = true;
                     evs.push({ type: "gfx", id: t.id, cmd: g.cmd });
                     gfx.push(g.cmd);
                 }
+            } else if (t.kind === "gate" && !done[t.id]) {
+                // 1-bit Boolean logic: REAL truth tables over strict bit
+                // inputs (int 0/1 only — never a numeric approximation;
+                // anything else is invalid access, like a bad IF condition)
+                const ps = ports[t.id];
+                if (ready(t, ps)) {
+                    const op = (t.op as LogicOp) ?? "and";
+                    const a = asBit(ps[op === "not" ? "in" : "A"]);
+                    const bb = op === "not" ? 0 : asBit(ps.B);
+                    if (a === null || bb === null) {
+                        return fail(`ERROR: ${nodeName(t)} - input is not a bit (need int 0 or 1)`, t.id);
+                    }
+                    const b: number = bb;
+                    const werr = checkOutWidths(t, staticOutWidth(t), "out", out(t.id));
+                    if (werr) return fail(werr, t.id);
+                    let v: number;
+                    switch (op) {
+                        case "and":  v = a * b; break;
+                        case "or":   v = a + b > 0 ? 1 : 0; break;
+                        case "xor":  v = (a + b) % 2; break;
+                        case "nand": v = 1 - a * b; break;
+                        case "nor":  v = a + b === 0 ? 1 : 0; break;
+                        case "xnor": v = (a + b) % 2 === 0 ? 1 : 0; break;
+                        default:     v = 1 - a; break; // not
+                    }
+                    const ov: Value = { valueType: "int", value: v };
+                    valAt[t.id] = ov;
+                    done[t.id] = true;
+                    evs.push({ type: "produce", id: t.id, value: ov });
+                    produced[t.id] = ov;
+                    q.push(t.id);
+                }
+            } else if (t.kind === "dff" && !done[t.id]) {
+                // D flip-flop: Q (and nQ) already read the tick-start state
+                // (seeded above). While CLK = 1 the part captures D — the
+                // capture lands in ffNext and commits at the tick boundary,
+                // so a Q fed back through wires can never race itself.
+                const ps = ports[t.id];
+                if (ready(t, ps)) {
+                    const d = asBit(ps.A), clk = asBit(ps.B);
+                    if (d === null || clk === null) {
+                        return fail("ERROR: DFF - input is not a bit (need int 0 or 1)", t.id);
+                    }
+                    done[t.id] = true;
+                    if (clk === 1) ffNext[t.id] = { valueType: "int", value: d };
+                }
+            } else if (t.kind === "reg" && !done[t.id]) {
+                // clocked register (width W): its Q output is the tick-start
+                // stored word; while load = 1 it captures its data bus (a
+                // declared W-bit wire, range-checked at delivery)
+                const ps = ports[t.id];
+                if (ready(t, ps)) {
+                    const w = t.width ?? 1;
+                    if (!isBusWidth(w)) return fail(`ERROR: REG - invalid width ${t.width ?? "?"} (need 1..${MAX_BUS})`, t.id);
+                    if (!num(ps.A)) return fail("ERROR: REG - data is not a bus value (need an unsigned integer)", t.id);
+                    const load = asBit(ps.B);
+                    if (load === null) return fail("ERROR: REG - load is not a bit (need int 0 or 1)", t.id);
+                    done[t.id] = true;
+                    if (load === 1) ffNext[t.id] = { valueType: "int", value: asNum(ps.A) };
+                }
+            } else if (t.kind === "mux" && !done[t.id]) {
+                // multiplexer: sel (a bit) picks data0 (A) or data1 (B);
+                // the two data wires must agree on width
+                const ps = ports[t.id];
+                if (ready(t, ps)) {
+                    const sel = asBit(ps.in);
+                    if (sel === null) return fail("ERROR: MUX - sel is not a bit (need int 0 or 1)", t.id);
+                    const wA = portW[t.id]?.A ?? 0, wB = portW[t.id]?.B ?? 0;
+                    if (wA !== wB) {
+                        return fail(`ERROR: MUX - data wires must be the same width (got ${wA || "word"} and ${wB || "word"})`, t.id);
+                    }
+                    const natW = wA > 0 ? wA : null;
+                    const werr = checkOutWidths(t, natW, "out", out(t.id));
+                    if (werr) return fail(werr, t.id);
+                    const result = sel === 1 ? ps.B! : ps.A!;
+                    valAt[t.id] = result;
+                    done[t.id] = true;
+                    evs.push({ type: "produce", id: t.id, value: result });
+                    produced[t.id] = result;
+                    q.push(t.id);
+                }
+            } else if (t.kind === "demux" && !done[t.id]) {
+                // demultiplexer: data → Y0 while sel = 0, → Y1 while sel = 1;
+                // the unselected pin reads 0 (a real demux, not a route)
+                const ps = ports[t.id];
+                if (ready(t, ps)) {
+                    const sel = asBit(ps.A);
+                    if (sel === null) return fail("ERROR: DEMUX - sel is not a bit (need int 0 or 1)", t.id);
+                    const wD = portW[t.id]?.in ?? 0;
+                    const natW = wD > 0 ? wD : null;
+                    for (const pin of ["Y0", "Y1"]) {
+                        const werr = checkOutWidths(t, natW, pin, out(t.id));
+                        if (werr) return fail(werr, t.id);
+                    }
+                    const d = ps.in!;
+                    const zero: Value = { valueType: "int", value: 0 };
+                    valAt[t.id] = sel === 0 ? d : zero;            // Y0 (primary)
+                    altVal[`${t.id}·Y1`] = sel === 1 ? d : zero;
+                    done[t.id] = true;
+                    evs.push({ type: "produce", id: t.id, value: valAt[t.id] });
+                    produced[t.id] = valAt[t.id];
+                    q.push(t.id);
+                }
+            } else if (t.kind === "split" && !done[t.id]) {
+                // bus splitter: a declared W-bit bus breaks out into W
+                // one-bit pins b0..b{W-1} — one connection per bit, real
+                // wires a hand can follow (never a cosmetic bundle)
+                const w = t.width ?? 1;
+                if (!isBusWidth(w)) return fail(`ERROR: SPLIT - invalid width ${t.width ?? "?"} (need 1..${MAX_BUS})`, t.id);
+                const v = num(ports[t.id].in) ? asNum(ports[t.id].in!) : NaN;
+                if (!Number.isInteger(v) || v < 0 || v > busMax(w)) {
+                    return fail("ERROR: SPLIT - input is not a bus value (need an unsigned integer)", t.id);
+                }
+                for (let i = 0; i < w; i++) {
+                    const werr = checkOutWidths(t, 1, `b${i}`, out(t.id));
+                    if (werr) return fail(werr, t.id);
+                }
+                for (let i = 0; i < w; i++) {
+                    const bv: Value = { valueType: "int", value: bitOf(v, i) };
+                    if (i === 0) valAt[t.id] = bv;
+                    else altVal[`${t.id}·b${i}`] = bv;
+                }
+                done[t.id] = true;
+                evs.push({ type: "produce", id: t.id, value: valAt[t.id] });
+                produced[t.id] = valAt[t.id];
+                q.push(t.id);
+            } else if (t.kind === "join" && !done[t.id]) {
+                // bus joiner: A = low bits, B = high bits → one wider bus
+                // (join a nibble pair into a byte; chain joins for words)
+                const ps = ports[t.id];
+                if (ready(t, ps)) {
+                    const wA = portW[t.id]?.A ?? 0, wB = portW[t.id]?.B ?? 0;
+                    if (!wA || !wB) {
+                        return fail("ERROR: JOIN - both input wires need declared widths (set WIDTH on the wires)", t.id);
+                    }
+                    if (wA + wB > MAX_BUS) {
+                        return fail(`ERROR: JOIN - result would be ${wA + wB} bits wide (max ${MAX_BUS})`, t.id);
+                    }
+                    if (!num(ps.A) || !num(ps.B)) {
+                        return fail("ERROR: JOIN - inputs are not bus values (need unsigned integers)", t.id);
+                    }
+                    const natW = wA + wB;
+                    const werr = checkOutWidths(t, natW, "out", out(t.id));
+                    if (werr) return fail(werr, t.id);
+                    const ov: Value = { valueType: "int", value: asNum(ps.A) + asNum(ps.B) * Math.pow(2, wA) };
+                    valAt[t.id] = ov;
+                    done[t.id] = true;
+                    evs.push({ type: "produce", id: t.id, value: ov });
+                    produced[t.id] = ov;
+                    q.push(t.id);
+                }
+            } else if (t.kind === "slice" && !done[t.id]) {
+                // bus tap: the width-bit field starting at bit index — the
+                // way one bit (or one nibble) of a bus reaches a gate. The
+                // input bus must be at least index+width wide (tapping a
+                // field of a wider bus is the whole point)
+                const w = t.width ?? 1, i0 = t.index ?? 0;
+                if (!isBusWidth(w) || !Number.isInteger(i0) || i0 < 0 || i0 + w > MAX_BUS) {
+                    return fail(`ERROR: SLICE - invalid width/index (width 1..${MAX_BUS}, index ≥ 0, index+width ≤ ${MAX_BUS})`, t.id);
+                }
+                const wv = portW[t.id]?.in ?? 0;
+                if (wv && wv < i0 + w) {
+                    return fail(`ERROR: SLICE - bus too narrow (needs ${i0 + w} bits, wire is ${wv})`, t.id);
+                }
+                if (!wv) {
+                    return fail(`ERROR: SLICE - input needs a declared bus of ${i0 + w}+ bits (word wires have no bits to tap)`, t.id);
+                }
+                const v = num(ports[t.id].in) ? asNum(ports[t.id].in!) : NaN;
+                if (!Number.isInteger(v) || v < 0 || v > busMax(wv)) {
+                    return fail("ERROR: SLICE - input is not a bus value (need an unsigned integer)", t.id);
+                }
+                const natW = w;
+                const werr = checkOutWidths(t, natW, "out", out(t.id));
+                if (werr) return fail(werr, t.id);
+                const ov: Value = { valueType: "int", value: Math.floor(v / Math.pow(2, i0)) % Math.pow(2, w) };
+                valAt[t.id] = ov;
+                done[t.id] = true;
+                evs.push({ type: "produce", id: t.id, value: ov });
+                produced[t.id] = ov;
+                q.push(t.id);
+            } else if (t.kind === "pin" && !done[t.id]) {
+                // a chip's leg: a real pass-through element. An input leg
+                // forwards the value it received from outside inward; an
+                // output leg forwards the chip's result outward. Never a
+                // hidden function call — the wire visibly enters and leaves.
+                const v = ports[t.id].in!;
+                valAt[t.id] = v;
+                done[t.id] = true;
+                evs.push({ type: "produce", id: t.id, value: v });
+                produced[t.id] = v;
+                q.push(t.id);
             }
         }
     }
     // surface missing-input errors — generated from the isa.ts port
     // table, so the message can never drift from the declared inputs
-    for (const n of p.nodes) {
+    for (const n of g.nodes) {
         // control flow: nodes outside this tick's region are skipped
         // silently — they are not executing, not broken
         if (active && !active.has(n.id)) continue;
@@ -545,7 +797,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
         evs.push({type: "err", msg: m, id: n.id});
         errs.push(m);
     }
-    return {evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc};
+    return finish();
 }
 
 // tiny helpers shared with UI
@@ -586,10 +838,22 @@ export const COLOR = {
     display:"#a3e635",
     xy:"#fb7185",
     gfx:"#f0abfc",
+    // ISA v3: logic, buses, chips
+    gate:"#94a3b8",
+    dff:"#c084fc",
+    reg:"#a855f7",
+    mux:"#5eead4",
+    demux:"#99f6e4",
+    split:"#7dd3fc",
+    join:"#bae6fd",
+    slice:"#0ea5e9",
+    pin:"#fde68a",
+    comp:"#67e8f9",
 };
 
-//port positions for node
-export function port(n: Node, p: "A" | "B" | "C" | "in" | "out"): { x: number; y: number } {
+//port positions for node (p names any port: A/B/C/in, the default "out",
+// or a named secondary output pin — dff nQ, demux Y0/Y1, split b0..)
+export function port(n: Node, p: string): { x: number; y: number } {
     if (n.kind === "value" || n.kind=== "read" || n.kind === "in") {
         const r = dia(n.value) / 2;
         return p === "out" ? { x: n.x + r, y: n.y } : { x: n.x, y: n.y };}
@@ -671,6 +935,66 @@ export function port(n: Node, p: "A" | "B" | "C" | "in" | "out"): { x: number; y
         if (p === "in") return {x: n.x - h, y: n.y};
         if (p === "out") return {x: n.x + h, y: n.y};
     }
+    // ---- hardware primitives (ISA v3) ----
+    if (n.kind === "gate") {
+        // the operator convention at gate scale: A top, B bottom, out right;
+        // NOT is the one-input form (in left)
+        const h = 24;
+        if (n.op === "not") {
+            if (p === "in") return {x: n.x - h, y: n.y};
+            return {x: n.x + h, y: n.y};
+        }
+        if (p === "A") return {x: n.x, y: n.y - h};
+        if (p === "B") return {x: n.x, y: n.y + h};
+        return {x: n.x + h, y: n.y};
+    }
+    if (n.kind === "dff" || n.kind === "reg") {
+        // D/data upper-left, clk/load lower-left; Q (primary) upper-right,
+        // nQ lower-right (dff only)
+        const w = 40;
+        if (p === "A") return {x: n.x - w, y: n.y - 12};
+        if (p === "B") return {x: n.x - w, y: n.y + 12};
+        if (p === "nQ") return {x: n.x + w, y: n.y + 12};
+        return {x: n.x + w, y: n.y - 12}; // Q
+    }
+    if (n.kind === "mux") {
+        const h = 28;
+        if (p === "in") return {x: n.x - h, y: n.y};        // sel
+        if (p === "A") return {x: n.x, y: n.y - h};         // data0
+        if (p === "B") return {x: n.x, y: n.y + h};         // data1
+        return {x: n.x + h, y: n.y};
+    }
+    if (n.kind === "demux") {
+        const h = 28;
+        if (p === "in") return {x: n.x - h, y: n.y};        // data
+        if (p === "A") return {x: n.x, y: n.y - h};         // sel
+        if (p === "Y1") return {x: n.x + h, y: n.y + 14};
+        return {x: n.x + h, y: n.y - 14};                   // Y0
+    }
+    if (n.kind === "split") {
+        // one 1-bit pin per bus bit, stacked down the right side
+        if (p === "in") return {x: n.x - 32, y: n.y};
+        const w = isBusWidth(n.width) ? n.width : 1;
+        const i = /^b\d+$/.test(p) ? Number(p.slice(1)) : 0;
+        return {x: n.x + 32, y: n.y + (i - (w - 1) / 2) * 12};
+    }
+    if (n.kind === "join") {
+        const h = 28;
+        if (p === "A") return {x: n.x - h, y: n.y - 14};    // low bits
+        if (p === "B") return {x: n.x - h, y: n.y + 14};    // high bits
+        return {x: n.x + h + 8, y: n.y};
+    }
+    if (n.kind === "slice") {
+        if (p === "in") return {x: n.x - 32, y: n.y};
+        return {x: n.x + 32, y: n.y};
+    }
+    if (n.kind === "pin") {
+        // a chip's leg: wire lands on the left, value leaves right
+        // (both directions — the chip symbol decides which edge it sits on)
+        const h = 28;
+        if (p === "in") return {x: n.x - h, y: n.y};
+        return {x: n.x + h, y: n.y};
+    }
     return {x: n.x, y: n.y};
 }
 
@@ -678,6 +1002,15 @@ export function port(n: Node, p: "A" | "B" | "C" | "in" | "out"): { x: number; y
 export function path (a: {x:number; y:number}, b: {x:number; y:number}): string {
     const dx = Math.max(40, Math.abs(b.x - a.x) * 0.5);
     return `M ${a.x} ${a.y} C ${a.x + dx} ${a.y}, ${b.x - dx} ${b.y}, ${b.x} ${b.y}`;
+}
+
+// midpoint of that bezier (for bus width labels): (P0 + 3C1 + 3C2 + P3)/8
+export function pathMid(a: { x: number; y: number }, b: { x: number; y: number }): { x: number; y: number } {
+    const dx = Math.max(40, Math.abs(b.x - a.x) * 0.5);
+    return {
+        x: (a.x + 3 * (a.x + dx) + 3 * (b.x - dx) + b.x) / 8,
+        y: (a.y + b.y) / 2,
+    };
 }
 
 export function fmt(v: Value | undefined): string {

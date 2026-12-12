@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Connection, Ev, Node, Program, Value } from "./types";
-import { COLOR, dia, diamond, fmt, path, poly, port, star, uid } from "./evaluator";
-import { FILE_OPS, GFX_OPS, INPUT_DEVICES, OPERATORS, inputsOf, parseChannel } from "./isa";
+import { COLOR, dia, diamond, fmt, path, pathMid, poly, port, star, uid } from "./evaluator";
+import { FILE_OPS, GATE_OPS, GFX_OPS, INPUT_DEVICES, OPERATORS, BUS_WIDTHS, inputsOf, isBusWidth, parseChannel } from "./isa";
+import type { ComponentDef } from "./graph";
 import { decode, encode } from "./scs";
 import { APP_CATEGORIES, fetchApp, fetchManifest, type AppManifest, type AppMeta } from "./apps";
 import { deleteProgram, getProgram, listPrograms, saveProgram, type StoredProgram } from "./store";
@@ -16,6 +17,9 @@ type PalEntry = {
   op?: Node["op"];
   val?: Value;
   name?: string;
+  width?: number;   // default declared width for bus parts (REG8, SPLIT8…)
+  index?: number;
+  dir?: "in" | "out"; // boundary side for pin legs
   group: string; // the palette's section (§20: the ISA, grouped by role)
 };
 
@@ -55,6 +59,20 @@ const PAL: PalEntry[] = [
   { kind: "operator", label: "EQ",  glyph: "△", op: "eq", group: "COMPUTE" },
   { kind: "operator", label: "NEQ", glyph: "△", op: "neq", group: "COMPUTE" },
   { kind: "if",       label: "IF",  glyph: "◇", group: "COMPUTE" },
+  // logic: real 1-bit Boolean parts (ISA v3) — truth tables, not arithmetic
+  { kind: "gate", label: "AND",  glyph: "∧", op: "and",  group: "LOGIC" },
+  { kind: "gate", label: "OR",   glyph: "∨", op: "or",   group: "LOGIC" },
+  { kind: "gate", label: "NOT",  glyph: "¬", op: "not",  group: "LOGIC" },
+  { kind: "gate", label: "XOR",  glyph: "⊕", op: "xor",  group: "LOGIC" },
+  { kind: "gate", label: "NAND", glyph: "⊼", op: "nand", group: "LOGIC" },
+  { kind: "gate", label: "NOR",  glyph: "⊽", op: "nor",  group: "LOGIC" },
+  { kind: "gate", label: "XNOR", glyph: "⊙", op: "xnor", group: "LOGIC" },
+  // stateful logic: state updates commit at the tick boundary — a part's
+  // Q reads its tick-start state, so clocked feedback is legal circuitry
+  { kind: "dff",  label: "DFF",  glyph: "◷", group: "LOGIC" },
+  { kind: "reg",  label: "REG8", glyph: "▥", width: 8, group: "LOGIC" },
+  { kind: "mux",  label: "MUX",  glyph: "≻", group: "LOGIC" },
+  { kind: "demux", label: "DEMUX", glyph: "≺", group: "LOGIC" },
   // control: regions + the program counter
   { kind: "label",   label: "LABEL",  glyph: "⚑", name: "START", group: "CONTROL" },
   { kind: "jump",    label: "JUMP",   glyph: "↪", group: "CONTROL" },
@@ -81,10 +99,21 @@ const PAL: PalEntry[] = [
   { kind: "file", label: "FMKDIR",  glyph: "◫", op: "mkdir", group: "DISK" },
   { kind: "file", label: "FLIST",   glyph: "☰", op: "list", group: "DISK" },
   { kind: "file", label: "FEXISTS", glyph: "◌", op: "exists", group: "DISK" },
+  // typed buses (ISA v3): one connection carries a whole multi-bit word;
+  // split/join/slice are the explicit breakout, merger and tap parts
+  { kind: "split", label: "SPLIT8",  glyph: "⋔", width: 8, group: "BUS" },
+  { kind: "split", label: "SPLIT16", glyph: "⋔", width: 16, group: "BUS" },
+  { kind: "join",  label: "JOIN",    glyph: "⨝", group: "BUS" },
+  { kind: "slice", label: "BIT0",    glyph: "⌷", width: 1, index: 0, group: "BUS" },
+  { kind: "slice", label: "NIB HI",  glyph: "⌷", width: 4, index: 4, group: "BUS" },
+  { kind: "slice", label: "NIB LO",  glyph: "⌷", width: 4, index: 0, group: "BUS" },
+  // chips (ISA v3): reusable components + their boundary legs
+  { kind: "pin", label: "PIN.IN",  glyph: "⊣", dir: "in", name: "IN", group: "CHIPS" },
+  { kind: "pin", label: "PIN.OUT", glyph: "⊢", dir: "out", name: "OUT", group: "CHIPS" },
 ];
 
 // palette sections in order (the sidebar renders one header per group)
-const PAL_GROUPS = ["VALUES", "STATE", "COMPUTE", "CONTROL", "INPUT", "OUTPUT", "SCREEN", "DISK"];
+const PAL_GROUPS = ["VALUES", "STATE", "COMPUTE", "LOGIC", "CONTROL", "INPUT", "OUTPUT", "SCREEN", "DISK", "BUS", "CHIPS"];
 
 function opLabel(op?: string): string {
   if (op === "add") return "+";
@@ -96,6 +125,13 @@ function opLabel(op?: string): string {
   if (op === "eq") return "=";
   if (op === "neq") return "≠";
   return "?";
+}
+
+// bus thickness by declared width — a 32-bit bus is one path, drawn
+// thicker, never 32 paths
+function busStroke(w?: number): number {
+  if (w === undefined) return 1.25;
+  return Math.min(9, 1.5 + w * 0.24);
 }
 
 // default shown for unset variables (matches the runtime's readVar default)
@@ -128,7 +164,7 @@ export function Machine({ active }: { active: boolean }) {
   // (or CLR) is the only thing that wipes state. A finite flow program
   // auto-pauses when it halts (pc === null), so it plays once and stops.
   const [debugging, setDebugging] = useState(false);
-  const [dragConn, setDragConn] = useState<{ from: string; x: number; y: number } | null>(null);
+  const [dragConn, setDragConn] = useState<{ from: string; fromPort?: string; x: number; y: number } | null>(null);
   const [highlightPort, setHighlightPort] = useState<{ id: string; port: string } | null>(null);
   // continuous-execution speed (§18): ms per tick; 0 = MAX (budget-batched)
   const [speed, setSpeed] = useState(200);
@@ -173,6 +209,9 @@ export function Machine({ active }: { active: boolean }) {
 
   const addNode = (p: PalEntry, x: number, y: number) => {
     const n: Node = { id: uid("n"), kind: p.kind, x, y, value: p.val, op: p.op, name: p.name };
+    if (p.width !== undefined) n.width = p.width;
+    if (p.index !== undefined) n.index = p.index;
+    if (p.dir) n.dir = p.dir;
     if (p.kind === "label" && n.name) {
       // label names must be unique — auto-number instead of colliding
       const names = new Set(prog.nodes.filter((q) => q.kind === "label").map((q) => q.name ?? ""));
@@ -186,13 +225,13 @@ export function Machine({ active }: { active: boolean }) {
   const delNode = (id: string) =>
     setProg((s) => ({ nodes: s.nodes.filter((n) => n.id !== id), conns: s.conns.filter((c) => c.from !== id && c.to !== id) }));
   const delConn = (id: string) => setProg((s) => ({ ...s, conns: s.conns.filter((c) => c.id !== id) }));
-  const link = (from: string, to: string, portArg?: "A" | "B" | "C") =>
+  const link = (from: string, to: string, portArg?: "A" | "B" | "C", fromPort?: string) =>
     setProg((s) => {
       const filtered = s.conns.filter((c) =>
         c.to === to ? (portArg ? c.port !== portArg : false) : true
       );
-      if (filtered.some((c) => c.from === from && c.to === to && c.port === portArg)) return s;
-      const c: Connection = { id: uid("c"), from, to, port: portArg };
+      if (filtered.some((c) => c.from === from && c.to === to && c.port === portArg && c.fromPort === fromPort)) return s;
+      const c: Connection = { id: uid("c"), from, to, port: portArg, fromPort };
       return { ...s, conns: [...filtered, c] };
     });
   const clear = () => {
@@ -325,10 +364,32 @@ export function Machine({ active }: { active: boolean }) {
     setProg((s) => ({ ...s, nodes: s.nodes.map((n) => (n.id === id ? { ...n, value: v } : n)) }));
   const setName = (id: string, name: string) =>
     setProg((s) => ({ ...s, nodes: s.nodes.map((n) => (n.id === id ? { ...n, name } : n)) }));
-  // §20: op becomes editable (operator/file/gfx) — a node's op is a
+  // §20: op becomes editable (operator/file/gfx/gate) — a node's op is a
   // config of its KIND, and the modal picks from the isa.ts vocabulary
   const setOp = (id: string, op: NonNullable<Node["op"]>) =>
     setProg((s) => ({ ...s, nodes: s.nodes.map((n) => (n.id === id ? { ...n, op } : n)) }));
+  // ISA v3 configs: declared bus width (reg/split/slice), the tap's bit
+  // index (slice), a pin's boundary side (pin)
+  const setWidth = (id: string, width: number) =>
+    setProg((s) => ({ ...s, nodes: s.nodes.map((n) => (n.id === id ? { ...n, width } : n)) }));
+  const setIndex = (id: string, index: number) =>
+    setProg((s) => ({ ...s, nodes: s.nodes.map((n) => (n.id === id ? { ...n, index } : n)) }));
+  const setDir = (id: string, dir: "in" | "out") =>
+    setProg((s) => ({ ...s, nodes: s.nodes.map((n) => (n.id === id ? { ...n, dir } : n)) }));
+  // wire config: declare (or clear) a bus width on a connection. An
+  // undeclared key is REMOVED, not undefined-valued (canonical round trips)
+  const setConnWidth = (id: string, width: number | undefined) =>
+    setProg((s) => ({
+      ...s,
+      conns: s.conns.map((c) => {
+        if (c.id !== id) return c;
+        if (width === undefined) {
+          const { width: _drop, ...rest } = c;
+          return rest;
+        }
+        return { ...c, width };
+      }),
+    }));
 
   // §22 debug mode — the animated, pausable execution path. RUN no longer
   // advances a single tick and stops; it toggles a continuous, slow,
@@ -576,7 +637,7 @@ export function Machine({ active }: { active: boolean }) {
     if (e.button !== 0) return;
     e.stopPropagation();
     setSel(id);
-    const n = prog.nodes.find((x) => x.id === id);
+    const n = nodeById.get(id);
     if (!n) return;
     const p = toCanvas(e.clientX, e.clientY);
     const ox = p.x - n.x, oy = p.y - n.y;
@@ -584,22 +645,25 @@ export function Machine({ active }: { active: boolean }) {
     const up = () => { window.removeEventListener("mousemove", move); window.removeEventListener("mouseup", up); };
     window.addEventListener("mousemove", move); window.addEventListener("mouseup", up);
   };
-  const startConn = (id: string, e: React.MouseEvent) => {
+  const startConn = (id: string, e: React.MouseEvent, fromPort?: string) => {
     if (e.button !== 0) return;
     e.stopPropagation();
     const p = toCanvas(e.clientX, e.clientY);
-    setDragConn({ from: id, x: p.x, y: p.y });
+    setDragConn({ from: id, fromPort, x: p.x, y: p.y });
     const nearRef: { id: string; port: string } | null = { id: "", port: "" };
     const move = (ev: MouseEvent) => {
       const cp = toCanvas(ev.clientX, ev.clientY);
       setDragConn((d) => (d ? { ...d, x: cp.x, y: cp.y } : d));
+      // nearest-port hit test over the precomputed port list — squared
+      // distance, no sqrt, no per-move graph walk (and unlike the old
+      // last-match loop it snaps to the CLOSEST port)
       let near: { id: string; port: string } | null = null;
-      for (const n of prog.nodes) {
-        if (n.id === id) continue;
-        for (const pp of inputPorts(n)) {
-          const dx = pp.x - cp.x, dy = pp.y - cp.y;
-          if (Math.sqrt(dx * dx + dy * dy) < 24) near = { id: n.id, port: pp.port };
-        }
+      let best = 24 * 24;
+      for (const pp of dropPorts) {
+        if (pp.id === id) continue;
+        const dx = pp.x - cp.x, dy = pp.y - cp.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < best) { best = d2; near = { id: pp.id, port: pp.port }; }
       }
       if (near) {
         nearRef.id = near.id; nearRef.port = near.port;
@@ -613,7 +677,7 @@ export function Machine({ active }: { active: boolean }) {
       window.removeEventListener("mousemove", move); window.removeEventListener("mouseup", up);
       setDragConn(null);
       if (nearRef.id) {
-        link(id, nearRef.id, nearRef.port === "in" ? undefined : (nearRef.port as "A" | "B" | "C"));
+        link(id, nearRef.id, nearRef.port === "in" ? undefined : (nearRef.port as "A" | "B" | "C"), fromPort);
       }
       setHighlightPort(null);
     };
@@ -637,6 +701,62 @@ export function Machine({ active }: { active: boolean }) {
   };
 
   const editing = prog.nodes.find((n) => n.id === editId);
+  // a selected CONNECTION opens the wire inspector (width / delete)
+  const selConn = sel ? prog.conns.find((c) => c.id === sel) : null;
+
+  // ---- derived graph data (large-graph rendering) ----
+  // Computed once per program change — never re-derived during pan,
+  // zoom, selection or highlight updates. The naive version looked up
+  // both endpoints of EVERY connection with nodes.find() on every render
+  // (O(N·C) per frame) and re-walked all nodes × ports on every mouse
+  // move of a wire drag.
+  const nodeById = useMemo(() => new Map(prog.nodes.map((n) => [n.id, n])), [prog.nodes]);
+  // port position on ANY node — isa.ts geometry, plus chip instances
+  // whose pin geometry comes from their component definition's leg nodes
+  const portOn = useMemo(() => {
+    const defs = new Map((prog.components ?? []).map((d) => [d.id, d]));
+    return (node: Node, portName: string): { x: number; y: number } => {
+      if (node.kind === "comp") {
+        const def = defs.get(node.ref ?? "");
+        const ins = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "in");
+        const outs = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "out");
+        const isIn = ins.some((m) => (m.name ?? "") === portName);
+        const list = isIn ? ins : outs;
+        const i = list.findIndex((m) => (m.name ?? "") === portName);
+        return { x: node.x + (isIn ? -54 : 54), y: node.y + (i - (list.length - 1) / 2) * 22 };
+      }
+      return port(node, portName);
+    };
+  }, [prog.components]);
+  const connGeo = useMemo(
+    () =>
+      prog.conns.map((c) => {
+        const f = nodeById.get(c.from);
+        const t = nodeById.get(c.to);
+        if (!f || !t) return null;
+        const a = portOn(f, c.fromPort ?? "out"), b = portOn(t, c.port ?? "in");
+        return { c, d: path(a, b), mid: pathMid(a, b) };
+      }).filter((x): x is { c: Connection; d: string; mid: { x: number; y: number } } => x !== null),
+    [prog.conns, nodeById, portOn],
+  );
+  // every droppable input port, precomputed for wire-drag hit testing
+  // (the drag handler reads the snapshot taken when the drag started —
+  // wire dragging never moves nodes, so it cannot go stale)
+  const dropPorts = useMemo(() => {
+    const list: Array<{ id: string; port: string; x: number; y: number }> = [];
+    for (const n of prog.nodes) {
+      if (n.kind === "comp") {
+        const def = (prog.components ?? []).find((d) => d.id === n.ref);
+        const ins = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "in");
+        ins.forEach((m, i) => {
+          list.push({ id: n.id, port: m.name ?? "", x: n.x - 54, y: n.y + (i - (ins.length - 1) / 2) * 22 });
+        });
+        continue;
+      }
+      for (const pp of inputPorts(n)) list.push({ id: n.id, port: pp.port, x: pp.x, y: pp.y });
+    }
+    return list;
+  }, [prog.nodes, prog.components]);
 
   const stateSnap = snap.vars;
   const memSnap: Array<{ addr: number; value: Value }> = Object.entries(snap.mem)
@@ -775,34 +895,37 @@ export function Machine({ active }: { active: boolean }) {
             <rect id="mc-bg" width="100%" height="100%" fill="url(#mc-grid)" />
 
             <g transform={`translate(${view.x}, ${view.y}) scale(${view.zoom})`}>
-              {/* connections */}
-              {prog.conns.map((c) => {
-                const f = prog.nodes.find((n) => n.id === c.from);
-                const t = prog.nodes.find((n) => n.id === c.to);
-                if (!f || !t) return null;
-                const a = port(f, "out");
-                const tp = c.port ?? "in";
-                const b = port(t, tp);
+              {/* connections (geometry precomputed in connGeo). A DECLARED
+                  width renders as a physically thicker bus with its bit
+                  count labelled — one SVG path per bus, never N wires */}
+              {connGeo.map(({ c, d, mid }) => {
                 const active = activeConns.has(c.id);
+                const w = c.width;
+                const bus = w !== undefined && w > 1;
                 return (
-                  <path
-                    key={c.id}
-                    d={path(a, b)}
-                    className={`mc-conn ${active ? "is-active" : ""} ${sel === c.id ? "is-sel" : ""}`}
-                    fill="none"
-                    stroke={active ? COLOR.connActive : COLOR.conn}
-                    strokeWidth={active ? 2 : 1.25}
-                    markerEnd={active ? "url(#mc-arr-a)" : "url(#mc-arr)"}
-                    onClick={(e) => { e.stopPropagation(); setSel(c.id); }}
-                  />
+                  <g key={c.id}>
+                    <path
+                      d={d}
+                      className={`mc-conn ${active ? "is-active" : ""} ${sel === c.id ? "is-sel" : ""}`}
+                      fill="none"
+                      stroke={active ? COLOR.connActive : bus ? COLOR.split : COLOR.conn}
+                      strokeWidth={active ? Math.max(2, busStroke(w)) : busStroke(w)}
+                      markerEnd={active ? "url(#mc-arr-a)" : "url(#mc-arr)"}
+                      onClick={(e) => { e.stopPropagation(); setSel(c.id); }}
+                    />
+                    {bus && (
+                      <text x={mid.x} y={mid.y - 5} textAnchor="middle" className="mc-label-sm"
+                        fill={active ? COLOR.connActive : "#7fa0c0"}>×{w}</text>
+                    )}
+                  </g>
                 );
               })}
 
               {/* dragging preview */}
               {dragConn && (() => {
-                const f = prog.nodes.find((n) => n.id === dragConn.from);
+                const f = nodeById.get(dragConn.from);
                 if (!f) return null;
-                const a = port(f, "out");
+                const a = port(f, dragConn.fromPort ?? "out");
                 return <path d={path(a, { x: dragConn.x, y: dragConn.y })} fill="none" stroke={COLOR.connActive} strokeWidth="1.5" strokeDasharray="4 3" />;
               })()}
 
@@ -827,6 +950,7 @@ export function Machine({ active }: { active: boolean }) {
                     : n.kind === "jumpif" ? COLOR.jumpif
                     : n.kind === "display" ? COLOR.display
                     : n.kind === "xy" ? COLOR.xy
+                    : n.kind in COLOR ? COLOR[n.kind as keyof typeof COLOR]
                     : COLOR.op;
                 return (
                   <g key={n.id} transform={`translate(${n.x},${n.y})`} className={`mc-node ${isSel ? "is-sel" : ""} ${isAct ? "is-active" : ""}`}>
@@ -1174,6 +1298,219 @@ export function Machine({ active }: { active: boolean }) {
                         </>
                       );
                     })()}
+
+                    {/* ---- hardware primitives (ISA v3) ---- */}
+                    {n.kind === "gate" && (() => {
+                      const h = 22;
+                      const pts = n.op === "not" ? poly(3, h * 1.3) : poly(6, h);
+                      const iP = port(n, "in"), aP = port(n, "A"), bP = port(n, "B"), oP = port(n, "out");
+                      const hp = (port: string) => `mc-port ${highlightPort?.id === n.id && highlightPort.port === port ? "is-hot" : ""}`;
+                      return (
+                        <>
+                          <polygon points={pts} fill="#0d1626" stroke={isSel ? "#fff" : COLOR.gate} strokeWidth={isSel ? 2 : 1.25}
+                            onMouseDown={(e) => startNodeDrag(n.id, e)}
+                            onDoubleClick={() => setEditId(n.id)} />
+                          <text textAnchor="middle" dy="0.35em" className="mc-label-sm" fill={COLOR.gate}>{(n.op ?? "and").toUpperCase()}</text>
+                          {pv && (
+                            <g transform={`translate(${h + 16}, 0)`}>
+                              <circle r="12" fill={pv.value === 1 ? COLOR.gate : "#1a2433"} stroke={COLOR.gate} strokeWidth="1" className="mc-produced" />
+                              <text textAnchor="middle" dy="0.35em" className="mc-label" fill={pv.value === 1 ? "#08131f" : COLOR.gate}>{fmt(pv)}</text>
+                            </g>
+                          )}
+                          {n.op === "not"
+                            ? <circle cx={iP.x - n.x} cy={iP.y - n.y} r="6" fill="#08131f" stroke={COLOR.gate} strokeWidth="1.5" className={hp("in")} onMouseDown={(e) => e.stopPropagation()} />
+                            : <>
+                              <circle cx={aP.x - n.x} cy={aP.y - n.y} r="6" fill="#08131f" stroke={COLOR.gate} strokeWidth="1.5" className={hp("A")} onMouseDown={(e) => e.stopPropagation()} />
+                              <circle cx={bP.x - n.x} cy={bP.y - n.y} r="6" fill="#08131f" stroke={COLOR.gate} strokeWidth="1.5" className={hp("B")} onMouseDown={(e) => e.stopPropagation()} />
+                            </>}
+                          <circle cx={oP.x - n.x} cy={oP.y - n.y} r="6" fill="#08131f" stroke={COLOR.gate} strokeWidth="1.5" className="mc-port" onMouseDown={(e) => startConn(n.id, e)} />
+                        </>
+                      );
+                    })()}
+
+                    {(n.kind === "dff" || n.kind === "reg") && (() => {
+                      const w = 84, h = 48;
+                      const aP = port(n, "A"), bP = port(n, "B"), qP = port(n, "Q"), nqP = port(n, "nQ");
+                      const ffv = snap.ffs[n.id];
+                      const shown = ffv ?? n.value;
+                      return (
+                        <>
+                          <rect x={-w / 2} y={-h / 2} width={w} height={h} rx="2" fill="#0d1626" stroke={isSel ? "#fff" : stroke} strokeWidth={isSel ? 2 : 1.25}
+                            onMouseDown={(e) => startNodeDrag(n.id, e)}
+                            onDoubleClick={() => setEditId(n.id)} />
+                          <text textAnchor="middle" dy="-0.15em" className="mc-label-sm" fill={stroke}>{n.kind === "dff" ? "DFF" : `REG${n.width ?? 1}`}</text>
+                          <text textAnchor="middle" dy="1.05em" className="mc-label" fill={stroke}>{shown !== undefined ? fmt(shown) : "?"}</text>
+                          <text x={-w / 2 + 5} y={-2} className="mc-label-sm" fill={stroke} opacity="0.7">{n.kind === "dff" ? "D" : "data"}</text>
+                          <text x={-w / 2 + 5} y={h / 2 - 4} className="mc-label-sm" fill={stroke} opacity="0.7">{n.kind === "dff" ? "clk" : "load"}</text>
+                          <circle cx={aP.x - n.x} cy={aP.y - n.y} r="6" fill="#08131f" stroke={stroke} strokeWidth="1.5"
+                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "A" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+                          <circle cx={bP.x - n.x} cy={bP.y - n.y} r="6" fill="#08131f" stroke={stroke} strokeWidth="1.5"
+                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "B" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+                          <circle cx={qP.x - n.x} cy={qP.y - n.y} r="6" fill="#08131f" stroke={stroke} strokeWidth="1.5" className="mc-port" onMouseDown={(e) => startConn(n.id, e, "Q")} />
+                          {n.kind === "dff" && (
+                            <circle cx={nqP.x - n.x} cy={nqP.y - n.y} r="6" fill="#08131f" stroke={stroke} strokeWidth="1.5" className="mc-port" onMouseDown={(e) => startConn(n.id, e, "nQ")} />
+                          )}
+                        </>
+                      );
+                    })()}
+
+                    {n.kind === "mux" && (() => {
+                      // trapezoid: data0/data1 on the wide left edge, sel on
+                      // the point, selected value out right
+                      const pts = "-28,-26 28,-12 28,12 -28,26";
+                      const iP = port(n, "in"), aP = port(n, "A"), bP = port(n, "B"), oP = port(n, "out");
+                      return (
+                        <>
+                          <polygon points={pts} fill="#0d1626" stroke={isSel ? "#fff" : COLOR.mux} strokeWidth={isSel ? 2 : 1.25}
+                            onMouseDown={(e) => startNodeDrag(n.id, e)}
+                            onDoubleClick={() => setEditId(n.id)} />
+                          <text textAnchor="middle" dy="0.35em" className="mc-label-sm" fill={COLOR.mux}>MUX</text>
+                          {pv && (
+                            <g transform={`translate(46, 0)`}>
+                              <circle r={dia(pv) / 2} fill={COLOR[pv.valueType]} stroke={COLOR[pv.valueType]} strokeWidth="1" opacity="0.95" className="mc-produced" />
+                              <text textAnchor="middle" dy="0.35em" className="mc-label" fill="#08131f">{fmt(pv)}</text>
+                            </g>
+                          )}
+                          <circle cx={iP.x - n.x} cy={iP.y - n.y} r="6" fill="#08131f" stroke={COLOR.mux} strokeWidth="1.5"
+                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "in" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+                          <circle cx={aP.x - n.x} cy={aP.y - n.y} r="6" fill="#08131f" stroke={COLOR.mux} strokeWidth="1.5"
+                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "A" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+                          <circle cx={bP.x - n.x} cy={bP.y - n.y} r="6" fill="#08131f" stroke={COLOR.mux} strokeWidth="1.5"
+                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "B" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+                          <circle cx={oP.x - n.x} cy={oP.y - n.y} r="6" fill="#08131f" stroke={COLOR.mux} strokeWidth="1.5" className="mc-port" onMouseDown={(e) => startConn(n.id, e)} />
+                        </>
+                      );
+                    })()}
+
+                    {n.kind === "demux" && (() => {
+                      // mirrored trapezoid: data in left, sel on top, Y0/Y1 out right
+                      const pts = "-28,-12 28,-26 28,26 -28,12";
+                      const iP = port(n, "in"), aP = port(n, "A"), y0 = port(n, "Y0"), y1 = port(n, "Y1");
+                      return (
+                        <>
+                          <polygon points={pts} fill="#0d1626" stroke={isSel ? "#fff" : COLOR.demux} strokeWidth={isSel ? 2 : 1.25}
+                            onMouseDown={(e) => startNodeDrag(n.id, e)}
+                            onDoubleClick={() => setEditId(n.id)} />
+                          <text textAnchor="middle" dy="0.35em" className="mc-label-sm" fill={COLOR.demux}>DEMUX</text>
+                          <circle cx={iP.x - n.x} cy={iP.y - n.y} r="6" fill="#08131f" stroke={COLOR.demux} strokeWidth="1.5"
+                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "in" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+                          <circle cx={aP.x - n.x} cy={aP.y - n.y} r="6" fill="#08131f" stroke={COLOR.demux} strokeWidth="1.5"
+                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "A" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+                          <circle cx={y0.x - n.x} cy={y0.y - n.y} r="6" fill="#08131f" stroke={COLOR.demux} strokeWidth="1.5" className="mc-port" onMouseDown={(e) => startConn(n.id, e, "Y0")} />
+                          <circle cx={y1.x - n.x} cy={y1.y - n.y} r="6" fill="#08131f" stroke={COLOR.demux} strokeWidth="1.5" className="mc-port" onMouseDown={(e) => startConn(n.id, e, "Y1")} />
+                        </>
+                      );
+                    })()}
+
+                    {n.kind === "split" && (() => {
+                      // a bus breaks out into one 1-bit pin per bit, stacked
+                      const w = (isBusWidth(n.width) ? n.width : 1);
+                      const iP = port(n, "in");
+                      const h = Math.max(48, w * 12 + 12);
+                      return (
+                        <>
+                          <rect x={-26} y={-h / 2} width={52} height={h} rx="2" fill="#0d1626" stroke={isSel ? "#fff" : COLOR.split} strokeWidth={isSel ? 2 : 1.25}
+                            onMouseDown={(e) => startNodeDrag(n.id, e)}
+                            onDoubleClick={() => setEditId(n.id)} />
+                          <text textAnchor="middle" dy="-0.1em" className="mc-label-sm" fill={COLOR.split}>SPLIT</text>
+                          <text textAnchor="middle" dy="1em" className="mc-label" fill={COLOR.split}>{`×${w}`}</text>
+                          <circle cx={iP.x - n.x} cy={iP.y - n.y} r="6" fill="#08131f" stroke={COLOR.split} strokeWidth="1.5"
+                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "in" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+                          {Array.from({ length: w }, (_, i) => {
+                            const pp = port(n, `b${i}`);
+                            return <circle key={i} cx={pp.x - n.x} cy={pp.y - n.y} r="4.5" fill="#08131f" stroke={COLOR.split} strokeWidth="1.25"
+                              className="mc-port" onMouseDown={(e) => startConn(n.id, e, `b${i}`)} />;
+                          })}
+                        </>
+                      );
+                    })()}
+
+                    {n.kind === "join" && (() => {
+                      const iP = port(n, "A"), bP = port(n, "B"), oP = port(n, "out");
+                      return (
+                        <>
+                          <rect x={-30} y={-26} width={60} height={52} rx="2" fill="#0d1626" stroke={isSel ? "#fff" : COLOR.join} strokeWidth={isSel ? 2 : 1.25}
+                            onMouseDown={(e) => startNodeDrag(n.id, e)}
+                            onDoubleClick={() => setEditId(n.id)} />
+                          <text textAnchor="middle" dy="-0.1em" className="mc-label-sm" fill={COLOR.join}>JOIN</text>
+                          <text textAnchor="middle" dy="1em" className="mc-label" fill={COLOR.join}>{pv ? fmt(pv) : "⨝"}</text>
+                          <circle cx={iP.x - n.x} cy={iP.y - n.y} r="6" fill="#08131f" stroke={COLOR.join} strokeWidth="1.5"
+                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "A" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+                          <circle cx={bP.x - n.x} cy={bP.y - n.y} r="6" fill="#08131f" stroke={COLOR.join} strokeWidth="1.5"
+                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "B" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+                          <circle cx={oP.x - n.x} cy={oP.y - n.y} r="6" fill="#08131f" stroke={COLOR.join} strokeWidth="1.5" className="mc-port" onMouseDown={(e) => startConn(n.id, e)} />
+                        </>
+                      );
+                    })()}
+
+                    {n.kind === "slice" && (() => {
+                      const iP = port(n, "in"), oP = port(n, "out");
+                      const hi = (n.index ?? 0) + (n.width ?? 1) - 1;
+                      return (
+                        <>
+                          <rect x={-30} y={-22} width={60} height={44} rx="2" fill="#0d1626" stroke={isSel ? "#fff" : COLOR.slice} strokeWidth={isSel ? 2 : 1.25}
+                            onMouseDown={(e) => startNodeDrag(n.id, e)}
+                            onDoubleClick={() => setEditId(n.id)} />
+                          <text textAnchor="middle" dy="-0.1em" className="mc-label-sm" fill={COLOR.slice}>TAP</text>
+                          <text textAnchor="middle" dy="1em" className="mc-label" fill={COLOR.slice}>{`[${n.index ?? 0}:${hi}]`}</text>
+                          <circle cx={iP.x - n.x} cy={iP.y - n.y} r="6" fill="#08131f" stroke={COLOR.slice} strokeWidth="1.5"
+                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "in" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+                          <circle cx={oP.x - n.x} cy={oP.y - n.y} r="6" fill="#08131f" stroke={COLOR.slice} strokeWidth="1.5" className="mc-port" onMouseDown={(e) => startConn(n.id, e)} />
+                        </>
+                      );
+                    })()}
+
+                    {n.kind === "pin" && (() => {
+                      // a chip's boundary leg — real pass-through element
+                      const iP = port(n, "in"), oP = port(n, "out");
+                      return (
+                        <>
+                          <rect x={-26} y={-14} width={52} height={28} rx="2" fill="#0d1626" stroke={isSel ? "#fff" : COLOR.pin} strokeWidth={isSel ? 2 : 1.25}
+                            strokeDasharray={n.dir === "out" ? "5 3" : undefined}
+                            onMouseDown={(e) => startNodeDrag(n.id, e)}
+                            onDoubleClick={() => setEditId(n.id)} />
+                          <text textAnchor="middle" dy="0.35em" className="mc-label-sm" fill={COLOR.pin}>{(n.name ?? "?").slice(0, 7)}</text>
+                          <circle cx={iP.x - n.x} cy={iP.y - n.y} r="6" fill="#08131f" stroke={COLOR.pin} strokeWidth="1.5"
+                            className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === "in" ? "is-hot" : ""}`} onMouseDown={(e) => e.stopPropagation()} />
+                          <circle cx={oP.x - n.x} cy={oP.y - n.y} r="6" fill="#08131f" stroke={COLOR.pin} strokeWidth="1.5" className="mc-port" onMouseDown={(e) => startConn(n.id, e)} />
+                        </>
+                      );
+                    })()}
+
+                    {n.kind === "comp" && (() => {
+                      // a chip instance: the reusable component's symbol —
+                      // its pins come straight from the definition's leg nodes
+                      const def = (prog.components ?? []).find((d) => d.id === n.ref);
+                      const inPins = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "in");
+                      const outPins = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "out");
+                      const rows = Math.max(inPins.length, outPins.length, 1);
+                      const h = Math.max(56, rows * 22 + 16);
+                      const w = 108;
+                      const pinPos = (i: number, count: number, side: -1 | 1) => ({
+                        x: side * (w / 2),
+                        y: (i - (count - 1) / 2) * 22,
+                      });
+                      return (
+                        <>
+                          <rect x={-w / 2} y={-h / 2} width={w} height={h} rx="3" fill="#0d1626" stroke={isSel ? "#fff" : COLOR.comp} strokeWidth={isSel ? 2 : 1.5}
+                            onMouseDown={(e) => startNodeDrag(n.id, e)}
+                            onDoubleClick={() => setEditId(n.id)} />
+                          <text textAnchor="middle" dy="-0.1em" className="mc-label-sm" fill={COLOR.comp}>{(def?.name ?? n.ref ?? "?").slice(0, 12)}</text>
+                          <text textAnchor="middle" dy="1em" className="mc-label" fill={COLOR.comp} opacity="0.7">chip</text>
+                          {inPins.map((m, i) => {
+                            const pp = pinPos(i, inPins.length, -1);
+                            return <circle key={m.id} cx={pp.x} cy={pp.y} r="5.5" fill="#08131f" stroke={COLOR.pin} strokeWidth="1.25"
+                              className={`mc-port ${highlightPort?.id === n.id && highlightPort.port === (m.name ?? "") ? "is-hot" : ""}`}
+                              onMouseDown={(e) => e.stopPropagation()} />;
+                          })}
+                          {outPins.map((m, i) => {
+                            const pp = pinPos(i, outPins.length, 1);
+                            return <circle key={m.id} cx={pp.x} cy={pp.y} r="5.5" fill="#08131f" stroke={COLOR.pin} strokeWidth="1.25"
+                              className="mc-port" onMouseDown={(e) => startConn(n.id, e, m.name ?? "")} />;
+                          })}
+                        </>
+                      );
+                    })()}
                   </g>
                 );
               })}
@@ -1450,8 +1787,98 @@ export function Machine({ active }: { active: boolean }) {
               </>
             )}
 
+            {/* ISA v3 configs */}
+            {editing.kind === "gate" && (
+              <div className="mc-edit-row">
+                <label>OP</label>
+                <div className="mc-edit-types">
+                  {GATE_OPS.map((o) => (
+                    <button key={o} type="button" className={`mc-edit-type ${editing.op === o ? "is-on" : ""}`}
+                      style={{ borderColor: editing.op === o ? COLOR.gate : undefined }}
+                      onClick={() => setOp(editing.id, o)}>{o}</button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {(editing.kind === "reg" || editing.kind === "split" || editing.kind === "slice") && (
+              <div className="mc-edit-row">
+                <label>WIDTH</label>
+                <div className="mc-edit-types">
+                  {BUS_WIDTHS.map((w) => (
+                    <button key={w} type="button" className={`mc-edit-type ${editing.width === w ? "is-on" : ""}`}
+                      style={{ borderColor: editing.width === w ? COLOR.split : undefined }}
+                      onClick={() => setWidth(editing.id, w)}>{w}b</button>
+                  ))}
+                </div>
+                <div className="mc-edit-hint">the declared signal width in bits (unsigned)</div>
+              </div>
+            )}
+            {editing.kind === "slice" && (
+              <div className="mc-edit-row">
+                <label>INDEX</label>
+                <input className="mc-edit-input" type="number" min={0} max={31}
+                  defaultValue={String(editing.index ?? 0)}
+                  onChange={(e) => setIndex(editing.id, Math.max(0, Math.min(31, Math.round(Number(e.target.value) || 0))))} />
+                <div className="mc-edit-hint">taps bits [index … index+width) of the bus</div>
+              </div>
+            )}
+            {editing.kind === "pin" && (
+              <>
+                <div className="mc-edit-row">
+                  <label>PIN NAME</label>
+                  <input autoFocus className="mc-edit-input" type="text" defaultValue={editing.name ?? ""}
+                    onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); (e.target as HTMLInputElement).blur(); setEditId(null); } }}
+                    onChange={(e) => setName(editing.id, e.target.value.toUpperCase())}
+                  />
+                </div>
+                <div className="mc-edit-row">
+                  <label>DIR</label>
+                  <div className="mc-edit-types">
+                    {(["in", "out"] as const).map((d) => (
+                      <button key={d} type="button" className={`mc-edit-type ${editing.dir === d ? "is-on" : ""}`}
+                        style={{ borderColor: editing.dir === d ? COLOR.pin : undefined }}
+                        onClick={() => setDir(editing.id, d)}>{d === "in" ? "IN (input)" : "OUT (output)"}</button>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+
             <div className="mc-edit-foot">
               <button type="button" className="mc-btn mc-btn-ghost" onClick={() => setEditId(null)}>CLOSE</button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* wire inspector: click a connection to declare (or clear) its bus
+          width. "word" = the legacy untyped wire; a declared width makes
+          it a typed bus — unsigned, range-checked, drawn thicker */}
+      {selConn && (
+        <div className="mc-edit" onMouseDown={() => setSel(null)}>
+          <form className="mc-edit-form" onMouseDown={(e) => e.stopPropagation()}
+            onSubmit={(e) => { e.preventDefault(); setSel(null); }}>
+            <div className="mc-edit-hdr">WIRE</div>
+            <div className="mc-edit-row">
+              <label>WIDTH</label>
+              <div className="mc-edit-types">
+                <button type="button" className={`mc-edit-type ${selConn.width === undefined ? "is-on" : ""}`}
+                  style={{ borderColor: selConn.width === undefined ? COLOR.op : undefined }}
+                  onClick={() => setConnWidth(selConn.id, undefined)}>word</button>
+                {BUS_WIDTHS.map((w) => (
+                  <button key={w} type="button" className={`mc-edit-type ${selConn.width === w ? "is-on" : ""}`}
+                    style={{ borderColor: selConn.width === w ? COLOR.split : undefined }}
+                    onClick={() => setConnWidth(selConn.id, w)}>{w}b</button>
+                ))}
+              </div>
+              <div className="mc-edit-hint">
+                word = legacy untyped wire (any value). A declared width is a bus:
+                unsigned integers only, range-checked end to end, drawn thicker with a ×N label.
+              </div>
+            </div>
+            <div className="mc-edit-foot">
+              <button type="button" className="mc-btn mc-btn-warn" onClick={() => { delConn(selConn.id); setSel(null); }}>DELETE</button>
+              <button type="button" className="mc-btn" onClick={() => setSel(null)}>CLOSE</button>
             </div>
           </form>
         </div>

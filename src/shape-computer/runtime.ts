@@ -75,6 +75,9 @@ export type RuntimeSnapshot = {
     vars: Record<string, Value>;             // persistent variables (named)
     mem: Record<string, Value>;              // addressable memory (keys = decimal addresses)
     displays: Record<string, Value>;        // display registers
+    // stored state of the logic parts (dff/reg) by node id (ISA v3) —
+    // what each part's Q output is driving right now
+    ffs: Record<string, Value>;
     keys: string[];                          // held keys, sorted
     mouse: {                                  // mouse level state (§15); (-1,-1) = never moved
         x: number;
@@ -144,9 +147,16 @@ export class Runtime {
     private epoch = performance.now(); // wall-clock origin; restarts at reset
     private lastStepAt: number | null = null; // tick-start timestamp of the previous executed tick
     private tickTime: TimeRead | null = null;  // what the last executed tick read
+    // stateful logic parts (ISA v3): dff/reg stored state, keyed by node
+    // id. The same tick-boundary discipline as variables: a part's Q
+    // output reads the tick-START value; captures commit after the tick,
+    // so a Q fed back through wires updates one tick later — a real
+    // clocked register, never a same-tick race. Component instances get
+    // unique expanded ids, so two instances of one chip never share state.
+    private ff = new Map<string, Value>();
     private listeners = new Set<() => void>();
     private snap: RuntimeSnapshot = {
-        status: "idle", tickCount: 0, vars: {}, mem: {}, displays: {}, keys: [], xy: null, pc: null,
+        status: "idle", tickCount: 0, vars: {}, mem: {}, displays: {}, ffs: {}, keys: [], xy: null, pc: null,
         screen: newScreen(), pen: DEFAULT_PEN, last: null,
         mouse: { x: MOUSE_NOPOS, y: MOUSE_NOPOS, over: false, buttons: [] },
         inputTick: null,
@@ -182,12 +192,15 @@ export class Runtime {
         for (const [k, v] of this.mem) mem[String(k)] = v;
         const displays: Record<string, Value> = {};
         for (const [k, v] of this.displayMap) displays[k] = v;
+        const ffs: Record<string, Value> = {};
+        for (const [k, v] of this.ff) ffs[k] = v;
         return {
             status: this.status,
             tickCount: this.ticks,
             vars,
             mem,
             displays,
+            ffs,
             keys: [...this.input.held].sort(),
             mouse: {
                 x: this.input.mouseX,
@@ -334,6 +347,7 @@ export class Runtime {
         this.pc = entryOf(this.prog); // flow programs restart from the entry
         this.ticks = 0;
         this.lastResult = null;
+        this.ff.clear(); // flip-flops and registers power on cleared
         // §18: power-cycle the clock hardware — the epoch restarts (MS/SEC
         // read from zero again) and DT has no previous tick to measure from.
         // An active clock keeps running (preserved behavior).
@@ -378,9 +392,17 @@ export class Runtime {
             // ONE address space (§20): number keys are memory cells,
             // string keys are variables. The disk root is passed
             // read-only: reads see the tick-start disk; mutations come
-            // back as r.fsops and commit below.
+            // back as r.fsops and commit below. read/in values are passed
+            // as an injects map (node id → tick-start value) instead of
+            // rebuilding the program each tick — the compiled graph cache
+            // in graph.ts stays warm across ticks.
             const view = new Map<number | string, Value>([...this.mem, ...this.state]);
-            r = evaluate(this.inject(this.prog, tickInput), view, flow ? this.pc! : undefined, this.fsRoot);
+            const injects = new Map<string, Value>();
+            for (const n of this.prog.nodes) {
+                if (n.kind === "read") injects.set(n.id, this.readVar(n.name ?? "_"));
+                else if (n.kind === "in") injects.set(n.id, this.readInput(n.name ?? "", tickInput));
+            }
+            r = evaluate(this.prog, view, flow ? this.pc! : undefined, this.fsRoot, { injects, ff: this.ff });
         }
         // commit writes/stores after evaluation — same-tick reads/loads see
         // the old value. Stores route by address type: an integer address
@@ -391,6 +413,10 @@ export class Runtime {
             if (typeof s.addr === "number") this.mem.set(s.addr, s.value);
             else this.state.set(s.addr, s.value);
         }
+        // stateful logic (ISA v3): commit the tick's flip-flop/register
+        // captures — Q reads the OLD state during a tick, the capture lands
+        // here at the boundary (the register discipline)
+        if (r.ffNext) for (const [id, v] of Object.entries(r.ffNext)) this.ff.set(id, v);
         // filesystem mutations (§17): replay in acceptance order on the
         // live disk. Infallible by construction — the evaluator validated
         // every op against an identical evolving clone — but an internal
@@ -455,6 +481,12 @@ export class Runtime {
 
     // ---- read-only convenience accessors (headless use / tests) ----
 
+    // stored state of one flip-flop/register (by node id); int 0 when
+    // never captured — the same default its Q output seeds with
+    readFf(nodeId: string): Value {
+        return this.ff.get(nodeId) ?? ZERO;
+    }
+
     readVar(name: string): Value {
         return this.state.get(name) ?? ZERO;
     }
@@ -473,22 +505,6 @@ export class Runtime {
     formatFs() {
         this.fsRoot = newFs();
         this.notify();
-    }
-
-    // Inject runtime values into read/in nodes so the pure evaluator sees
-    // them as ordinary seeded sources. read resolves against variables;
-    // `in` resolves a "DEV:CHANNEL" hardware channel — level reads (KEY,
-    // MOUSE X/Y/L/M/R) against CURRENT state, edge reads (KEYEV, MOUSE
-    // CLK) against this tick's drained TickInput, TIME against the
-    // tick-start clock readout. Unknown channels read int 0 — lenient
-    // input, the documented read philosophy.
-    private inject(prog: Program, t: TickInput): Program {
-        const nodes = prog.nodes.map((n): Node => {
-            if (n.kind === "read") return { ...n, value: this.readVar(n.name ?? "_")};
-            if (n.kind === "in") return { ...n, value: this.readInput(n.name ?? "", t) };
-            return n;
-        });
-        return{nodes, conns:prog.conns };
     }
 
     // Resolve one `in` channel (§20): name = "DEV:CHANNEL", uppercased —
