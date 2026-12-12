@@ -6,6 +6,7 @@ import {
     compileMinsky, MINSKY_COUNTDOWN, MINSKY_COUNTUP, MINSKY_DOUBLE, MINSKY_HALVE, MINSKY_MULTIPLY,
 } from "./minsky";
 import { PONG_PROGRAM } from "./pong";
+import { BANK4, RIPPLE8 } from "./hardware-demos";
 
 // Each demo is a library application (§21): cat/desc feed the manifest
 // (public/pol/manifest.json, built by scripts/build-scs.ts) and the .pol
@@ -864,4 +865,7 @@ export const DEMOS: Demo[] = [
             ],
         },
     },
+    // ISA v3: digital hardware — chips, buses, flip-flops, registers
+    RIPPLE8,
+    BANK4,
 ];

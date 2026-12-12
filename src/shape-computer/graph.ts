@@ -105,8 +105,12 @@ function expandInto(
     }
 
     // wires. Instance boundary wires are redirected to the expanded pin
-    // legs (pass-through nodes); every other wire is kept as-is.
-    if (compNodes.size === 0) { for (const c of conns) acc.conns.push(c); return null; }
+    // legs (pass-through nodes); every other wire is kept as-is, with
+    // this level's prefix applied to both endpoints (and the id, so two
+    // instances of one chip never share event ids).
+    const remap = (c: Connection): Connection =>
+        prefix === "" ? c : { ...c, from: `${prefix}${c.from}`, to: `${prefix}${c.to}`, id: `${prefix}${c.id}` };
+    if (compNodes.size === 0) { for (const c of conns) acc.conns.push(remap(c)); return null; }
     const pins = new Map<string, ReturnType<typeof pinIndex>>();
     for (const n of compNodes.values()) {
         pins.set(n.id, pinIndex(defs.get(n.ref ?? "")!));
@@ -114,7 +118,7 @@ function expandInto(
     for (const c of conns) {
         const toInst = compNodes.get(c.to);
         const fromInst = compNodes.get(c.from);
-        if (!toInst && !fromInst) { acc.conns.push(c); continue; }
+        if (!toInst && !fromInst) { acc.conns.push(remap(c)); continue; }
         if (toInst && fromInst) {
             // instance-to-instance wire: output leg to input leg, direct
             const oPin = pins.get(fromInst.id)!.outs.get(c.fromPort ?? "");
@@ -126,10 +130,10 @@ function expandInto(
                     : { msg: `ERROR: COMPONENT - "${def.name}" has no output pin "${c.fromPort ?? "?"}"`, id: `${prefix}${fromInst.id}` };
             }
             acc.conns.push({
-                ...c, port: "in",
+                ...c, port: "in", fromPort: undefined, // the leg is a plain single-output node now
                 from: `${prefix}${fromInst.id}§${oPin.id}`,
                 to: `${prefix}${toInst.id}§${iPins.id}`,
-                id: `${c.id}§io`,
+                id: `${prefix}${c.id}§io`,
             });
             continue;
         }
@@ -139,7 +143,7 @@ function expandInto(
                 const def = defs.get(toInst.ref ?? "")!;
                 return { msg: `ERROR: COMPONENT - "${def.name}" has no input pin "${c.port ?? "?"}"`, id: `${prefix}${toInst.id}` };
             }
-            acc.conns.push({ ...c, to: `${prefix}${toInst.id}§${leg.id}`, port: "in", id: `${c.id}§in` });
+            acc.conns.push({ ...c, from: `${prefix}${c.from}`, to: `${prefix}${toInst.id}§${leg.id}`, port: "in", id: `${prefix}${c.id}§in` });
             continue;
         }
         // fromInst only
@@ -148,7 +152,7 @@ function expandInto(
             const def = defs.get(fromInst!.ref ?? "")!;
             return { msg: `ERROR: COMPONENT - "${def.name}" has no output pin "${c.fromPort ?? "?"}"`, id: `${prefix}${fromInst!.id}` };
         }
-        acc.conns.push({ ...c, from: `${prefix}${fromInst!.id}§${leg.id}`, id: `${c.id}§out` });
+        acc.conns.push({ ...c, from: `${prefix}${fromInst!.id}§${leg.id}`, to: `${prefix}${c.to}`, fromPort: undefined, id: `${prefix}${c.id}§out` });
     }
     return null;
 }

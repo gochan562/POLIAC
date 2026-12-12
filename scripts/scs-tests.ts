@@ -5,8 +5,8 @@
 // manifest schema. Run: bun scripts/scs-tests.ts
 
 import { readFileSync, existsSync } from "node:fs";
-import { decode, encode, FORMAT_MAGIC, FORMAT_VERSION, KIND_CODES, OP_CODES, ScsError, crc32, type ProgramMeta, type ScsFile } from "../src/shape-computer/scs";
-import { OPERATORS, FILE_OPS, GFX_OPS } from "../src/shape-computer/isa";
+import { decode, encode, FORMAT_MAGIC, KIND_CODES, OP_CODES, ScsError, crc32, type ProgramMeta, type ScsFile } from "../src/shape-computer/scs";
+import { OPERATORS, FILE_OPS, GATE_OPS, GFX_OPS } from "../src/shape-computer/isa";
 import { DEMOS } from "../src/shape-computer/demos";
 import type { Node, Program, Value } from "../src/shape-computer/types";
 
@@ -39,11 +39,15 @@ const lv = (items: Value[]): Value => ({ valueType: "list", items });
 const node = (id: string, kind: Node["kind"], x: number, y: number, extra: Partial<Node> = {}): Node => ({ id, kind, x, y, ...extra });
 
 console.log("\n[1] format tables pinned to the ISA");
-check(`KIND_CODES covers all 16 ISA v2 kinds`, KIND_CODES.length === 16 &&
-  ["value","operator","print","read","write","in","load","store","file","if","label","jump","jumpif","display","xy","gfx"].every((k) => KIND_CODES.includes(k)));
+check(`KIND_CODES covers all 26 ISA kinds (16 v1 + 10 v2)`, KIND_CODES.length === 26 &&
+  ["value","operator","print","read","write","in","load","store","file","if","label","jump","jumpif","display","xy","gfx",
+   "gate","dff","reg","mux","demux","split","join","slice","pin","comp"].every((k) => KIND_CODES.includes(k)));
+check("the v1 kind table is UNCHANGED in order (v1 files decode identically)",
+  JSON.stringify(KIND_CODES.slice(0, 16)) === JSON.stringify(["value","operator","print","read","write","in","load","store","file","if","label","jump","jumpif","display","xy","gfx"]));
 check(`OP_CODES.operator pinned to isa.OPERATORS`, JSON.stringify(OP_CODES.operator) === JSON.stringify(OPERATORS));
 check(`OP_CODES.file pinned to isa.FILE_OPS`, JSON.stringify(OP_CODES.file) === JSON.stringify(FILE_OPS));
 check(`OP_CODES.gfx pinned to isa.GFX_OPS`, JSON.stringify(OP_CODES.gfx) === JSON.stringify(GFX_OPS));
+check(`OP_CODES.gate pinned to isa.GATE_OPS`, JSON.stringify(OP_CODES.gate) === JSON.stringify(GATE_OPS));
 check(`crc32 known vector ("123456789" → 0xCBF43926)`, crc32(new TextEncoder().encode("123456789")) === 0xcbf43926);
 
 console.log("\n[2] round trip every demo program (the whole library)");
@@ -57,9 +61,13 @@ for (const d of DEMOS) {
   check(`demo "${d.id}": re-encode of the decode is byte-identical (canonical)`,
     bytes.length === again.length && bytes.every((b, i) => b === again[i]));
 }
-check("every one of the 16 node kinds appears in the demo library",
-  KIND_CODES.every((k) => DEMOS.some((d) => d.program.nodes.some((n) => n.kind === k))),
-  KIND_CODES.filter((k) => !DEMOS.some((d) => d.program.nodes.some((n) => n.kind === k))).join(","));
+check("every one of the 26 node kinds appears in the demo library (top level or inside a chip)",
+  KIND_CODES.every((k) => DEMOS.some((d) =>
+    d.program.nodes.some((n) => n.kind === k) ||
+    (d.program.components ?? []).some((def) => def.nodes.some((n) => n.kind === k)))),
+  KIND_CODES.filter((k) => !DEMOS.some((d) =>
+    d.program.nodes.some((n) => n.kind === k) ||
+    (d.program.components ?? []).some((def) => def.nodes.some((n) => n.kind === k)))).join(","));
 
 console.log("\n[3] edge cases: positions, ports, values");
 {
@@ -104,8 +112,15 @@ console.log("\n[3] edge cases: positions, ports, values");
   // determinism: same input, same bytes — twice
   const b1 = encode(pc, META), b2 = encode(pc, META);
   check("encoding is deterministic (same bytes twice)", b1.length === b2.length && b1.every((b, i) => b === b2[i]));
-  check("magic + version are where the spec says",
-    String.fromCharCode(...Array.from(b1.slice(0, 4))) === FORMAT_MAGIC && new DataView(b1.buffer, b1.byteOffset).getUint16(4, true) === FORMAT_VERSION);
+  check("magic + version are where the spec says (pure-v1 program → version 1)",
+    String.fromCharCode(...Array.from(b1.slice(0, 4))) === FORMAT_MAGIC && new DataView(b1.buffer, b1.byteOffset).getUint16(4, true) === 1);
+  // a program using v2 features gets version 2
+  const v2p: Program = {
+    nodes: [node("a", "gate", 0, 0, { op: "and" }), node("v", "value", 0, 40, { value: iv(1) }), node("p", "print", 200, 0)],
+    conns: [{ id: "c1", from: "v", to: "a", port: "A" }, { id: "c2", from: "a", to: "p", width: 1 }],
+  };
+  check("a v2-feature program is written as version 2",
+    new DataView(encode(v2p, META).buffer).getUint16(4, true) === 2);
   // compactness: the binary beats JSON of the same program
   const json = new TextEncoder().encode(JSON.stringify({ program: pc, meta: META }));
   check("binary is more compact than plain JSON for the same program", b1.length < json.length, `scs=${b1.length}B json=${json.length}B`);
@@ -125,8 +140,8 @@ console.log("\n[4] invalid and unsupported files are rejected (never a partial l
     mustThrow("bad magic", bad, "bad magic");
   }
   {
-    const bad = new Uint8Array(good); new DataView(bad.buffer).setUint16(4, 2, true);
-    mustThrow("future version (v2) rejected with a clear message", bad, "unsupported format version 2");
+    const bad = new Uint8Array(good); new DataView(bad.buffer).setUint16(4, 3, true);
+    mustThrow("future version (v3) rejected with a clear message", bad, "unsupported format version 3");
   }
   {
     const bad = new Uint8Array(good); new DataView(bad.buffer).setUint16(4, 0, true);
@@ -172,8 +187,10 @@ console.log("\n[4] invalid and unsupported files are rejected (never a partial l
       return w;
     };
     const vstr = (s: string) => { const b = new TextEncoder().encode(s); return [b.length, ...b]; }; // 1-byte len varint
-    // title, desc, created, nodeCount=1, then a bad kind code
-    mustThrow("unknown node kind code rejected", craft([...vstr("T"), ...vstr(""), ...f64(0), 1, ...vstr("n"), 16]), "unknown node kind code");
+    // title, desc, created, nodeCount=1, then a bad kind code (26 = beyond the table)
+    mustThrow("unknown node kind code rejected", craft([...vstr("T"), ...vstr(""), ...f64(0), 1, ...vstr("n"), 26]), "unknown node kind code");
+    // a v2-only kind in a v1 file is refused, not silently accepted
+    mustThrow("v2 kind code in a v1 file rejected", craft([...vstr("T"), ...vstr(""), ...f64(0), 1, ...vstr("n"), 16]), "requires format v2");
     // op on a kind that cannot carry one: kind 0 (value) with op code 0
     mustThrow("op on a non-op kind rejected", craft([...vstr("T"), ...vstr(""), ...f64(0), 1, ...vstr("n"), 0, ...f64(0), ...f64(0), 0, ...vstr(""), 0, 0]), "cannot carry an op");
     // unknown op code for operator (kind 1, op code 8)
@@ -234,6 +251,97 @@ function f64(v: number): number[] {
   const d = new DataView(new ArrayBuffer(8));
   d.setFloat64(0, v, true);
   return Array.from(new Uint8Array(d.buffer));
+}
+
+console.log("\n[6] v2 features: buses, logic, chips — round trips and malformed inputs");
+{
+  // every v2 kind with its config
+  const hwNodes: Node[] = [
+    node("g1", "gate", 0, 0, { op: "and" }),
+    node("g2", "gate", 60, 0, { op: "not" }),
+    node("q", "dff", 120, 0),
+    node("r", "reg", 180, 0, { width: 8 }),
+    node("m", "mux", 240, 0),
+    node("dm", "demux", 300, 0),
+    node("sp", "split", 360, 0, { width: 8 }),
+    node("j", "join", 420, 0),
+    node("sl", "slice", 480, 0, { width: 4, index: 4 }),
+    node("pi", "pin", 540, 0, { dir: "in", name: "A" }),
+    node("po", "pin", 600, 0, { dir: "out", name: "SUM" }),
+  ];
+  const hw: Program = {
+    nodes: [
+      ...hwNodes,
+      node("inst", "comp", 700, 0, { ref: "chipX" }),
+      node("v1", "value", 0, 120, { value: iv(5) }),
+      node("v2", "value", 0, 180, { value: iv(3) }),
+    ],
+    conns: [
+      { id: "c1", from: "v1", to: "g1", port: "A" },
+      { id: "c2", from: "v2", to: "g1", port: "B" },
+      { id: "c3", from: "g1", to: "po", port: "in", fromPort: "out", width: 1 },
+      { id: "c4", from: "v1", to: "r", port: "A", width: 8 },
+      { id: "c5", from: "inst", to: "po", port: "in", fromPort: "SUM" },
+      { id: "c6", from: "v2", to: "inst", port: "A" },
+      { id: "c7", from: "v1", to: "inst", port: "IN1", width: 4 },
+    ],
+    components: [{
+      id: "chipX", name: "XOR2",
+      nodes: [
+        node("a", "pin", 0, 0, { dir: "in", name: "A" }),
+        node("b", "pin", 0, 60, { dir: "in", name: "B" }),
+        node("x", "gate", 160, 30, { op: "xor" }),
+        node("s", "pin", 300, 30, { dir: "out", name: "SUM" }),
+      ],
+      conns: [
+        { id: "i1", from: "a", to: "x", port: "A" },
+        { id: "i2", from: "b", to: "x", port: "B" },
+        { id: "i3", from: "x", to: "s", port: "in" },
+      ],
+    }],
+  };
+  const back = decode(encode(hw, META));
+  eq("v2 nodes round trip (kinds, ops, widths, index, dir, ref)", back.program.nodes, hw.nodes);
+  eq("v2 connections round trip (named pins, fromPort, bus width)", back.program.conns, hw.conns);
+  eq("component definition round trips (nodes + conns + id + name)", back.program.components, hw.components);
+  const again = encode(back.program, back.meta);
+  check("v2 re-encode is byte-identical", again.every((b, i) => b === encode(hw, META)[i]) && again.length === encode(hw, META).length);
+  check("v2 decode is accepted (FORMAT_VERSION = 2 files read)", new DataView(encode(hw, META).buffer).getUint16(4, true) === 2);
+
+  // malformed widths and invalid component refs must throw, never discard
+  const badWidth: Program = {
+    nodes: [node("r", "reg", 0, 0, { width: 33 }), node("p", "print", 100, 0)],
+    conns: [],
+  };
+  try { encode(badWidth, META); check("encode refuses width 33", false, "no throw"); }
+  catch (e) { check("encode refuses width 33", e instanceof ScsError && /invalid width/.test((e as Error).message), String(e)); }
+  const badConnWidth: Program = {
+    nodes: [node("a", "value", 0, 0, { value: iv(1) }), node("p", "print", 100, 0)],
+    conns: [{ id: "c", from: "a", to: "p", width: 99 }],
+  };
+  try { encode(badConnWidth, META); check("encode refuses bus width 99 on a wire", false, "no throw"); }
+  catch (e) { check("encode refuses bus width 99 on a wire", e instanceof ScsError && /invalid bus width/.test((e as Error).message), String(e)); }
+  const badRef: Program = {
+    nodes: [node("inst", "comp", 0, 0, { ref: "ghost" })],
+    conns: [],
+  };
+  try { encode(badRef, META); check("encode refuses an unknown component reference", false, "no throw"); }
+  catch (e) { check("encode refuses an unknown component reference", e instanceof ScsError && /unknown component/.test((e as Error).message), String(e)); }
+  // an invalid reference must also be rejected when it arrives from disk
+  const forged = encode(hw, META);
+  const text = new TextEncoder().encode("chipX");
+  const ghostBytes = new Uint8Array(forged);
+  // flip one byte of the ref inside the file (CRC re-fixes it, so the
+  // structural validator — not the CRC — is what catches it)
+  const idx = ghostBytes.findIndex((_, i) => ghostBytes.slice(i, i + 5).every((b, j) => b === text[j]));
+  check("the reference 'chipX' really is in the file", idx >= 0);
+  if (idx >= 0) {
+    ghostBytes[idx] = 0x63; // chipX → shipX? (ASCII: c→c? set to 's' = 0x73)
+    ghostBytes[idx] = 0x73; // 's' — now the ref is "shipX", a missing definition
+    new DataView(ghostBytes.buffer).setUint32(ghostBytes.length - 4, crc32(ghostBytes, 4, ghostBytes.length - 4), true);
+    try { decode(ghostBytes); check("decode refuses a dangling component reference", false, "no throw"); }
+    catch (e) { check("decode refuses a dangling component reference", e instanceof ScsError && /unknown component/.test((e as Error).message), String(e)); }
+  }
 }
 
 console.log(`\n========== SCS FORMAT TESTS: ${pass} passed, ${fail} failed ==========`);

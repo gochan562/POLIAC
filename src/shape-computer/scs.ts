@@ -47,10 +47,16 @@
 // semantics — JS ints ARE doubles, so the host range is the file range);
 // number → f64; string → str; list → varint count + items.
 
-import type { Node, Program, Value, ValueType } from "./types";
+import type { ComponentDef, Node, Program, Value, ValueType } from "./types";
 
 export const FORMAT_MAGIC = "SCSP";
-export const FORMAT_VERSION = 1;
+export const FORMAT_VERSION = 2;
+// v1 is still fully readable forever, and the encoder EMITS v1 bytes
+// whenever the program uses only v1 features — existing .pol files stay
+// byte-identical. New kinds, declared bus widths, named pins, or chip
+// definitions select v2 automatically.
+const V1_KIND_COUNT = 16;
+const MAX_BUS_WIDTH = 32; // the format's own rule, pinned to the ISA by tests
 
 // ---- the format's frozen code tables (pinned to the ISA by tests) ----
 // Exported for the pinning tests and tooling — order is part of the spec.
@@ -73,6 +79,17 @@ export const KIND_CODES: readonly string[] = [
     "display",  // 13
     "xy",       // 14
     "gfx",      // 15
+    // v2 (ISA v3) — appended, never reordered
+    "gate",     // 16 — 1-bit Boolean ops (OP_CODES.gate)
+    "dff",      // 17 — D flip-flop: Q/nQ, clk-driven capture
+    "reg",      // 18 — clocked register, declared width
+    "mux",      // 19
+    "demux",    // 20
+    "split",    // 21 — bus → one 1-bit pin per bit
+    "join",     // 22 — two buses → one wider bus
+    "slice",    // 23 — bit-field tap
+    "pin",      // 24 — a chip's boundary leg
+    "comp",     // 25 — a component instance (ref = definition id)
 ];
 
 // Op tables per op-carrying kind. Order is part of the v1 spec.
@@ -80,6 +97,7 @@ export const OP_CODES: Readonly<Record<string, readonly string[]>> = {
     operator: ["add", "sub", "multiply", "divide", "lt", "gt", "eq", "neq"],
     file: ["read", "write", "delete", "rename", "mkdir", "list", "exists"],
     gfx: ["cls", "pen", "px", "rect", "line", "circle", "text"],
+    gate: ["and", "or", "not", "xor", "nand", "nor", "xnor"],
 };
 
 // Value type codes. Order is part of the v1 spec.
@@ -88,9 +106,11 @@ export const VALUE_CODES: readonly ValueType[] = ["int", "number", "string", "li
 // Connection port codes. 0xFF = no port. Order is part of the v1 spec.
 export const PORT_CODES: readonly string[] = ["A", "B", "C", "in"];
 const NO_CODE = 0xff;
+// v2 only: the port is a NAMED pin (a component's leg) — a string follows
+const NAMED_PORT = 0xfe;
 
 // The kinds that may carry an op at all (isa.ts roles; enforced on decode).
-const OP_KINDS = new Set(["operator", "file", "gfx"]);
+const OP_KINDS = new Set(["operator", "file", "gfx", "gate"]);
 
 // Sanity bounds — a decoder must never trust counts in the file.
 const MAX_DEPTH = 64; // nested list values
@@ -247,9 +267,10 @@ function decodeValue(r: Reader, depth: number): Value {
 
 // ---- node / connection codec ----
 
-function encodeNode(w: Writer, n: Node) {
+function encodeNode(w: Writer, n: Node, v2: boolean) {
     const kind = KIND_CODES.indexOf(n.kind);
     if (kind < 0) throw new ScsError(`unknown node kind "${n.kind}"`);
+    if (!v2 && kind >= V1_KIND_COUNT) throw new ScsError(`kind "${n.kind}" requires format v2`);
     w.str(n.id);
     w.u8(kind);
     w.f64(n.x);
@@ -272,14 +293,31 @@ function encodeNode(w: Writer, n: Node) {
     } else {
         w.u8(0);
     }
+    if (!v2) return;
+    // ---- v2 node extensions (ISA v3): width, tap index, pin dir, ref ----
+    if (n.width !== undefined && (!Number.isInteger(n.width) || n.width < 1 || n.width > MAX_BUS_WIDTH))
+        throw new ScsError(`node "${n.id}" has invalid width ${n.width} (need 1..${MAX_BUS_WIDTH})`);
+    w.u8(n.width ?? 0);
+    if (n.index !== undefined) {
+        if (!Number.isInteger(n.index) || n.index < 0 || n.index > MAX_BUS_WIDTH - 1)
+            throw new ScsError(`node "${n.id}" has invalid tap index ${n.index}`);
+        w.u8(1);
+        w.varint(n.index);
+    } else w.u8(0);
+    if (n.dir !== undefined && n.dir !== "in" && n.dir !== "out")
+        throw new ScsError(`node "${n.id}" has invalid pin direction "${n.dir}"`);
+    w.u8(n.dir === "in" ? 0 : n.dir === "out" ? 1 : NO_CODE);
+    if (n.ref !== undefined) { w.u8(1); w.str(n.ref); } else w.u8(0);
 }
 
-function decodeNode(r: Reader): Node {
+function decodeNode(r: Reader, v2: boolean): Node {
     const id = r.str();
     if (id === "") throw new ScsError("node id cannot be empty");
     const kindCode = r.u8();
     if (kindCode >= KIND_CODES.length)
         throw new ScsError(`unknown node kind code ${kindCode} (newer format?)`);
+    if (!v2 && kindCode >= V1_KIND_COUNT)
+        throw new ScsError(`node kind code ${kindCode} requires format v2`);
     // the frozen tables are strings; the pinning tests guarantee they
     // match the ISA unions, so the cast is safe and keeps the format
     // decoupled from the editor's types
@@ -297,34 +335,86 @@ function decodeNode(r: Reader): Node {
     const name = r.str();
     if (name !== "") n.name = name; // canonical: absent = ""
     if (r.u8() === 1) n.value = decodeValue(r, 0);
+    if (!v2) return n;
+    const width = r.u8();
+    if (width !== 0) {
+        if (width > MAX_BUS_WIDTH) throw new ScsError(`node "${id}" has invalid width ${width}`);
+        n.width = width;
+    }
+    if (r.u8() === 1) {
+        const i = r.varint();
+        if (i > MAX_BUS_WIDTH - 1) throw new ScsError(`node "${id}" has invalid tap index ${i}`);
+        n.index = i;
+    }
+    const dir = r.u8();
+    if (dir === 0) n.dir = "in";
+    else if (dir === 1) n.dir = "out";
+    else if (dir !== NO_CODE) throw new ScsError(`node "${id}" has invalid pin direction code ${dir}`);
+    if (r.u8() === 1) n.ref = r.str();
     return n;
 }
 
-function encodeConn(w: Writer, c: { id: string; from: string; to: string; port?: string }) {
+function encodeConn(w: Writer, c: { id: string; from: string; to: string; port?: string; fromPort?: string; width?: number }, v2: boolean) {
     w.str(c.id);
     w.str(c.from);
     w.str(c.to);
-    const code = c.port === undefined ? NO_CODE : PORT_CODES.indexOf(c.port);
-    if (c.port !== undefined && code < 0) throw new ScsError(`unknown port "${c.port}"`);
-    w.u8(code);
+    if (c.port !== undefined && !PORT_CODES.includes(c.port)) {
+        // a NAMED pin (a component's leg): v2 only, string form
+        if (!v2) throw new ScsError(`unknown port "${c.port}"`);
+        if (c.port === "") throw new ScsError(`connection "${c.id}" has an empty pin name`);
+        w.u8(NAMED_PORT);
+        w.str(c.port);
+    } else {
+        const code = c.port === undefined ? NO_CODE : PORT_CODES.indexOf(c.port);
+        w.u8(code);
+    }
+    if (!v2) return;
+    // ---- v2 connection extensions: source pin + declared bus width ----
+    if (c.fromPort !== undefined) {
+        if (c.fromPort === "") throw new ScsError(`connection "${c.id}" has an empty source pin name`);
+        w.u8(1);
+        w.str(c.fromPort);
+    } else w.u8(0);
+    if (c.width !== undefined && (!Number.isInteger(c.width) || c.width < 1 || c.width > MAX_BUS_WIDTH))
+        throw new ScsError(`connection "${c.id}" has invalid bus width ${c.width} (need 1..${MAX_BUS_WIDTH})`);
+    w.u8(c.width ?? 0);
 }
 
-function decodeConn(r: Reader): { id: string; from: string; to: string; port?: "A" | "B" | "C" | "in" } {
+function decodeConn(r: Reader, v2: boolean): Program["conns"][number] {
     const id = r.str();
     const from = r.str();
     const to = r.str();
     const code = r.u8();
-    if (code === NO_CODE) return { id, from, to };
-    if (code >= PORT_CODES.length) throw new ScsError(`unknown port code ${code}`);
-    return { id, from, to, port: PORT_CODES[code] as "A" | "B" | "C" | "in" };
+    const c: Program["conns"][number] = { id, from, to };
+    if (code === NAMED_PORT) {
+        if (!v2) throw new ScsError(`unknown port code ${code}`);
+        const p = r.str();
+        if (p === "") throw new ScsError(`connection "${id}" has an empty pin name`);
+        c.port = p;
+    } else if (code !== NO_CODE) {
+        if (code >= PORT_CODES.length) throw new ScsError(`unknown port code ${code}`);
+        c.port = PORT_CODES[code] as "A" | "B" | "C" | "in";
+    }
+    if (!v2) return c;
+    if (r.u8() === 1) {
+        const fp = r.str();
+        if (fp === "") throw new ScsError(`connection "${id}" has an empty source pin name`);
+        c.fromPort = fp;
+    }
+    const w = r.u8();
+    if (w !== 0) {
+        if (w > MAX_BUS_WIDTH) throw new ScsError(`connection "${id}" has invalid bus width ${w}`);
+        c.width = w;
+    }
+    return c;
 }
 
 // ---- the public API ----
 
-// Serialize a program + metadata to .pol bytes. Deterministic and pure:
-// identical inputs produce identical bytes.
-export function encode(program: Program, meta: ProgramMeta): Uint8Array<ArrayBuffer> {
-    // structural preconditions — encoding refuses to write broken graphs
+// Structural preconditions shared by the encoder: unique ids, dangling
+// references, finite positions. Also validates v2 component references
+// (a chip instance may only point at a definition present in the file).
+function validateStructure(program: Program, components: ComponentDef[]) {
     const nodeIds = new Set<string>();
     for (const n of program.nodes) {
         if (n.id === "" ) throw new ScsError("node id cannot be empty");
@@ -340,18 +430,83 @@ export function encode(program: Program, meta: ProgramMeta): Uint8Array<ArrayBuf
         if (!nodeIds.has(c.from)) throw new ScsError(`connection "${c.id}" references unknown node "${c.from}"`);
         if (!nodeIds.has(c.to)) throw new ScsError(`connection "${c.id}" references unknown node "${c.to}"`);
     }
+    const defIds = new Set<string>();
+    for (const d of components) {
+        if (d.id === "") throw new ScsError("component id cannot be empty");
+        if (defIds.has(d.id)) throw new ScsError(`duplicate component id "${d.id}"`);
+        defIds.add(d.id);
+        const innerIds = new Set<string>();
+        for (const n of d.nodes) {
+            if (n.id === "") throw new ScsError("node id cannot be empty");
+            if (innerIds.has(n.id)) throw new ScsError(`duplicate node id "${n.id}" inside component "${d.name}"`);
+            innerIds.add(n.id);
+        }
+        for (const c of d.conns) {
+            if (!innerIds.has(c.from)) throw new ScsError(`connection "${c.id}" references unknown node "${c.from}" inside component "${d.name}"`);
+            if (!innerIds.has(c.to)) throw new ScsError(`connection "${c.id}" references unknown node "${c.to}" inside component "${d.name}"`);
+        }
+    }
+    // every comp instance must point at a definition in this file
+    for (const n of program.nodes) {
+        if (n.kind === "comp" && !defIds.has(n.ref ?? ""))
+            throw new ScsError(`instance "${n.id}" references unknown component "${n.ref ?? "?"}"`);
+    }
+    for (const d of components) {
+        for (const n of d.nodes) {
+            if (n.kind === "comp" && !defIds.has(n.ref ?? ""))
+                throw new ScsError(`instance "${n.id}" inside "${d.name}" references unknown component "${n.ref ?? "?"}"`);
+        }
+    }
+}
+
+// A program needs v2 iff it uses ANY ISA-v3 feature: a new kind, a
+// declared bus width, a named pin, or a component definition. Pure-v1
+// programs emit byte-identical v1 files, so the whole existing library
+// is untouched by the format upgrade.
+function needsV2(program: Program): boolean {
+    if ((program.components?.length ?? 0) > 0) return true;
+    for (const n of program.nodes) {
+        if (KIND_CODES.indexOf(n.kind) >= V1_KIND_COUNT) return true;
+        if (n.width !== undefined || n.index !== undefined || n.dir !== undefined || n.ref !== undefined) return true;
+    }
+    for (const c of program.conns) {
+        if (c.fromPort !== undefined || c.width !== undefined) return true;
+        if (c.port !== undefined && !PORT_CODES.includes(c.port)) return true;
+    }
+    return false;
+}
+
+// Serialize a program + metadata to .pol bytes. Deterministic and pure:
+// identical inputs produce identical bytes. The version field is chosen
+// from the content (v1 whenever possible — see needsV2).
+export function encode(program: Program, meta: ProgramMeta): Uint8Array<ArrayBuffer> {
+    const v2 = needsV2(program);
+    validateStructure(program, program.components ?? []);
 
     const w = new Writer();
     for (const ch of FORMAT_MAGIC) w.raw(ch.charCodeAt(0));
-    w.u16(FORMAT_VERSION);
+    w.u16(v2 ? 2 : 1);
     w.u16(0); // flags — none defined
     w.str(meta.title);
     w.str(meta.desc);
     w.f64(meta.created);
     w.varint(program.nodes.length);
-    for (const n of program.nodes) encodeNode(w, n);
+    for (const n of program.nodes) encodeNode(w, n, v2);
     w.varint(program.conns.length);
-    for (const c of program.conns) encodeConn(w, c);
+    for (const c of program.conns) encodeConn(w, c, v2);
+    if (v2) {
+        // ---- component definitions (chips): full circuits, ids kept ----
+        const defs = program.components ?? [];
+        w.varint(defs.length);
+        for (const d of defs) {
+            w.str(d.id);
+            w.str(d.name);
+            w.varint(d.nodes.length);
+            for (const n of d.nodes) encodeNode(w, n, true);
+            w.varint(d.conns.length);
+            for (const c of d.conns) encodeConn(w, c, true);
+        }
+    }
     const bytes = w.bytes();
     // CRC over version..payload (everything after the magic)
     const crc = crc32(bytes, 4);
@@ -364,7 +519,7 @@ export function encode(program: Program, meta: ProgramMeta): Uint8Array<ArrayBuf
 // Parse .pol bytes back into the editable program + metadata. Strict:
 // rejects bad magic, unsupported versions, reserved flags, corrupted
 // (CRC-mismatched), truncated, extended (trailing bytes) and structurally
-// invalid files — never a silent partial load.
+// invalid files — never a silent partial load. v1 and v2 both accepted.
 export function decode(bytes: Uint8Array): ScsFile {
     if (bytes.length < 16) throw new ScsError("not an SCS file (too short)");
     const magic = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]);
@@ -372,7 +527,8 @@ export function decode(bytes: Uint8Array): ScsFile {
     const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     const version = dv.getUint16(4, true);
     if (version === 0 || version > FORMAT_VERSION)
-        throw new ScsError(`unsupported format version ${version} (this reader supports v1)`);
+        throw new ScsError(`unsupported format version ${version} (this reader supports v1 and v2)`);
+    const v2 = version >= 2;
     const flags = dv.getUint16(6, true);
     if (flags !== 0) throw new ScsError(`unknown flags 0x${flags.toString(16)} (newer format?)`);
     const stored = dv.getUint32(bytes.length - 4, true);
@@ -385,7 +541,7 @@ export function decode(bytes: Uint8Array): ScsFile {
     const nodes: Node[] = [];
     const nodeIds = new Set<string>();
     for (let i = 0; i < nodeCount; i++) {
-        const n = decodeNode(r);
+        const n = decodeNode(r, v2);
         if (nodeIds.has(n.id)) throw new ScsError(`duplicate node id "${n.id}"`);
         nodeIds.add(n.id);
         nodes.push(n);
@@ -395,13 +551,33 @@ export function decode(bytes: Uint8Array): ScsFile {
     const conns: Program["conns"] = [];
     const connIds = new Set<string>();
     for (let i = 0; i < connCount; i++) {
-        const c = decodeConn(r);
+        const c = decodeConn(r, v2);
         if (connIds.has(c.id)) throw new ScsError(`duplicate connection id "${c.id}"`);
         connIds.add(c.id);
         if (!nodeIds.has(c.from)) throw new ScsError(`connection "${c.id}" references unknown node "${c.from}"`);
         if (!nodeIds.has(c.to)) throw new ScsError(`connection "${c.id}" references unknown node "${c.to}"`);
         conns.push(c);
     }
+    const components: ComponentDef[] = [];
+    if (v2) {
+        const defCount = r.varint();
+        if (defCount > r.rest()) throw new ScsError("implausible component count");
+        for (let i = 0; i < defCount; i++) {
+            const id = r.str();
+            const name = r.str();
+            const innerNodes: Node[] = [];
+            const innerCount = r.varint();
+            if (innerCount > r.rest()) throw new ScsError("implausible node count");
+            for (let j = 0; j < innerCount; j++) innerNodes.push(decodeNode(r, true));
+            const innerConns: Program["conns"] = [];
+            const icc = r.varint();
+            if (icc > r.rest()) throw new ScsError("implausible connection count");
+            for (let j = 0; j < icc; j++) innerConns.push(decodeConn(r, true));
+            components.push({ id, name, nodes: innerNodes, conns: innerConns });
+        }
+    }
     if (!r.done()) throw new ScsError("trailing bytes after the program (newer format?)");
-    return { program: { nodes, conns }, meta };
+    const program: Program = components.length ? { nodes, conns, components } : { nodes, conns };
+    validateStructure(program, components);
+    return { program, meta };
 }

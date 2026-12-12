@@ -136,6 +136,20 @@
       "file": "kbd.pol"
     },
     {
+      "id": "ripple8",
+      "name": "RIPPLE8",
+      "desc": "an 8-bit ripple-carry adder: one FULLADD chip ×8, 8-bit buses, bit taps, a registered byte",
+      "cat": "applications",
+      "file": "ripple8.pol"
+    },
+    {
+      "id": "bank4",
+      "name": "BANK4",
+      "desc": "a 4×4-bit register file: REG4 chips (four DFFs each), demux write-select, mux read-select",
+      "cat": "applications",
+      "file": "bank4.pol"
+    },
+    {
       "id": "countdown",
       "name": "countdown",
       "desc": "two-counter Minsky machine: A := A−1 until zero, then halt",

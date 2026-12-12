@@ -261,6 +261,7 @@ export function ready(n: Pick<Node, "kind" | "op" | "width">, ps: { A?: unknown;
 export function outPinsOf(n: Pick<Node, "kind" | "width">): readonly string[] {
     switch (n.kind) {
         case "dff": return ["Q", "nQ"];
+        case "reg": return ["Q"]; // a register's word out, named like a DFF's
         case "demux": return ["Y0", "Y1"];
         case "split": {
             const w = n.width ?? 1;
