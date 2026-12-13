@@ -1,0 +1,522 @@
+# Execution engine audit
+
+Scope: the POLIAC execution path as shipped in `4f2d596` - graph compilation,
+per-tick evaluation, state commit, snapshot publication, the editor's render
+loop, and the RUN/STEP replay. No source was changed for this audit. Two
+read-only harnesses were added:
+
+```
+bun scripts/perf-bench.ts [sizes...]   # 1k / 3k / 5k / 10k synthetic circuits
+bun scripts/engine-audit.ts            # minimal semantic repros (one fails)
+```
+
+The synthetic shapes are deep chains, wide fan-out, stateful DFF arrays,
+chip-heavy programs, and a tiny active control-flow loop inside a huge inert
+program. They are deterministic and repeatable. A Tetris `.pol` is not in
+this repository, so its exact shape could not be measured; the shapes above
+cover the costs that matter (event count, state parts, chips, control flow).
+
+## TL;DR, ranked by user-visible impact
+
+1. **Debug RUN/STEP replay is catastrophically slow on large programs.** It
+   schedules one `setTimeout` per event with a 16 ms floor, and every event
+   triggers a full canvas re-render. A 1k-node tick (about 5k events) takes
+   **at least 80 s**, up to **13 min at 10k nodes**, before counting the React
+   work. This is almost certainly what "Tetris is too slow / hits a limit"
+   means in practice.
+2. **The editor re-renders every node and wire on every published snapshot.**
+   `NodeSvg` is not memoized and receives the whole snapshot object, so React
+   cannot skip anything. The element tree costs 34 ms (1k), 54 ms (3k),
+   76 ms (5k), 162 ms (10k) per pass in an SSR proxy. LOOP is therefore
+   render-bound at roughly 10-30 ticks/s even though evaluation is 1-7 ms.
+3. **Per-tick evaluation itself is linear and allocation-heavy but not the
+   main wall:** 5.0-7.6 ms at 10k nodes, of which the event log is about
+   20%. MAX headless reaches 1.3k ticks/s at 1k and 110 ticks/s at 10k.
+4. **Control flow does not bound work.** A 10k-node program with a 24-node
+   active region still costs 1.6-2.1 ms/tick: label indexing, source seeding,
+   the `injects` map and the missing-input pass walk every node. MAX drops
+   from 610 to 110 ticks/s because of the total node count, not the hot loop.
+5. **Chips have a correctness bug:** `read` and `in` nodes *inside* a chip
+   never see runtime state, because injection is built from top-level nodes
+   only. Such a chip silently stalls with `PIN.OUT - waiting` and
+   `PRINT - no input` every tick.
+6. **Unwired chip input legs hard-error every tick** (`PIN.IN - waiting for 1
+   input`), which stalls the whole chip. There is no "optional/floating pin".
+
+## Measurements
+
+`compile` = one cold `compileGraph()`; `evaluate` = one warm tick, no Runtime;
+`step` = `Runtime.step()` including snapshot publication; `events` = length of
+`Result.evs`; `replay` = the replay timer floor, `events * 16 ms` (the floor in
+`debugFrameMs`, see below). Milliseconds.
+
+| shape | nodes | compile | evaluate | step | events | replay floor |
+|---|---:|---:|---:|---:|---:|---:|
+| chain | 1000 | 1.66 | 1.41 | 0.68 | 4,988 | 79.8 s |
+| fanout | 1000 | 0.28 | 0.53 | 0.63 | 4,990 | 79.8 s |
+| stateful | 1000 | 0.31 | 0.87 | 1.14 | 3,493 | 55.9 s |
+| chips | 1000 | 1.71 | 0.80 | 1.04 | 4,579 | 73.3 s |
+| chain | 3000 | 0.63 | 1.79 | 1.92 | 14,988 | 239.8 s |
+| fanout | 3000 | 0.53 | 1.78 | 1.98 | 14,990 | 239.8 s |
+| stateful | 3000 | 0.54 | 2.50 | 2.75 | 10,493 | 167.9 s |
+| chips | 3000 | 1.93 | 1.62 | 2.88 | 14,219 | 227.5 s |
+| chain | 5000 | 1.71 | 2.52 | 2.68 | 24,988 | 399.8 s |
+| fanout | 5000 | 0.84 | 2.25 | 2.37 | 24,990 | 399.8 s |
+| stateful | 5000 | 0.91 | 3.62 | 4.05 | 17,493 | 279.9 s |
+| chips | 5000 | 2.11 | 3.04 | 4.97 | 23,859 | 381.7 s |
+| chain | 10000 | 1.99 | 5.98 | 7.03 | 49,988 | 799.8 s |
+| fanout | 10000 | 1.72 | 5.02 | 4.95 | 49,990 | 799.8 s |
+| stateful | 10000 | 1.87 | 7.60 | 8.97 | 34,993 | 559.9 s |
+| chips | 10000 | 5.25 | 6.18 | 10.11 | 47,959 | 767.3 s |
+
+Compilation is cached by `Program` object identity (`graph.ts` WeakMap) and
+all programs here are immutable, so compile cost is paid once per edit. It is
+not a per-tick cost and not a bottleneck at these sizes.
+
+Editor render proxy (React SSR of the exact element tree the editor builds:
+one `<NodeSvg>` per node, one `<path>` per wire):
+
+| nodes | SSR pass |
+|---:|---:|
+| 1000 | 34.3 ms |
+| 3000 | 54.4 ms |
+| 5000 | 76.4 ms |
+| 10000 | 162.1 ms |
+
+This is not a browser timing, but it is the same tree React reconciles on
+every snapshot, so it tracks the repeated work per tick (same order of
+magnitude, possibly different constant).
+
+MAX clock throughput, headless (rate 0, 400 ms windows), versus the same
+program with only a tiny active region:
+
+| nodes | full chain ticks/s | tiny active region ticks/s |
+|---:|---:|---:|
+| 1000 | 1335 | 4953 |
+| 3000 | 488 | 1853 |
+| 5000 | 283 | 1250 |
+| 10000 | 110 | 610 |
+
+Control-flow fixed cost (tiny active region, total program size n):
+
+| nodes | evaluate | step |
+|---:|---:|---:|
+| 1000 | 0.25 ms | 0.22 ms |
+| 3000 | 0.76 ms | 0.72 ms |
+| 5000 | 1.11 ms | 1.42 ms |
+| 10000 | 2.05 ms | 1.60 ms |
+
+Micro-measurements:
+
+- Event log allocation alone: 50,000 objects = 1.2 ms (about 20% of the
+  10k-node evaluate time).
+- Debug replay's per-event copies at 5,000 events: cloning the growing active
+  node Set costs **44.7 ms**, spreading the growing produced record costs
+  **304 ms**, per tick.
+
+## Where the time goes
+
+### 1. RUN/STEP replay (`Machine.tsx` `startDebug`, `stepOnce`)
+
+```ts
+const debugFrameMs = (events: number) =>
+  Math.max(16, Math.min(DEBUG_FRAME_MS, 900 / Math.max(1, events)));
+```
+
+The intent ("roughly constant tick playback, about 0.9 s") only holds for
+ticks with fewer than ~56 events. Above that the 16 ms floor dominates:
+5k events = 80 s, 50k events = 800 s. On top of that, `playEvents` advances
+**one event per timer** and calls `setActiveNodes(new Set(aN))`,
+`setActiveConns(new Set(aC))` or `setProduced({ ...prod })` for it. Each
+setState re-renders the entire `Machine` subtree, i.e. every `NodeSvg` and
+wire. At 1k nodes that is one 34 ms render per event.
+
+So the real per-tick cost is roughly `events * (16 ms + full render)`, and the
+per-event copies add an O(E^2) term (measured above). This is the dominant
+reason large programs appear unusable in RUN/STEP.
+
+### 2. Editor rendering (`Machine.tsx`, `NodeSvg.tsx`)
+
+- `Machine` subscribes to the whole `RuntimeSnapshot` via
+  `useSyncExternalStore`, so every published snapshot renders the component.
+- `snap` is passed as a prop to **every** `NodeSvg`, and `NodeSvg` is a plain
+  function: no `memo`, no selector. The whole canvas cannot be skipped.
+- The `[snap]` effect then calls `setActiveNodes`, `setActiveConns`,
+  `setProduced`, `setOuts`, `setErrs`, which React batches into a second
+  render per cycle. LOOP therefore does about two full canvas passes per
+  clock cycle.
+- `memSnap` re-sorts every memory cell on every render; `displaySnap`,
+  `heldKeys`, etc. are rebuilt too.
+- `connGeo` and `dropPorts` are correctly memoized on the program, so wires
+  and hit tests are not re-derived per tick. The node/wire JSX itself is.
+
+MAX evaluation plus snapshot is 0.2-1.6 ms per tick for the fixed-cost
+program, so the bottleneck at 1k nodes is the canvas, not the engine.
+
+### 3. Per-tick evaluation (`evaluator.ts`, `runtime.ts`)
+
+Per tick, `Runtime.step()`:
+
+- rebuilds the state view: `new Map([...this.mem, ...this.state])`;
+- allocates an `injects` map and walks **all top-level nodes** looking for
+  `read`/`in`, even when there are none;
+- scans `this.prog.nodes` again for `some(kind === "label")` (flow);
+- calls `evaluate()`, which for a control-flow program filters all nodes for
+  labels and rebuilds `labelByName` on every tick;
+- seeds every source (`value`/`read`/`in`/`label`/`dff`/`reg`);
+- walks all outgoing wires of every seeded source, applying the active-region
+  test per delivery;
+- ends with a missing-input pass over all nodes;
+- calls `compactEvents()`, which first scans all events with `.some()` and
+  then splits every chip event id on `§`;
+- commits writes, stores, `ffNext`, fs ops, displays, gfx;
+- publishes a snapshot (`buildSnap`): copies vars, mem, displays, ff, keys,
+  mouse, a 4 KB screen buffer, walks the disk, and rebuilds the clock object.
+
+Inside `evaluate`, the hot state is a set of `Record<string, ...>` objects
+(`valAt`, `done`, `ports`, `altVal`, `portW`, `produced`) keyed by node-id
+strings. On 10k nodes these are large dictionary-mode objects; a Map or an
+integer-indexed array (ids prenumbered in `CompiledGraph`) is friendlier to
+V8/JSC. `portW[t.id] ??= {}` allocates a per-node record on first width-typed
+delivery. Each delivery also pushes 2-3 event objects (node, conn, produce),
+which is where the 5 events/node and the GC churn come from.
+
+None of this is quadratic; it is linear with a large constant and a per-node
+allocation profile. It matters, but it is 5-10x smaller than the replay and
+render problems above.
+
+### 4. Chips
+
+- Expansion happens in `compileGraph()`, once per `Program` object, cached in
+  a WeakMap. Expansion itself is cheap: 5.25 ms cold for 200 instances /
+  9,951 flat nodes; cached ticks pay nothing for it.
+- Inner ids are prefixed `inst§inner`, so component state is genuinely
+  isolated: two instances of a DFF chip keep separate state (verified).
+- `compactEvents()` rescans and splits ids on every tick for chip programs,
+  and drops inner `produce` events instead of remapping the boundary ones.
+  As a result `Result.produced` contains `inst§pinId` but not `inst`, so the
+  canvas never shows an output bubble on a chip instance.
+
+### 5. Snapshot publication
+
+`buildSnap()` is called once per clock cycle (good) and on every debug STEP.
+It copies every state map and the whole 4 KB framebuffer, and walks the disk
+regardless of whether anything changed. A halted flow program keeps ticking
+(the clock does not stop) and keeps publishing and re-rendering the full
+canvas for empty ticks.
+
+## Correctness findings
+
+### C1 (high): `read` and `in` inside a chip never receive runtime state
+
+`Runtime.step()` builds `injects` from `this.prog.nodes` (top level), but the
+evaluator sees the expanded flat graph with ids `inst§read`. A chip's `read`
+node is never in the map, falls back to its own `value` (undefined for a
+`read` node), is not seeded, and every consumer waits forever:
+
+```
+FAIL  chip-internal `read` sees the variable (expect 7)
+      got (none) errs=ERROR: PIN.OUT - waiting for 1 input; ERROR: PRINT - no input
+```
+
+`write`/`store` inside a chip work (names are not prefixed). So a chip can
+produce side effects but cannot consume variables or input channels. This is
+a real execution failure, not a performance issue, and it likely breaks
+encapsulated game logic.
+
+Fix direction: build the per-tick inject map over the **flat** graph. Either
+the Runtime asks `getCompiled(prog)` for a precomputed flat source list
+(`{ flatId, kind, name }`) and fills a Map keyed by flat id, or `EvalEnv`
+gains a `readVar(name)`/`readInput(name)` resolver that the evaluator calls
+for each flat source. The compiled list is the cheaper, cache-friendly form
+and also removes the O(N) scan (see P3).
+
+### C2 (high, UX): an unwired chip input leg stalls the chip
+
+`pin` is a pass-through with one declared `in` port. If an instance leaves an
+input pin unwired, the leg and everything downstream report missing input
+every tick:
+
+```
+ERROR: PIN.IN - waiting for 1 input
+ERROR: ADD - waiting for 1 input
+ERROR: PIN.OUT - waiting for 1 input
+ERROR: PRINT - no input
+```
+
+There is no optional pin and no floating default. Either unconnected input
+legs should seed `int 0` (a real floating input convention), or the editor
+must refuse to place an instance until every input is wired. The first is
+friendlier and keeps existing circuits working; the second is stricter. This
+needs a product decision.
+
+### C3 (medium): chip boundary outputs are not remapped in `produced`
+
+Inner produce events are dropped and boundary produce events keep
+`inst§pinId`. The instance id never gets a produced value, so chip instances
+show no output bubble. Either remap boundary produces to the instance id, or
+have the canvas look up `${id}§<first out pin>`.
+
+### C4 (low): stale flip-flop state survives node deletion
+
+`Runtime.load()` preserves `ff` and never prunes entries whose node no longer
+exists in the program. Deleted DFF/chip ids stay in `ff`, appear in the
+snapshot (`ffs`) and keep memory. Ids are generated from a monotonically
+increasing counter, so reuse is unlikely, but pruning on `load` against the
+compiled flat ids is cheap and removes the class. `reset()` and
+`loadProgram()` already clear it, so a full program swap is not affected.
+
+### C5 (low): multiple drivers on one port silently first-arrival-wins
+
+Two wires into the same input port are accepted. The first delivery sets the
+port and fires the sink; the second is ignored because the node is already
+`done`. The outcome is deterministic for a given program object but depends
+on node/wire order, and there is no diagnostic. A compile-time "multiple
+drivers" error in `graph.ts` is the right place.
+
+### C6 (low): missing-input errors are emitted per node per tick
+
+The final pass in `evaluate()` pushes one error event and one string per
+waiting node every tick. For a chip with an unwired leg this fills the event
+log and the STAGE error list permanently. Consider deduplicating by message
+per tick, or treating "waiting" as a state rather than an error for pins.
+
+## Verified correct
+
+These were exercised directly (see `engine-audit.ts`):
+
+- **DFF discipline:** Q reads the tick-start value; capture commits at the
+  boundary. `D = NOT(Q)`, clock high, yields `0, 1, 0, 1`.
+- **Cross-coupled DFF feedback** is deterministic across independent
+  `Runtime` instances.
+- **Chip state isolation:** two instances of a DFF chip keep independent
+  values (`1` and `0` after the same tick).
+- **Compile cache invalidation:** the editor replaces the `Program` object on
+  every edit (verified all `setProg` sites are immutable), so the WeakMap
+  cannot serve a stale graph.
+- **Cycle detection** cuts cycles at DFF/REG data inputs (clocked feedback is
+  legal) and rejects combinational loops.
+- **Halt versus error:** a clean region without a jump halts; an erroring
+  region keeps its pc and retries.
+- **Partial-tick commit policy:** writes/stores emitted before an error still
+  commit. This is documented and tested.
+- **Bus width enforcement** on delivery and on width-typed outputs, with
+  `ERROR: BUS`/`ERROR: WIDTH` messages.
+- **Deep graphs** evaluate iteratively: 10k-node chains do not overflow.
+
+## Prioritized plan (no architecture rewrite, no ISA/serialization change)
+
+### P0 - Fix replay pacing (hours, highest impact) — IMPLEMENTED
+
+Status: done. The replay now lives in `src/shape-computer/replay.ts` (a
+framework-free player with an injectable timer) and `Machine.tsx` drives it.
+The evaluator, the ISA and the serialization are untouched.
+
+What changed:
+
+- The per-event timer chain is gone. The player runs a **fixed ~60 fps frame
+  cadence** (`REPLAY_FRAME_MS = 1000 / 60`), one timer per frame.
+- Each frame consumes a **batch** of the tick's events, spread evenly over
+  the tick's frames: `frames = clamp(eventCount, 8, 60)`, so a tick plays
+  over at most 60 frames (~1 s) and never less than 8 (a one-event tick
+  still gets a visible beat).
+- The highlights, produced values, output strip and error list are
+  **accumulated while the frame runs and published once per frame** (one
+  React state update per frame, never per event).
+- The event semantics are unchanged: the events are consumed strictly in
+  order, an error event with a node id still replaces the active-node set
+  with that node, and the final accumulated state is exactly what the old
+  per-event path ended with. `cancel()` stops the frame loop and prevents
+  the pending completion from scheduling another tick, so RUN/PAUSE,
+  STEP, CLR, RESET and program loads behave as before.
+
+Measured in the app on a 1,000-node program (~5,000 events per tick), the
+same `.pol` file, same browser:
+
+| replay | 30 s of RUN | first tick completed |
+|---|---|---|
+| old (per-event timer) | 0 ticks, 359 of 1,000 nodes lit | ~6 min (extrapolated) |
+| new (60 fps frames) | 8 ticks | ~2.7 s per tick |
+
+The new per-tick time is bound by the canvas re-render (one full pass per
+frame), which is the P1 work below; the event count no longer scales the
+replay time.
+
+Tests: `scripts/replay-tests.ts` (44 checks) covers the frame schedule,
+completion, ordering, final-state consistency against the legacy per-event
+fold, cancellation, publish frequency, and the step → replay → next-step
+chain.
+
+Original plan (kept for reference):
+
+- Replace the per-event `setTimeout` chain with a fixed-cadence frame
+  (about 60 fps). Each frame consumes a **batch** of events,
+  `ceil(events / targetFrames)`, and publishes state once.
+- Compute `targetFrames` from a constant tick budget (for example 60 frames
+  for ~1 s of playback), not from `900 / events` with a 16 ms floor.
+- Keep the legacy slow cadence only for tiny ticks (for example at most 60
+  frames per tick anyway).
+- Update highlight state by mutating local `Set`/records and assigning once
+  per frame; never clone inside the event loop.
+- Publish the whole tick's highlight/produce summary in at most one state
+  update per frame, not one per event.
+
+Expected: a tick replays in ~1-1.5 s at any size (from 80 s at 1k and 13 min
+at 10k). No semantic change, no serialization change.
+
+### P1 - Isolate the canvas from snapshot churn (half to one day)
+
+- Wrap `NodeSvg` in `memo` and remove `snap` from its props. Pass only the
+  per-node readout it actually renders (`read`/`in` value strings, key state)
+  so unchanged nodes can be skipped.
+- Memoize the node list against `prog.nodes`, selection, active set and
+  produced values; keep wires memoized as today.
+- Throttle snapshot-driven UI updates to `requestAnimationFrame` and collapse
+  the `[snap]` effect's five `setState` calls into one state object, or move
+  highlight overlays to a separate memoized layer.
+- `useMemo` the sorted memory list by the `snap` object identity.
+- Skip the mirror effect entirely on halted ticks (no events, no state
+  change).
+
+Expected: one or two canvas passes per tick become near-zero when only a few
+values changed; LOOP at 1k nodes should move from tens of ticks/s to the
+hundreds, and the 10k canvas stops dominating everything.
+
+#### P1 implementation and verification (2026-12-13)
+
+P1 is implemented without evaluator, ISA or serialization changes:
+
+- `NodeSvg` is memoized and no longer receives `RuntimeSnapshot`. Each node
+  receives only the readout it renders (`read`, `display`, `xy`, flip-flop
+  state, or the two hardware-input primitives). Equivalent allocated values
+  compare by content, so an unchanged value bubble does not invalidate a
+  node.
+- The main canvas and chip editor now pass stable interaction handlers and
+  node-local hot-port props. `ConnectionSvg` isolates wires from unrelated
+  editor renders.
+- The five presentation facets are one state object. The LOOP snapshot
+  mirror is coalesced on `requestAnimationFrame` and publishes only the
+  newest pending snapshot. Event-less halted ticks do not publish an empty
+  canvas state.
+- The memory/display lists are memoized by snapshot identity.
+
+Focused verification is in `scripts/render-tests.ts` (26 checks): memoization
+and narrow readouts, content-equal value comparison, KEY/KEYEV/MOUSE/TIME
+input semantics, frame coalescing/cancellation, and the halted-tick guard.
+The complete suite remains green: smoke 376, runtime 95, SCS 296, FS 121,
+timer 58, logic 57, bus 57, component 33, replay 44, render 26. The semantic
+audit remains 11 pass / 1 known failure (C1, chip-internal `read`).
+
+The benchmark harness was run immediately before and after P1:
+
+| nodes | SSR render proxy before | after |
+|---:|---:|---:|
+| 1,000 | 33.98 ms | 33.28 ms |
+| 3,000 | 51.71 ms | 50.82 ms |
+| 5,000 | 74.81 ms | 81.46 ms |
+| 10,000 | 148.28 ms | 161.54 ms |
+
+These are single-run **cold SSR** numbers, not update-reconciliation
+measurements, so they do not demonstrate a speedup; the non-monotonic 5k/10k
+results are run variance. The engine and headless MAX rows do not execute
+React and are likewise not evidence for or against the canvas change.
+
+The browser update measurement is the relevant one. On a synthetic
+1,000-node operator chain (4,988 events/tick), the P0 browser baseline
+recorded in this audit completed 8 ticks in 30 seconds of RUN. After P1 a
+comparable 30-second RUN completed 22 ticks (one printed value per tick),
+while MAX LOOP completed 5,111 ticks in 10 seconds (511 ticks/s) in the same
+app.
+A 1+1 browser check confirmed 4 nodes / 3 wires, STEP highlighting 2 nodes
+and 3 wires, one produced value, output `2`, node dragging and wire
+selection. No application console error was produced by those interactions.
+
+### P2 - Make the event log opt-in (half day)
+
+Add an `EvalEnv` flag (for example `events: "full" | "quiet"`). In `quiet`
+mode `evaluate()` still returns `outs`, `errs`, `writes`, `stores`, `fsops`,
+`displays`, `gfx`, `xy`, `ffNext`, `produced` and `pc`, but skips
+`node`/`conn` events and their `produce` counterparts (or keeps only
+top-level `produce` for value bubbles). LOOP/MAX use `quiet`, RUN/STEP use
+`full`. Skip `compactEvents()` in quiet mode.
+
+Expected: about 20-35% less evaluate time and much less GC on large graphs,
+plus the `some()`/`split()` scan disappears.
+
+### P3 - Precompute per-program metadata and use the flat graph everywhere (about one day)
+
+Extend `CompiledGraph` with:
+
+- `sources`: flat `{ id, kind, name }` for `value`/`read`/`in`/`label`/`dff`/
+  `reg` seeding; `read`/`in` entries also drive the inject map;
+- `labels` and `labelByName` (built once instead of per tick);
+- `hasFlow`, `hasChips`, `topIds`/`internalIds` (for compaction and
+  remapping);
+- optionally a numeric `index` per node id for array-based per-tick state.
+
+Then:
+
+- `Runtime.step()` uses `getCompiled(prog)` for `hasFlow` and injects, and
+  keys injects by flat id, which **fixes C1**;
+- `evaluate()` uses the precomputed label map;
+- when a region is active, seed and error-pass only over `active` nodes plus
+  their feeders (they are already in `active` by construction), not all
+  nodes.
+
+Expected: control-flow fixed cost approaches the active-region size (from
+1.6-2.1 ms/tick at 10k to tens of microseconds), and chip `read`/`in` starts
+working. This is the only plan item that touches correctness.
+
+### P4 - Correctness batch (half day)
+
+- C2: unwired input leg seeds `int 0` (or editor gate, per decision).
+- C3: remap boundary `produce` to the instance id during compaction.
+- C4: prune `ff` ids missing from the compiled flat graph on `load`.
+- C5: compile-time multiple-driver error per `(node, port)`.
+- C6: deduplicate waiting errors per node id per tick.
+
+### P5 - Snapshot publication hygiene (half day)
+
+- Track dirty sections (vars/mem/displays/ffs/screen/disk/clock) and reuse
+  the previous snapshot object or fields when unchanged.
+- Copy the framebuffer only when a gfx command ran; walk the disk only when
+  the fs version changed.
+- For a halted flow program, publish at a low rate (for example 10 Hz) or not
+  at all; it is not executing.
+
+### P6 - Micro-optimizations (optional, after measuring P0-P5)
+
+- Replace id-keyed `Record`s in `evaluate()` with `Map`s or with arrays
+  indexed by a compiled numeric id.
+- Remove the per-node `portW` allocation (store widths in a flat array or in
+  the compiled connection).
+- Avoid `new Map([...mem, ...state])` by passing the two maps and a resolver,
+  or by reusing a scratch map with a generation stamp.
+
+## Test and benchmark gates
+
+- Move the C1 repro into `component-tests.ts` and require it to pass after
+  P3; add C2/C3/C5 cases there too.
+- Add a timer test in `timer-tests.ts` that asserts a large tick's replay
+  budget (for example 5k events replay in under 2 s) so pacing cannot
+  regress.
+- Add a perf smoke test with generous ceilings (CI-safe): 10k chain
+  `evaluate` under ~20 ms, MAX headless above ~80 ticks/s at 10k, and the
+  fixed-cost 10k program within ~2x of a 1k program after P3.
+- Keep `perf-bench.ts` as the measuring tool and record before/after tables
+  in this document.
+- `.pol` format v1 stays byte-stable; nothing in this plan requires v3 or
+  format changes.
+
+## Open questions
+
+1. **Tetris.** The program is not in the repo. A saved `.pol` (or the tick
+   shape: node count, chips, gfx commands per tick) would let us confirm the
+   replay/render diagnosis and set a concrete target.
+2. **Floating chip inputs.** Seed `0` (circuit-like, lenient) or reject in
+   the editor (strict)? Recommendation: seed `0` and show a subtle hint in
+   the chip view.
+3. **State across `load`.** Variables, memory and DFF state survive live
+   edits today. Is that intended for DFFs too, or should a program swap clear
+   them? The console's `loadProgram` already resets; only live edits keep
+   state.

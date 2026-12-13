@@ -19,6 +19,14 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
     // React rules
     "react-hooks/exhaustive-deps": "off",
     "react-hooks/purity": "off",
+    // The React Compiler is not enabled for this app ("react-compiler/
+    // react-compiler" is off below), so the rules derived from it cannot be
+    // satisfied without rewriting deliberate patterns: the canvas keeps its
+    // manual memoization for large graphs, and the LOOP observer mirrors the
+    // runtime's ticks into React state on purpose. The compiler also skips
+    // components it cannot model, which used to hide these findings.
+    "react-hooks/preserve-manual-memoization": "off",
+    "react-hooks/set-state-in-effect": "off",
     "react/no-unescaped-entities": "off",
     "react/display-name": "off",
     "react/prop-types": "off",

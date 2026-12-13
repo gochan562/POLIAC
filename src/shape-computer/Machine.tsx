@@ -1,18 +1,21 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { Connection, Ev, Node, Program, Value } from "./types";
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import type { Connection, Node, Program, Value } from "./types";
 import { COLOR, dia, fmt, path, pathMid, poly, port, star, uid } from "./evaluator";
 import { FILE_OPS, GATE_OPS, GFX_OPS, INPUT_DEVICES, OPERATORS, BUS_WIDTHS, inputsOf, isBusWidth, parseChannel } from "./isa";
 import type { ComponentDef } from "./graph";
-import { NodeSvg, inputPorts } from "./NodeSvg";
+import { NodeSvg, inputPorts, inputReadout } from "./NodeSvg";
 import { EditNode } from "./EditNode";
 import { ChipEditor } from "./ChipEditor";
 import { encapsulate } from "./components";
+import { ReplayPlayer } from "./replay";
 import { decode, encode } from "./scs";
 import { APP_CATEGORIES, fetchApp, fetchManifest, type AppManifest, type AppMeta } from "./apps";
 import { deleteProgram, getProgram, listPrograms, saveProgram, type StoredProgram } from "./store";
 import { useRuntime } from "./useRuntime";
+import { LatestFrame, browserFrameScheduler, tickHasEvents } from "./render";
+import type { RuntimeSnapshot } from "./runtime";
 
 type PalEntry = {
   kind: Node["kind"];
@@ -154,15 +157,73 @@ function chipPalEntries(defs: ComponentDef[] | undefined): PalEntry[] {
 // default shown for unset variables (matches the runtime's readVar default)
 const ZERO_VALUE: Value = { valueType: "int", value: 0 };
 
+// A wire is stable unless its geometry, selection or active state changes.
+// Isolating it from the rest of the canvas prevents every runtime snapshot
+// from rebuilding every path element.
+type ConnectionSvgProps = {
+  c: Connection;
+  d: string;
+  mid: { x: number; y: number };
+  active: boolean;
+  selected: boolean;
+  onSelect: (id: string, e: ReactMouseEvent) => void;
+};
+
+const ConnectionSvg = memo(function ConnectionSvg({ c, d, mid, active, selected, onSelect }: ConnectionSvgProps) {
+  const w = c.width;
+  const bus = w !== undefined && w > 1;
+  return (
+    <g>
+      <path
+        d={d}
+        className={`mc-conn ${active ? "is-active" : ""} ${selected ? "is-sel" : ""}`}
+        fill="none"
+        stroke={active ? COLOR.connActive : bus ? COLOR.split : COLOR.conn}
+        strokeWidth={active ? Math.max(2, busStroke(w)) : busStroke(w)}
+        markerEnd={active ? "url(#mc-arr-a)" : "url(#mc-arr)"}
+        onClick={(e) => onSelect(c.id, e)}
+      />
+      {bus && (
+        <text x={mid.x} y={mid.y - 5} textAnchor="middle" className="mc-label-sm"
+          fill={active ? COLOR.connActive : "#7fa0c0"}>×{w}</text>
+      )}
+    </g>
+  );
+});
+ConnectionSvg.displayName = "ConnectionSvg";
+
+type PresentationState = {
+  activeNodes: Set<string>;
+  activeConns: Set<string>;
+  produced: Record<string, Value>;
+  outs: Value[];
+  errs: string[];
+};
+
 export function Machine({ active }: { active: boolean }) {
   const [prog, setProg] = useState<Program>({ nodes: [], conns: [] });
   const [sel, setSel] = useState<string | null>(null);
   const [editId, setEditId] = useState<string | null>(null);
-  const [activeNodes, setActiveNodes] = useState<Set<string>>(new Set());
-  const [activeConns, setActiveConns] = useState<Set<string>>(new Set());
-  const [produced, setProduced] = useState<Record<string, Value>>({});
-  const [outs, setOuts] = useState<Value[]>([]);
-  const [errs, setErrs] = useState<string[]>([]);
+  // Canvas presentation is one state object: a runtime tick can publish all
+  // five facets together, so batching them avoids five independent renders.
+  const [presentation, setPresentation] = useState<PresentationState>(() => ({
+    activeNodes: new Set(),
+    activeConns: new Set(),
+    produced: {},
+    outs: [],
+    errs: [],
+  }));
+  const { activeNodes, activeConns, produced, outs, errs } = presentation;
+  const patchPresentation = useCallback((patch: Partial<PresentationState>) => {
+    setPresentation((prev) => ({ ...prev, ...patch }));
+  }, []);
+  // Small setters keep the existing call sites readable; each one still
+  // updates the single presentation state object.
+  const setActiveNodes = useCallback((value: Set<string>) => patchPresentation({ activeNodes: value }), [patchPresentation]);
+  const setActiveConns = useCallback((value: Set<string>) => patchPresentation({ activeConns: value }), [patchPresentation]);
+  const setProduced = useCallback((value: Record<string, Value>) => patchPresentation({ produced: value }), [patchPresentation]);
+  const setOuts = useCallback((value: Value[]) => patchPresentation({ outs: value }), [patchPresentation]);
+  const setErrs = useCallback((value: string[]) => patchPresentation({ errs: value }), [patchPresentation]);
   const [running, setRunning] = useState(false);
   // §22 debug mode: RUN is now an animated, pausable, non-destructive
   // execution path — distinct from LOOP (the high-speed non-animated
@@ -180,7 +241,11 @@ export function Machine({ active }: { active: boolean }) {
   const [speed, setSpeed] = useState(200);
   const [view, setView] = useState({ x: 0, y: 0, zoom: 1 });
   const viewRef = useRef(view);
-  viewRef.current = view;
+  // keep the ref in sync WITHOUT writing it during render — the React
+  // compiler's refs rule rejects render-scope ref writes (the handlers
+  // below only ever run after commit, so an effect is equivalent; the
+  // chip editor already syncs its view ref this way)
+  useEffect(() => { viewRef.current = view; }, [view]);
 
   // §21 — the native file world. `file` tracks where the program on the
   // canvas came from: "new" (unsaved), "builtin" (library app, read-only —
@@ -212,6 +277,13 @@ export function Machine({ active }: { active: boolean }) {
   const [chipName, setChipName] = useState("");
 
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // §22 debug replay: the player owns the frame timers of the paced
+  // playback (see replay.ts); the component owns the chain around it
+  // (step → replay → next step) and the cancellation.
+  const playerRef = useRef<ReplayPlayer | null>(null);
+  // the output/error strips carried across the frames of a debug chain
+  const replayOuts = useRef<Value[]>([]);
+  const replayErrs = useRef<string[]>([]);
   const svgRef = useRef<SVGSVGElement | null>(null);
   // execution engine — commands go to `rt`, observation comes from `snap`;
   // this component never touches the runtime's internal execution state
@@ -222,6 +294,81 @@ export function Machine({ active }: { active: boolean }) {
   const looping = snap.status === "running";
   // tick index whose result was last mirrored into presentation state
   const loopAppliedTick = useRef<number | null>(null);
+  // paint-aligned coalescer for runtime snapshots (created after mount)
+  const loopFrame = useRef<LatestFrame<RuntimeSnapshot> | null>(null);
+
+  // ---- derived graph data (large-graph rendering) ----
+  // Computed once per program change — never re-derived during pan,
+  // zoom, selection or highlight updates. The naive version looked up
+  // both endpoints of EVERY connection with nodes.find() on every render
+  // (O(N·C) per frame) and re-walked all nodes × ports on every mouse
+  // move of a wire drag.
+  const nodeById = useMemo(() => new Map(prog.nodes.map((n) => [n.id, n])), [prog.nodes]);
+  // port position on ANY node — isa.ts geometry, plus chip instances
+  // whose pin geometry comes from their component definition's leg nodes
+  const portOn = useMemo(() => {
+    const defs = new Map((prog.components ?? []).map((d) => [d.id, d]));
+    return (node: Node, portName: string): { x: number; y: number } => {
+      if (node.kind === "comp") {
+        const def = defs.get(node.ref ?? "");
+        const ins = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "in");
+        const outs = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "out");
+        const isIn = ins.some((m) => (m.name ?? "") === portName);
+        const list = isIn ? ins : outs;
+        const i = list.findIndex((m) => (m.name ?? "") === portName);
+        return { x: node.x + (isIn ? -54 : 54), y: node.y + (i - (list.length - 1) / 2) * 22 };
+      }
+      return port(node, portName);
+    };
+  }, [prog.components]);
+  const connGeo = useMemo(
+    () =>
+      prog.conns.map((c) => {
+        const f = nodeById.get(c.from);
+        const t = nodeById.get(c.to);
+        if (!f || !t) return null;
+        const a = portOn(f, c.fromPort ?? "out"), b = portOn(t, c.port ?? "in");
+        return { c, d: path(a, b), mid: pathMid(a, b) };
+      }).filter((x): x is { c: Connection; d: string; mid: { x: number; y: number } } => x !== null),
+    [prog.conns, nodeById, portOn],
+  );
+  // every droppable input port, precomputed for wire-drag hit testing
+  // (the drag handler reads the snapshot taken when the drag started —
+  // wire dragging never moves nodes, so it cannot go stale)
+  const dropPorts = useMemo(() => {
+    const list: Array<{ id: string; port: string; x: number; y: number }> = [];
+    for (const n of prog.nodes) {
+      if (n.kind === "comp") {
+        const def = (prog.components ?? []).find((d) => d.id === n.ref);
+        const ins = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "in");
+        ins.forEach((m, i) => {
+          list.push({ id: n.id, port: m.name ?? "", x: n.x - 54, y: n.y + (i - (ins.length - 1) / 2) * 22 });
+        });
+        continue;
+      }
+      for (const pp of inputPorts(n)) list.push({ id: n.id, port: pp.port, x: pp.x, y: pp.y });
+    }
+    return list;
+  }, [prog.nodes, prog.components]);
+  // Stable handlers read the newest graph data through refs. This keeps the
+  // interaction props stable while one node is dragged, so unchanged nodes
+  // can still be skipped by React.memo.
+  const nodeByIdRef = useRef(nodeById);
+  const dropPortsRef = useRef(dropPorts);
+  useEffect(() => {
+    nodeByIdRef.current = nodeById;
+    dropPortsRef.current = dropPorts;
+  }, [nodeById, dropPorts]);
+
+  const toCanvas = useCallback((cx: number, cy: number) => {
+    const r = svgRef.current?.getBoundingClientRect();
+    const v = viewRef.current;
+    return { x: (cx - (r?.left ?? 0) - v.x) / v.zoom, y: (cy - (r?.top ?? 0) - v.y) / v.zoom };
+  }, []);
+  const selectConnection = useCallback((id: string, e: ReactMouseEvent) => {
+    e.stopPropagation();
+    setSel(id);
+  }, []);
 
   const addNode = (p: PalEntry, x: number, y: number) => {
     const n: Node = { id: uid("n"), kind: p.kind, x, y, value: p.val, op: p.op, name: p.name };
@@ -237,8 +384,8 @@ export function Machine({ active }: { active: boolean }) {
     setProg((s) => ({ ...s, nodes: [...s.nodes, n] }));
     setSel(n.id);
   };
-  const moveNode = (id: string, x: number, y: number) =>
-    setProg((s) => ({ ...s, nodes: s.nodes.map((n) => (n.id === id ? { ...n, x, y } : n)) }));
+  const moveNode = useCallback((id: string, x: number, y: number) =>
+    setProg((s) => ({ ...s, nodes: s.nodes.map((n) => (n.id === id ? { ...n, x, y } : n)) })), []);
   const delNode = (id: string) =>
     setProg((s) => ({
       nodes: s.nodes.filter((n) => n.id !== id),
@@ -248,7 +395,7 @@ export function Machine({ active }: { active: boolean }) {
       components: s.components,
     }));
   const delConn = (id: string) => setProg((s) => ({ ...s, conns: s.conns.filter((c) => c.id !== id) }));
-  const link = (from: string, to: string, portArg?: "A" | "B" | "C", fromPort?: string) =>
+  const link = useCallback((from: string, to: string, portArg?: "A" | "B" | "C", fromPort?: string) =>
     setProg((s) => {
       const filtered = s.conns.filter((c) =>
         c.to === to ? (portArg ? c.port !== portArg : false) : true
@@ -256,7 +403,7 @@ export function Machine({ active }: { active: boolean }) {
       if (filtered.some((c) => c.from === from && c.to === to && c.port === portArg && c.fromPort === fromPort)) return s;
       const c: Connection = { id: uid("c"), from, to, port: portArg, fromPort };
       return { ...s, conns: [...filtered, c] };
-    });
+    }), []);
   const clear = () => {
     if (!prog.nodes.length) return;
     if (!confirm("CLEAR machine?")) return;
@@ -419,23 +566,33 @@ export function Machine({ active }: { active: boolean }) {
   // §22 debug mode — the animated, pausable execution path. RUN no longer
   // advances a single tick and stops; it toggles a continuous, slow,
   // inspectable animation. Each cycle: step the runtime one tick, then
-  // replay that tick's events across a few frames so the graph lights up
+  // replay that tick's events over a few frames so the graph lights up
   // the way the old single-tick RUN did. The machine is never reset by
   // RUN — pause keeps every variable/display/the screen, and resume (or
   // STEP) continues from the exact same state.
-  const DEBUG_FRAME_MS = 180; // per-event animation cadence (legacy RUN pace)
-  // Hardware ticks (chips, buses) emit far more events than a scalar
-  // program, so a fixed cadence would make one tick take minutes. Target a
-  // roughly constant tick playback (~0.9 s) while keeping small ticks at
-  // the legacy pace: the machine never feels stuck behind its highlight
-  // animation, and STEP stays responsive on large graphs.
-  const debugFrameMs = (events: number) => Math.max(16, Math.min(DEBUG_FRAME_MS, 900 / Math.max(1, events)));
+  //
+  // P0 (docs/ENGINE-AUDIT.md): the replay runs on a FIXED ~60 fps frame
+  // cadence (replay.ts). Every frame consumes a BATCH of the tick's events
+  // and publishes the accumulated highlights/values ONCE. The old path
+  // scheduled one timer per event, which made a 1k-node tick take minutes.
+  // The semantics are unchanged: the events are consumed in order, the
+  // final highlight/produced state is the same, and the chain still steps,
+  // animates and repeats.
+  //
+  // Stop the replay (its frame timers) and the chain timer. Cancelling the
+  // player prevents the pending onComplete from scheduling another tick.
+  const stopReplay = () => {
+    playerRef.current?.cancel();
+    playerRef.current = null;
+    if (timer.current) { clearTimeout(timer.current); timer.current = null; }
+  };
   const startDebug = () => {
-    if (timer.current) clearTimeout(timer.current);
+    stopReplay();
     if (snap.status === "running") rt.pause(); // LOOP and debug are mutually exclusive
     // §22 don't clear highlights on RUN/resume — keep the last tick's active
     // nodes/conns lit until the first new tick overwrites them (smooth resume).
     setOuts([]); setErrs([]);
+    replayOuts.current = []; replayErrs.current = [];
     setDebugging(true);
     // the chain: step, then animate this tick's events, then schedule the next
     const cycle = () => {
@@ -451,35 +608,44 @@ export function Machine({ active }: { active: boolean }) {
         // halt is a pause, not a reset.
         return;
       }
-      let i = 0;
-      const frame = debugFrameMs(r.evs.length);
-      const aN = new Set<string>(), aC = new Set<string>();
-      const prod: Record<string, Value> = {};
-      const playEvents = () => {
-        if (i >= r.evs.length) {
+      if (r.evs.length === 0) {
+        // nothing to animate — carry the tick's outcome and queue the next tick
+        if (r.errs.length) { replayErrs.current = r.errs.slice(); setErrs(r.errs); }
+        timer.current = setTimeout(cycle, 60);
+        return;
+      }
+      const player = new ReplayPlayer(r.evs, {
+        onFrame: (st) => {
+          // publish the frame's accumulated state ONCE
+          replayOuts.current = [...st.outs];
+          replayErrs.current = [...st.errs];
+          setPresentation((prev) => ({
+            ...prev,
+            activeNodes: new Set(st.activeNodes),
+            activeConns: new Set(st.activeConns),
+            produced: { ...st.produced },
+            outs: [...st.outs],
+            errs: [...st.errs],
+          }));
+        },
+        onComplete: () => {
+          playerRef.current = null;
           // tick fully replayed — carry its outputs forward and queue the next tick
-          if (r.errs.length) setErrs(r.errs);
+          if (r.errs.length) { replayErrs.current = r.errs.slice(); setErrs(r.errs); }
           timer.current = setTimeout(cycle, 60);
-          return;
-        }
-        const e: Ev = r.evs[i++];
-        if (e.type === "node") { aN.add(e.id); setActiveNodes(new Set(aN)); }
-        else if (e.type === "conn") { aC.add(e.id); setActiveConns(new Set(aC)); }
-        else if (e.type === "jump") { aN.add(e.id); setActiveNodes(new Set(aN)); }
-        else if (e.type === "produce") { prod[e.id] = e.value; setProduced({ ...prod }); }
-        else if (e.type === "out") setOuts((p) => [...p, e.value]);
-        else if (e.type === "err") {
-          setErrs((p) => [...p, e.msg]);
-          if (e.id) setActiveNodes(new Set([e.id]));
-        }
-        timer.current = setTimeout(playEvents, frame);
-      };
-      timer.current = setTimeout(playEvents, 40);
+        },
+      }, {
+        // the RUN chain starts each tick fresh (the produced map is the
+        // tick's own), while the output/error strips carry across ticks
+        initial: { outs: replayOuts.current, errs: replayErrs.current },
+      });
+      playerRef.current = player;
+      player.start();
     };
     cycle();
   };
   const stopDebug = () => {
-    if (timer.current) clearTimeout(timer.current);
+    stopReplay();
     setDebugging(false);
     // §22 keep the working connections highlighted when paused — pause is
     // not a reset. The last tick's active nodes/conns stay lit so you can
@@ -492,7 +658,7 @@ export function Machine({ active }: { active: boolean }) {
   // RUN→LOOP transitions so a leftover chain can never keep firing into a
   // fresh machine state.
   const stopAnim = () => {
-    if (timer.current) clearTimeout(timer.current);
+    stopReplay();
     setDebugging(false);
     setRunning(false);
     setActiveNodes(new Set()); setActiveConns(new Set());
@@ -508,7 +674,7 @@ export function Machine({ active }: { active: boolean }) {
   // events layer new values on top — values only change when a node actually
   // produces again (matching the live-tick semantics).
   const stepOnce = () => {
-    if (timer.current) clearTimeout(timer.current);
+    stopReplay();
     if (snap.status === "running") rt.pause();
     setDebugging(false); // STEP is a one-shot, not the chain
     // §22 don't clear highlights — keep the previous tick's active nodes/conns
@@ -518,31 +684,41 @@ export function Machine({ active }: { active: boolean }) {
     const seed = snap.last?.produced ?? {};
     setProduced({ ...seed });
     setOuts([]); setErrs([]);
+    replayOuts.current = []; replayErrs.current = [];
     const r = rt.step();
-    let i = 0;
-    const frame = debugFrameMs(r.evs.length);
-    const aN = new Set<string>(), aC = new Set<string>();
-    const prod: Record<string, Value> = { ...seed };
-    const playEvents = () => {
-      if (i >= r.evs.length) {
+    setRunning(true);
+    if (r.evs.length === 0) {
+      // no events to animate — the tick's outcome IS the final state
+      setRunning(false);
+      if (r.errs.length) setErrs(r.errs);
+      return;
+    }
+    const player = new ReplayPlayer(r.evs, {
+      onFrame: (st) => {
+        // publish the frame's accumulated state ONCE
+        replayOuts.current = [...st.outs];
+        replayErrs.current = [...st.errs];
+        setPresentation((prev) => ({
+          ...prev,
+          activeNodes: new Set(st.activeNodes),
+          activeConns: new Set(st.activeConns),
+          produced: { ...st.produced },
+          outs: [...st.outs],
+          errs: [...st.errs],
+        }));
+      },
+      onComplete: () => {
+        playerRef.current = null;
         setRunning(false);
         if (r.errs.length) setErrs(r.errs);
-        return;
-      }
-      const e: Ev = r.evs[i++];
-      if (e.type === "node") { aN.add(e.id); setActiveNodes(new Set(aN)); }
-      else if (e.type === "conn") { aC.add(e.id); setActiveConns(new Set(aC)); }
-      else if (e.type === "jump") { aN.add(e.id); setActiveNodes(new Set(aN)); }
-      else if (e.type === "produce") { prod[e.id] = e.value; setProduced({ ...prod }); }
-      else if (e.type === "out") setOuts((p) => [...p, e.value]);
-      else if (e.type === "err") {
-        setErrs((p) => [...p, e.msg]);
-        if (e.id) setActiveNodes(new Set([e.id]));
-      }
-      timer.current = setTimeout(playEvents, frame);
-    };
-    setRunning(true);
-    timer.current = setTimeout(playEvents, 30);
+      },
+    }, {
+      // STEP carries the previous tick's values forward (the produced map is
+      // layered on top of the seed, exactly as before)
+      initial: { produced: seed, outs: [], errs: [] },
+    });
+    playerRef.current = player;
+    player.start();
   };
   // legacy single-tick RUN (Ctrl+Enter) — kept as a one-tick nudge so the
   // editor shortcut still advances exactly one tick when nothing is running.
@@ -576,7 +752,7 @@ export function Machine({ active }: { active: boolean }) {
   };
 
   useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
+    stopReplay();
   }, []);
 
   // §22 if LOOP somehow restarts while a debug chain is mid-flight (e.g. the
@@ -614,24 +790,51 @@ export function Machine({ active }: { active: boolean }) {
   // BUT stopLoop clears them on STOP — LOOP is live running, not debugging,
   // so the highlights do not persist after the clock stops (unlike debug
   // RUN→PAUSE / STEP, which keep the last tick lit).
+  // Paint-aligned snapshot mirror. Runtime publications can arrive faster
+  // than the browser paints (especially in MAX mode); the coalescer keeps
+  // only the newest snapshot and publishes one combined presentation state
+  // on the next animation frame.
   useEffect(() => {
-    if (snap.status !== "running") { loopAppliedTick.current = null; return; }
+    const frame = new LatestFrame<RuntimeSnapshot>((latest) => {
+      const r = latest.last;
+      if (!r) return;
+      const aN = new Set<string>();
+      const aC = new Set<string>();
+      for (const e of r.evs) {
+        if (e.type === "node" || e.type === "jump") aN.add(e.id);
+        if (e.type === "conn") aC.add(e.id);
+      }
+      setPresentation((prev) => ({
+        ...prev,
+        activeNodes: aN,
+        activeConns: aC,
+        produced: { ...(r.produced ?? {}) },
+        // mirror the tick's printed values (the strip = the most recent
+        // executed tick's outputs — same surface the RUN path produces).
+        outs: r.outs ?? [],
+        errs: r.errs ?? [],
+      }));
+    }, browserFrameScheduler);
+    loopFrame.current = frame;
+    return () => {
+      frame.cancel();
+      if (loopFrame.current === frame) loopFrame.current = null;
+    };
+  }, []);
+
+  // Observe the runtime while the clock is running. Halted ticks have no
+  // events and therefore no canvas state to mirror; leave the previous frame
+  // untouched instead of publishing an empty highlight/value set.
+  useEffect(() => {
+    if (snap.status !== "running") {
+      loopFrame.current?.cancel();
+      loopAppliedTick.current = null;
+      return;
+    }
     if (loopAppliedTick.current === snap.tickCount) return;
     loopAppliedTick.current = snap.tickCount;
-    const r = snap.last;
-    const aN = new Set<string>();
-    const aC = new Set<string>();
-    for (const e of r?.evs ?? []) {
-      if (e.type === "node" || e.type === "jump") aN.add(e.id);
-      if (e.type === "conn") aC.add(e.id);
-    }
-    setActiveNodes(aN); setActiveConns(aC);
-    setProduced({ ...(r?.produced ?? {}) });
-    // mirror the tick's printed values (the strip = the most recent
-    // executed tick's outputs — same surface the RUN path produces).
-    // Without this, print nodes were invisible while LOOP ran.
-    setOuts(r?.outs ?? []);
-    setErrs(r?.errs ?? []);
+    if (!tickHasEvents(snap.last)) return;
+    loopFrame.current?.schedule(snap);
   }, [snap]);
 
   // editor keyboard shortcuts — EDITOR-ONLY (§15): the window listeners are
@@ -661,12 +864,7 @@ export function Machine({ active }: { active: boolean }) {
     };
   }, [active, sel, prog, debugging, looping]);
 
-  const toCanvas = (cx: number, cy: number) => {
-    const r = svgRef.current?.getBoundingClientRect();
-    const v = viewRef.current;
-    return { x: (cx - (r?.left ?? 0) - v.x) / v.zoom, y: (cy - (r?.top ?? 0) - v.y) / v.zoom };
-  };
-  const startNodeDrag = (id: string, e: React.MouseEvent) => {
+  const startNodeDrag = useCallback((id: string, e: ReactMouseEvent) => {
     if (e.button !== 0) return;
     e.stopPropagation();
     if (e.shiftKey) {
@@ -680,15 +878,15 @@ export function Machine({ active }: { active: boolean }) {
       return;
     }
     setSel(id);
-    const n = nodeById.get(id);
+    const n = nodeByIdRef.current.get(id);
     if (!n) return;
     const p = toCanvas(e.clientX, e.clientY);
     const ox = p.x - n.x, oy = p.y - n.y;
     const move = (ev: MouseEvent) => { const cp = toCanvas(ev.clientX, ev.clientY); moveNode(id, cp.x - ox, cp.y - oy); };
     const up = () => { window.removeEventListener("mousemove", move); window.removeEventListener("mouseup", up); };
     window.addEventListener("mousemove", move); window.addEventListener("mouseup", up);
-  };
-  const startConn = (id: string, e: React.MouseEvent, fromPort?: string) => {
+  }, [moveNode, toCanvas]);
+  const startConn = useCallback((id: string, e: ReactMouseEvent, fromPort?: string) => {
     if (e.button !== 0) return;
     e.stopPropagation();
     const p = toCanvas(e.clientX, e.clientY);
@@ -702,7 +900,7 @@ export function Machine({ active }: { active: boolean }) {
       // last-match loop it snaps to the CLOSEST port)
       let near: { id: string; port: string } | null = null;
       let best = 24 * 24;
-      for (const pp of dropPorts) {
+      for (const pp of dropPortsRef.current) {
         if (pp.id === id) continue;
         const dx = pp.x - cp.x, dy = pp.y - cp.y;
         const d2 = dx * dx + dy * dy;
@@ -725,7 +923,7 @@ export function Machine({ active }: { active: boolean }) {
       setHighlightPort(null);
     };
     window.addEventListener("mousemove", move); window.addEventListener("mouseup", up);
-  };
+  }, [link, toCanvas]);
   // background pan: drag on empty canvas pans the view
   const onCanvasMouseDown = (e: React.MouseEvent) => {
     if (e.button !== 0) return;
@@ -750,11 +948,11 @@ export function Machine({ active }: { active: boolean }) {
   const pal = useMemo(() => [...PAL, ...chipPalEntries(prog.components)], [prog.components]);
   // double-click: a chip instance opens its internal circuitry (that is
   // the point of chips); anything else opens the usual edit modal
-  const onNodeEdit = (id: string) => {
-    const n = nodeById.get(id);
+  const onNodeEdit = useCallback((id: string) => {
+    const n = nodeByIdRef.current.get(id);
     if (n?.kind === "comp" && n.ref) { setChipOpen(n.ref); return; }
     setEditId(id);
-  };
+  }, []);
   // the definition currently open in the chip inspector (if any), plus
   // the instance whose live values we mirror (the first on canvas)
   const chipDef = (prog.components ?? []).find((d) => d.id === chipOpen);
@@ -763,7 +961,7 @@ export function Machine({ active }: { active: boolean }) {
     : undefined;
   // a chip edit lands in the definition AND propagates to every instance:
   // pin renames are carried onto each instance's wires so nothing dangles
-  const updateDef = (next: ComponentDef) => {
+  const updateDef = useCallback((next: ComponentDef) => {
     setProg((s) => {
       const prev = (s.components ?? []).find((d) => d.id === next.id);
       if (!prev) return s;
@@ -805,7 +1003,7 @@ export function Machine({ active }: { active: boolean }) {
         conns,
       };
     });
-  };
+  }, []);
   // discard a definition and every placed instance of it. A chip that is
   // itself used inside another definition cannot be discarded (that would
   // leave a dangling reference) — remove it from the outer chip first.
@@ -845,67 +1043,69 @@ export function Machine({ active }: { active: boolean }) {
     setErrs([]);
   };
 
-  // ---- derived graph data (large-graph rendering) ----
-  // Computed once per program change — never re-derived during pan,
-  // zoom, selection or highlight updates. The naive version looked up
-  // both endpoints of EVERY connection with nodes.find() on every render
-  // (O(N·C) per frame) and re-walked all nodes × ports on every mouse
-  // move of a wire drag.
-  const nodeById = useMemo(() => new Map(prog.nodes.map((n) => [n.id, n])), [prog.nodes]);
-  // port position on ANY node — isa.ts geometry, plus chip instances
-  // whose pin geometry comes from their component definition's leg nodes
-  const portOn = useMemo(() => {
-    const defs = new Map((prog.components ?? []).map((d) => [d.id, d]));
-    return (node: Node, portName: string): { x: number; y: number } => {
-      if (node.kind === "comp") {
-        const def = defs.get(node.ref ?? "");
-        const ins = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "in");
-        const outs = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "out");
-        const isIn = ins.some((m) => (m.name ?? "") === portName);
-        const list = isIn ? ins : outs;
-        const i = list.findIndex((m) => (m.name ?? "") === portName);
-        return { x: node.x + (isIn ? -54 : 54), y: node.y + (i - (list.length - 1) / 2) * 22 };
-      }
-      return port(node, portName);
-    };
-  }, [prog.components]);
-  const connGeo = useMemo(
-    () =>
-      prog.conns.map((c) => {
-        const f = nodeById.get(c.from);
-        const t = nodeById.get(c.to);
-        if (!f || !t) return null;
-        const a = portOn(f, c.fromPort ?? "out"), b = portOn(t, c.port ?? "in");
-        return { c, d: path(a, b), mid: pathMid(a, b) };
-      }).filter((x): x is { c: Connection; d: string; mid: { x: number; y: number } } => x !== null),
-    [prog.conns, nodeById, portOn],
-  );
-  // every droppable input port, precomputed for wire-drag hit testing
-  // (the drag handler reads the snapshot taken when the drag started —
-  // wire dragging never moves nodes, so it cannot go stale)
-  const dropPorts = useMemo(() => {
-    const list: Array<{ id: string; port: string; x: number; y: number }> = [];
-    for (const n of prog.nodes) {
-      if (n.kind === "comp") {
-        const def = (prog.components ?? []).find((d) => d.id === n.ref);
-        const ins = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "in");
-        ins.forEach((m, i) => {
-          list.push({ id: n.id, port: m.name ?? "", x: n.x - 54, y: n.y + (i - (ins.length - 1) / 2) * 22 });
-        });
-        continue;
-      }
-      for (const pp of inputPorts(n)) list.push({ id: n.id, port: pp.port, x: pp.x, y: pp.y });
-    }
-    return list;
-  }, [prog.nodes, prog.components]);
-
   const stateSnap = snap.vars;
-  const memSnap: Array<{ addr: number; value: Value }> = Object.entries(snap.mem)
-    .map(([k, v]) => ({ addr: Number(k), value: v }))
-    .sort((a, b) => a.addr - b.addr);
-  const displaySnap: Array<{ name: string; value: Value }> = Object.entries(snap.displays).map(([name, value]) => ({ name, value }));
+  // These lists are derived from the runtime snapshot, not from editor
+  // state. Memoizing by snapshot identity avoids rebuilding them for
+  // selection, pan/zoom and debug-highlight renders.
+  const memSnap = useMemo<Array<{ addr: number; value: Value }>>(
+    () => Object.entries(snap.mem)
+      .map(([k, v]) => ({ addr: Number(k), value: v }))
+      .sort((a, b) => a.addr - b.addr),
+    [snap],
+  );
+  const displaySnap = useMemo<Array<{ name: string; value: Value }>>(
+    () => Object.entries(snap.displays).map(([name, value]) => ({ name, value })),
+    [snap],
+  );
   const xyPos = snap.xy;
   const heldKeys = snap.keys;
+
+  // The node and wire lists are memoized separately from the surrounding
+  // editor shell. Each node receives only the live value it renders, so a
+  // snapshot publication cannot invalidate unrelated nodes.
+  const connectionViews = useMemo(
+    () => connGeo.map(({ c, d, mid }) => (
+      <ConnectionSvg
+        key={c.id}
+        c={c}
+        d={d}
+        mid={mid}
+        active={activeConns.has(c.id)}
+        selected={sel === c.id}
+        onSelect={selectConnection}
+      />
+    )),
+    [connGeo, activeConns, sel, selectConnection],
+  );
+  const nodeViews = useMemo(
+    () => prog.nodes.map((n) => {
+      const input = n.kind === "in" ? inputReadout(n, snap) : null;
+      return (
+        <NodeSvg
+          key={n.id}
+          n={n}
+          isSel={sel === n.id || multi.has(n.id)}
+          isAct={activeNodes.has(n.id)}
+          pv={produced[n.id]}
+          readValue={n.kind === "read" ? snap.vars[n.name ?? "_"] : undefined}
+          displayValue={n.kind === "display" ? snap.displays[n.name ?? "_"] : undefined}
+          xyValue={n.kind === "xy" ? snap.xy : undefined}
+          ffValue={n.kind === "dff" || n.kind === "reg" ? snap.ffs[n.id] : undefined}
+          inputText={input?.text}
+          inputHot={input?.hot}
+          defs={n.kind === "comp" ? prog.components : undefined}
+          hotPort={highlightPort?.id === n.id ? highlightPort.port : undefined}
+          onStartDrag={startNodeDrag}
+          onStartConn={startConn}
+          onEdit={onNodeEdit}
+        />
+      );
+    }),
+    [
+      prog.nodes, prog.components, sel, multi, activeNodes, produced, snap,
+      highlightPort, startNodeDrag, startConn, onNodeEdit,
+    ],
+  );
 
   return (
     <div className="mc">
@@ -1044,28 +1244,7 @@ export function Machine({ active }: { active: boolean }) {
               {/* connections (geometry precomputed in connGeo). A DECLARED
                   width renders as a physically thicker bus with its bit
                   count labelled — one SVG path per bus, never N wires */}
-              {connGeo.map(({ c, d, mid }) => {
-                const active = activeConns.has(c.id);
-                const w = c.width;
-                const bus = w !== undefined && w > 1;
-                return (
-                  <g key={c.id}>
-                    <path
-                      d={d}
-                      className={`mc-conn ${active ? "is-active" : ""} ${sel === c.id ? "is-sel" : ""}`}
-                      fill="none"
-                      stroke={active ? COLOR.connActive : bus ? COLOR.split : COLOR.conn}
-                      strokeWidth={active ? Math.max(2, busStroke(w)) : busStroke(w)}
-                      markerEnd={active ? "url(#mc-arr-a)" : "url(#mc-arr)"}
-                      onClick={(e) => { e.stopPropagation(); setSel(c.id); }}
-                    />
-                    {bus && (
-                      <text x={mid.x} y={mid.y - 5} textAnchor="middle" className="mc-label-sm"
-                        fill={active ? COLOR.connActive : "#7fa0c0"}>×{w}</text>
-                    )}
-                  </g>
-                );
-              })}
+              {connectionViews}
 
               {/* dragging preview */}
               {dragConn && (() => {
@@ -1076,18 +1255,7 @@ export function Machine({ active }: { active: boolean }) {
               })()}
 
               {/* nodes (shared SVG renderer — also used by the chip editor) */}
-              {prog.nodes.map((n) => (
-                <NodeSvg key={n.id} n={n}
-                  isSel={sel === n.id || multi.has(n.id)}
-                  isAct={activeNodes.has(n.id)}
-                  pv={produced[n.id]}
-                  snap={snap}
-                  defs={prog.components}
-                  highlightPort={highlightPort}
-                  onStartDrag={startNodeDrag}
-                  onStartConn={startConn}
-                  onEdit={onNodeEdit} />
-              ))}
+              {nodeViews}
             </g>
           </svg>
         </div>

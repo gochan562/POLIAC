@@ -10,13 +10,13 @@
 // renders here as on the main canvas, so the chip looks exactly like the
 // sub-circuit it came from.
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { COLOR, path, pathMid, port, uid } from "./evaluator";
 import type { ComponentDef } from "./graph";
 import { BUS_WIDTHS, isBusWidth } from "./isa";
 import type { RuntimeSnapshot } from "./runtime";
 import type { Node, Value } from "./types";
-import { NodeSvg, inputPorts } from "./NodeSvg";
+import { NodeSvg, inputPorts, inputReadout } from "./NodeSvg";
 import { EditNode } from "./EditNode";
 
 // the mini palette for building inside a chip (no control flow — that is
@@ -70,12 +70,12 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
   const viewRef = useRef(view);
   useEffect(() => { viewRef.current = view; }, [view]);
 
-  const toCanvas = (cx: number, cy: number) => {
+  const toCanvas = useCallback((cx: number, cy: number) => {
     const r = svgRef.current?.getBoundingClientRect();
     const v = viewRef.current;
     return { x: (cx - (r?.left ?? 0) - v.x) / v.zoom, y: (cy - (r?.top ?? 0) - v.y) / v.zoom };
-  };
-  const byId = new Map(def.nodes.map((n) => [n.id, n]));
+  }, []);
+  const byId = useMemo(() => new Map(def.nodes.map((n) => [n.id, n])), [def.nodes]);
   // chips that can legally be placed inside THIS one: never itself, and
   // never a chip that already contains this one (directly or through a
   // chain) — that would close a recursive definition
@@ -86,8 +86,8 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
     const d = defs.find((x) => x.id === id);
     return (d?.nodes ?? []).some((n) => n.kind === "comp" && n.ref ? references(n.ref, target, seen) : false);
   };
-  const placeable = defs.filter((d) => d.id !== def.id && !references(d.id, def.id));
-  const portOn = (node: Node, portName: string) => {
+  const placeable = useMemo(() => defs.filter((d) => d.id !== def.id && !references(d.id, def.id)), [def.id, defs]);
+  const portOn = useCallback((node: Node, portName: string) => {
     if (node.kind === "comp") {
       const d = defs.find((x) => x.id === node.ref);
       const ins = (d?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "in");
@@ -98,35 +98,53 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
       return { x: node.x + (isIn ? -54 : 54), y: node.y + (i - (list.length - 1) / 2) * 22 };
     }
     return port(node, portName);
-  };
-  const dropPorts: Array<{ id: string; port: string; x: number; y: number }> = [];
-  for (const n of def.nodes) {
-    if (n.kind === "comp") {
-      const d = defs.find((x) => x.id === n.ref);
-      const ins = (d?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "in");
-      ins.forEach((m, i) => dropPorts.push({ id: n.id, port: m.name ?? "", x: n.x - 54, y: n.y + (i - (ins.length - 1) / 2) * 22 }));
-      continue;
+  }, [defs]);
+  const dropPorts = useMemo(() => {
+    const list: Array<{ id: string; port: string; x: number; y: number }> = [];
+    for (const n of def.nodes) {
+      if (n.kind === "comp") {
+        const d = defs.find((x) => x.id === n.ref);
+        const ins = (d?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "in");
+        ins.forEach((m, i) => list.push({ id: n.id, port: m.name ?? "", x: n.x - 54, y: n.y + (i - (ins.length - 1) / 2) * 22 }));
+        continue;
+      }
+      for (const pp of inputPorts(n)) list.push({ id: n.id, port: pp.port, x: pp.x, y: pp.y });
     }
-    for (const pp of inputPorts(n)) dropPorts.push({ id: n.id, port: pp.port, x: pp.x, y: pp.y });
-  }
+    return list;
+  }, [def.nodes, defs]);
 
-  const startNodeDrag = (id: string, e: React.MouseEvent) => {
+  // Stable interaction handlers read the newest definition through refs.
+  // This lets NodeSvg skip unchanged chip nodes even while one node is
+  // being dragged and the definition object changes on every pointer move.
+  const defRef = useRef(def);
+  const updateDefRef = useRef(updateDef);
+  const byIdRef = useRef(byId);
+  const dropPortsRef = useRef(dropPorts);
+  useEffect(() => {
+    defRef.current = def;
+    updateDefRef.current = updateDef;
+    byIdRef.current = byId;
+    dropPortsRef.current = dropPorts;
+  }, [def, updateDef, byId, dropPorts]);
+
+  const startNodeDrag = useCallback((id: string, e: React.MouseEvent) => {
     if (e.button !== 0) return;
     e.stopPropagation();
     setSel(id);
-    const n = byId.get(id);
+    const n = byIdRef.current.get(id);
     if (!n) return;
     const p = toCanvas(e.clientX, e.clientY);
     const ox = p.x - n.x, oy = p.y - n.y;
     const move = (ev: MouseEvent) => {
       const cp = toCanvas(ev.clientX, ev.clientY);
-      updateDef({ ...def, nodes: def.nodes.map((m) => (m.id === id ? { ...m, x: cp.x - ox, y: cp.y - oy } : m)) });
+      const current = defRef.current;
+      updateDefRef.current({ ...current, nodes: current.nodes.map((m) => (m.id === id ? { ...m, x: cp.x - ox, y: cp.y - oy } : m)) });
     };
     const up = () => { window.removeEventListener("mousemove", move); window.removeEventListener("mouseup", up); };
     window.addEventListener("mousemove", move); window.addEventListener("mouseup", up);
-  };
+  }, [toCanvas]);
 
-  const startConn = (id: string, e: React.MouseEvent, fromPort?: string) => {
+  const startConn = useCallback((id: string, e: React.MouseEvent, fromPort?: string) => {
     if (e.button !== 0) return;
     e.stopPropagation();
     const p = toCanvas(e.clientX, e.clientY);
@@ -137,7 +155,7 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
       setDragConn((d) => (d ? { ...d, x: cp.x, y: cp.y } : d));
       let near: { id: string; port: string } | null = null;
       let best = 24 * 24;
-      for (const pp of dropPorts) {
+      for (const pp of dropPortsRef.current) {
         if (pp.id === id) continue;
         const dx = pp.x - cp.x, dy = pp.y - cp.y;
         const d2 = dx * dx + dy * dy;
@@ -153,13 +171,14 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
       setHighlightPort(null);
       if (nearRef.id) {
         const target = nearRef.id, portArg = nearRef.port;
-        const filtered = def.conns.filter((c) => (c.to === target && portArg !== "in" ? c.port !== portArg : true));
+        const current = defRef.current;
+        const filtered = current.conns.filter((c) => (c.to === target && portArg !== "in" ? c.port !== portArg : true));
         const c = { id: uid("c"), from: id, to: target, port: portArg === "in" ? undefined : portArg, fromPort };
-        updateDef({ ...def, conns: [...filtered, c] });
+        updateDefRef.current({ ...current, conns: [...filtered, c] });
       }
     };
     window.addEventListener("mousemove", move); window.addEventListener("mouseup", up);
-  };
+  }, [toCanvas]);
 
   const delNode = (id: string) => {
     updateDef({
@@ -201,6 +220,7 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
   };
 
   const editing = editId ? byId.get(editId) : undefined;
+  const onNodeEdit = useCallback((id: string) => setEditId(id), []);
   // a selected wire opens the same width inspector the main canvas has —
   // bus widths are part of the circuitry, so they must be editable here
   const selConn = sel ? def.conns.find((c) => c.id === sel) : undefined;
@@ -302,18 +322,26 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
               return <path d={path(portOn(f, dragConn.fromPort ?? "out"), { x: dragConn.x, y: dragConn.y })}
                 fill="none" stroke={COLOR.connActive} strokeWidth="1.5" strokeDasharray="4 3" />;
             })()}
-            {def.nodes.map((n) => (
-              <NodeSvg key={n.id} n={n}
-                isSel={sel === n.id}
-                isAct={prefix ? activeNodes.has(`${prefix}${n.id}`) : false}
-                pv={prefix ? produced[`${prefix}${n.id}`] : undefined}
-                snap={snap}
-                defs={defs}
-                highlightPort={highlightPort}
-                onStartDrag={startNodeDrag}
-                onStartConn={startConn}
-                onEdit={(id) => setEditId(id)} />
-            ))}
+            {def.nodes.map((n) => {
+              const input = n.kind === "in" ? inputReadout(n, snap) : null;
+              return (
+                <NodeSvg key={n.id} n={n}
+                  isSel={sel === n.id}
+                  isAct={prefix ? activeNodes.has(`${prefix}${n.id}`) : false}
+                  pv={prefix ? produced[`${prefix}${n.id}`] : undefined}
+                  readValue={n.kind === "read" ? snap.vars[n.name ?? "_"] : undefined}
+                  displayValue={n.kind === "display" ? snap.displays[n.name ?? "_"] : undefined}
+                  xyValue={n.kind === "xy" ? snap.xy : undefined}
+                  ffValue={n.kind === "dff" || n.kind === "reg" ? snap.ffs[n.id] : undefined}
+                  inputText={input?.text}
+                  inputHot={input?.hot}
+                  defs={n.kind === "comp" ? defs : undefined}
+                  hotPort={highlightPort?.id === n.id ? highlightPort.port : undefined}
+                  onStartDrag={startNodeDrag}
+                  onStartConn={startConn}
+                  onEdit={onNodeEdit} />
+              );
+            })}
           </g>
         </svg>
         {selConn && (

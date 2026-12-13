@@ -5,7 +5,7 @@
 // in as handler props, all live readouts come from the runtime snapshot
 // (never from the runtime's internals).
 
-import type { MouseEvent } from "react";
+import { memo, type MouseEvent } from "react";
 import { COLOR, dia, diamond, fmt, poly, port, star } from "./evaluator";
 import { isBusWidth, inputsOf, parseChannel } from "./isa";
 import type { ComponentDef } from "./graph";
@@ -35,21 +35,70 @@ export type NodeSvgProps = {
   isSel: boolean;
   isAct: boolean;
   pv?: Value;                        // the value this node produced last tick
-  snap: RuntimeSnapshot;             // live machine readouts (read/in/dff/reg)
+  // Live readouts are narrowed to the values this node actually renders.
+  // Passing the whole runtime snapshot here made every node change props on
+  // every publication, even when its own readout had not changed.
+  readValue?: Value;
+  displayValue?: Value;
+  xyValue?: { x: number; y: number } | null;
+  ffValue?: Value;
+  inputText?: string;
+  inputHot?: boolean;
   defs?: ComponentDef[];             // for chip-instance pin geometry
-  highlightPort: { id: string; port: string } | null;
+  hotPort?: string;                  // the highlighted input port on this node
   onStartDrag: (id: string, e: MouseEvent) => void;
   onStartConn: (id: string, e: MouseEvent, fromPort?: string) => void;
   onEdit: (id: string) => void;
 };
 
-export function NodeSvg({
-  n, isSel, isAct, pv, snap, defs, highlightPort, onStartDrag, onStartConn, onEdit,
+// Resolve one hardware-input node against a runtime snapshot. The result is
+// deliberately reduced to the two primitives the SVG renders, so unrelated
+// snapshot churn cannot invalidate the node.
+export function inputReadout(n: Node, snap: RuntimeSnapshot): { text: string; hot: boolean } {
+  const ch = parseChannel(n.name ?? "") ?? { dev: "", ch: "" };
+  let text = "—";
+  let hot = false;
+  if (ch.dev === "KEY") {
+    hot = snap.keys.includes(ch.ch);
+    text = hot ? "1" : "0";
+  } else if (ch.dev === "KEYEV") {
+    const it = snap.inputTick;
+    const fired = it ? (ch.ch === "LAST" ? it.lastKey !== "" : it.downs.includes(ch.ch)) : false;
+    text = ch.ch === "LAST" ? (it?.lastKey || "—") : fired ? "1" : "0";
+    hot = fired;
+  } else if (ch.dev === "MOUSE") {
+    const m = snap.mouse;
+    if (ch.ch === "X") text = String(m.x);
+    else if (ch.ch === "Y") text = String(m.y);
+    else if (ch.ch === "L" || ch.ch === "M" || ch.ch === "R") {
+      const idx = ch.ch === "L" ? 0 : ch.ch === "M" ? 1 : 2;
+      hot = m.buttons.includes(idx);
+      text = hot ? "1" : "0";
+    } else if (ch.ch === "CLK") {
+      hot = (snap.inputTick?.clicks ?? 0) > 0;
+      text = String(snap.inputTick?.clicks ?? 0);
+    }
+  } else if (ch.dev === "TIME") {
+    const tm = snap.time;
+    if (tm) {
+      if (ch.ch === "TICKS") text = String(tm.ticks);
+      else if (ch.ch === "MS") { text = String(tm.ms); hot = true; }
+      else if (ch.ch === "SEC") { text = String(Math.round(tm.sec * 100) / 100); hot = true; }
+      else if (ch.ch === "DT") text = String(tm.dt);
+    }
+  }
+  return { text, hot };
+}
+
+function NodeSvgImpl({
+  n, isSel, isAct, pv,
+  readValue, displayValue, xyValue, ffValue, inputText, inputHot,
+  defs, hotPort, onStartDrag, onStartConn, onEdit,
 }: NodeSvgProps) {
   const stroke = strokeFor(n, pv);
   const v = pv ?? n.value;
   const hp = (portName: string) =>
-    `mc-port ${highlightPort?.id === n.id && highlightPort.port === portName ? "is-hot" : ""}`;
+    `mc-port ${hotPort === portName ? "is-hot" : ""}`;
   return (
     <g transform={`translate(${n.x},${n.y})`} className={`mc-node ${isSel ? "is-sel" : ""} ${isAct ? "is-active" : ""}`}>
       {isAct && <circle r={40} fill="none" stroke={stroke} strokeWidth="0.6" opacity="0.5" className="mc-halo" />}
@@ -68,7 +117,7 @@ export function NodeSvg({
       })()}
 
       {n.kind === "read" && (() => {
-        const cv = snap.vars[n.name ?? "_"] ?? ZERO_VALUE;
+        const cv = readValue ?? ZERO_VALUE;
         const r = dia(cv) / 2;
         return (
           <>
@@ -83,38 +132,8 @@ export function NodeSvg({
       })()}
 
       {n.kind === "in" && (() => {
-        const ch = parseChannel(n.name ?? "") ?? { dev: "", ch: "" };
-        let val = "—";
-        let hot = false;
-        if (ch.dev === "KEY") {
-          hot = snap.keys.includes(ch.ch);
-          val = hot ? "1" : "0";
-        } else if (ch.dev === "KEYEV") {
-          const it = snap.inputTick;
-          const fired = it ? (ch.ch === "LAST" ? it.lastKey !== "" : it.downs.includes(ch.ch)) : false;
-          val = ch.ch === "LAST" ? (it?.lastKey || "—") : fired ? "1" : "0";
-          hot = fired;
-        } else if (ch.dev === "MOUSE") {
-          const m = snap.mouse;
-          if (ch.ch === "X") val = String(m.x);
-          else if (ch.ch === "Y") val = String(m.y);
-          else if (ch.ch === "L" || ch.ch === "M" || ch.ch === "R") {
-            const idx = ch.ch === "L" ? 0 : ch.ch === "M" ? 1 : 2;
-            hot = m.buttons.includes(idx);
-            val = hot ? "1" : "0";
-          } else if (ch.ch === "CLK") {
-            hot = (snap.inputTick?.clicks ?? 0) > 0;
-            val = String(snap.inputTick?.clicks ?? 0);
-          }
-        } else if (ch.dev === "TIME") {
-          const tm = snap.time;
-          if (tm) {
-            if (ch.ch === "TICKS") val = String(tm.ticks);
-            else if (ch.ch === "MS") { val = String(tm.ms); hot = true; }
-            else if (ch.ch === "SEC") { val = String(Math.round(tm.sec * 100) / 100); hot = true; }
-            else if (ch.ch === "DT") val = String(tm.dt);
-          }
-        }
+        const val = inputText ?? "—";
+        const hot = inputHot ?? false;
         const r = 20;
         return (
           <>
@@ -315,7 +334,7 @@ export function NodeSvg({
       {n.kind === "display" && (() => {
         const w = 70, h = 32;
         const iP = port(n, "in");
-        const cv = snap.displays[n.name ?? "_"];
+        const cv = displayValue;
         return (
           <>
             <rect x={-w / 2} y={-h / 2} width={w} height={h} rx="1" fill="#0d1626" stroke={isSel ? "#fff" : COLOR.display} strokeWidth={isSel ? 1.5 : 1}
@@ -331,7 +350,7 @@ export function NodeSvg({
       {n.kind === "xy" && (() => {
         const h = 32;
         const aP = port(n, "A"), bP = port(n, "B");
-        const xyPos = snap.xy;
+        const xyPos = xyValue;
         return (
           <>
             <rect x={-h} y={-h} width={h * 2} height={h * 2} rx="1" fill="#0d1626" stroke={isSel ? "#fff" : COLOR.xy} strokeWidth={isSel ? 1.5 : 1.25}
@@ -390,8 +409,7 @@ export function NodeSvg({
       {(n.kind === "dff" || n.kind === "reg") && (() => {
         const w = 84, h = 48;
         const aP = port(n, "A"), bP = port(n, "B"), qP = port(n, "Q"), nqP = port(n, "nQ");
-        const ffv = snap.ffs[n.id];
-        const shown = ffv ?? n.value;
+        const shown = ffValue ?? n.value;
         return (
           <>
             <rect x={-w / 2} y={-h / 2} width={w} height={h} rx="2" fill="#0d1626" stroke={isSel ? "#fff" : stroke} strokeWidth={isSel ? 2 : 1.25}
@@ -554,6 +572,47 @@ export function NodeSvg({
     </g>
   );
 }
+
+// Values are immutable records, but a tick can allocate an equivalent value
+// again. Compare them by content so an unchanged bubble is not a reason to
+// rebuild the node's SVG subtree.
+export function sameValue(a?: Value, b?: Value): boolean {
+  if (a === b) return true;
+  if (!a || !b || a.valueType !== b.valueType) return false;
+  if (a.valueType === "list") {
+    const ai = a.items ?? [];
+    const bi = b.items ?? [];
+    return ai.length === bi.length && ai.every((v, i) => sameValue(v, bi[i]));
+  }
+  return Object.is(a.value, b.value);
+}
+
+const sameXY = (a?: { x: number; y: number } | null, b?: { x: number; y: number } | null) =>
+  a === b || (!!a && !!b && a.x === b.x && a.y === b.y);
+
+// The canvas can contain thousands of nodes. Memoization keeps snapshot
+// publication from rebuilding every node's SVG subtree when its own props
+// have not changed.
+export function nodeSvgPropsEqual(a: NodeSvgProps, b: NodeSvgProps): boolean {
+  return a.n === b.n &&
+    a.isSel === b.isSel &&
+    a.isAct === b.isAct &&
+    sameValue(a.pv, b.pv) &&
+    sameValue(a.readValue, b.readValue) &&
+    sameValue(a.displayValue, b.displayValue) &&
+    sameXY(a.xyValue, b.xyValue) &&
+    sameValue(a.ffValue, b.ffValue) &&
+    a.inputText === b.inputText &&
+    a.inputHot === b.inputHot &&
+    a.defs === b.defs &&
+    a.hotPort === b.hotPort &&
+    a.onStartDrag === b.onStartDrag &&
+    a.onStartConn === b.onStartConn &&
+    a.onEdit === b.onEdit;
+}
+
+export const NodeSvg = memo(NodeSvgImpl, nodeSvgPropsEqual);
+NodeSvg.displayName = "NodeSvg";
 
 function opLabel(op?: string): string {
   if (op === "add") return "+";
