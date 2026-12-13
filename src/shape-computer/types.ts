@@ -140,10 +140,16 @@ export type Program = { nodes: Node[]; conns : Connection[]; components?: Compon
 //   ff       node id → stored state of the flip-flops/registers (dff,
 //            reg): their Q output reads the TICK-START value; new state
 //            comes back as Result.ffNext and commits after the tick
+//   events   "full" (default) keeps the inspectable node/connection/produce
+//            event log; "quiet" skips that visual log while preserving every
+//            non-event result field and state transition
 export type EvalEnv = {
     injects?: ReadonlyMap<string, Value>;
     ff?: ReadonlyMap<string, Value>;
+    events?: EvalEventMode;
 };
+
+export type EvalEventMode = "full" | "quiet";
 
 //Execution events for visualization
 export type Ev =

@@ -33,7 +33,7 @@
 // tick DRAINS the queues at tick start, so `in` KEYEV/MOUSE-CLK reads see
 // "what happened since the previous tick".
 
-import type {Ev, Node, Program, Result, Value} from "./types";
+import type {EvalEventMode, Ev, Node, Program, Result, Value} from "./types";
 import {evaluate} from "./evaluator";
 import {parseChannel} from "./isa";
 import {applyFsOp, fsWalk, newFs, type FsDir, type FsEntry} from "./fs";
@@ -138,6 +138,9 @@ export class Runtime {
     // rate in ms per tick; 0 = MAX (budget-batched continuous execution).
     // One pending setTimeout handle at a time (chained cycles, no stacking).
     private rate = 200;
+    // Event mode for clock-driven ticks. LOOP opts into quiet evaluation;
+    // manual step() and the default clock mode keep the full debug log.
+    private eventMode: EvalEventMode = "full";
     private timer: ReturnType<typeof setTimeout> | null = null;
     private inCycle = false;      // set while a cycle runs (setRate must not re-enter)
     private batching = false;     // coalesce notifications inside a cycle
@@ -250,12 +253,16 @@ export class Runtime {
     // Begin continuous execution at the given rate. rate = ms per tick
     // (timed mode: exactly one tick per cycle, cadence = rate); rate 0 =
     // MAX (each cycle runs as many ticks as fit in WORK_BUDGET_MS, then
-    // yields). Idempotent: calling while already running keeps the current
+    // yields). events = "quiet" skips the bulky visual event log for
+    // clock-driven LOOP ticks; the initial/default mode is "full", which
+    // preserves the debug log. Resuming keeps the current event mode.
+    // Idempotent: calling while already running keeps the current
     // clock (use setRate to change speed live). Default = the configured
     // rate (constructor default 200 = the legacy UI cadence).
-    start(rateMs: number = this.rate) {
+    start(rateMs: number = this.rate, events: EvalEventMode = this.eventMode) {
         if (this.timer !== null) return;
         this.rate = Math.max(0, rateMs);
+        this.eventMode = events;
         this.status = "running";
         this.timer = setTimeout(() => this.cycle(), this.rate > 0 ? this.rate : 0);
         this.notify();
@@ -304,11 +311,11 @@ export class Runtime {
         try {
             if (this.status !== "running") { this.timer = null; return; } // lost a race with pause()
             if (this.rate > 0) {
-                this.step();
+                this.step(this.eventMode);
                 this.cycleTicks = 1;
             } else {
                 let n = 0;
-                do { this.step(); n++; } while (performance.now() - t0 < WORK_BUDGET_MS);
+                do { this.step(this.eventMode); n++; } while (performance.now() - t0 < WORK_BUDGET_MS);
                 this.cycleTicks = n;
             }
             this.cycleMs = performance.now() - t0;
@@ -400,7 +407,9 @@ export class Runtime {
 
     // Execute exactly one tick of the loaded program and return its
     // result. Works in any status; a running clock keeps its schedule.
-    step(): Result {
+    // The default full event log is used by STEP/RUN debugging; callers
+    // may explicitly request quiet evaluation for a non-visual tick.
+    step(events: EvalEventMode = "full"): Result {
         // time hardware (§18): stamp this tick's origin BEFORE evaluation —
         // `time` nodes read the values as of tick start (the same
         // between-ticks discipline as read/load: state exists at tick
@@ -442,8 +451,10 @@ export class Runtime {
                 if (n.kind === "read") injects.set(n.id, this.readVar(n.name ?? "_"));
                 else if (n.kind === "in") injects.set(n.id, this.readInput(n.name ?? "", tickInput));
             }
-            r = evaluate(this.prog, view, flow ? this.pc! : undefined, this.fsRoot, { injects, ff: this.ff });
-            r.evs = this.compactEvents(r.evs);
+            r = evaluate(this.prog, view, flow ? this.pc! : undefined, this.fsRoot, { injects, ff: this.ff, events });
+            // Chip event compaction is part of full visual logging only.
+            // Quiet ticks never generate node/connection events to compact.
+            if (events === "full") r.evs = this.compactEvents(r.evs);
         }
         // commit writes/stores after evaluation — same-tick reads/loads see
         // the old value. Stores route by address type: an integer address

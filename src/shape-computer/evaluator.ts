@@ -175,6 +175,10 @@ function gfxCommand(n: Node, ps: { A?: Value; B?: Value; C?: Value; in?: Value }
 // Omitted = pure evaluation with exactly the original semantics.
 export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDir = newFs(), env: EvalEnv = {}): Result {
     const evs: Ev[] = [];
+    // Quiet evaluation keeps the semantic result channels (outputs, errors,
+    // state captures, memory updates, etc.) but does not allocate the bulky
+    // visual node/connection/produce event log. Full remains the default.
+    const logVisualEvents = env.events !== "quiet";
     const outs: Value[] = [];
     const errs: string[] = [];
     const produced: Record<string,Value> = {};
@@ -308,8 +312,10 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
             if (active && !active.has(t.id)) continue;
             const sv = resolvePin(src, c.fromPort);
             if (!sv) continue; // named a pin that does not exist (editor prevents) — skip like a missing node
-            evs.push({ type: "conn", id: c.id });
-            evs.push({ type: "node", id: t.id });
+            if (logVisualEvents) {
+                evs.push({ type: "conn", id: c.id });
+                evs.push({ type: "node", id: t.id });
+            }
             if (!ports[t.id]) ports[t.id] = {};
             const p = c.port ?? "in";
             ports[t.id][p] = sv;
@@ -363,7 +369,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
 
                     valAt[t.id] = r.v;
                     done[t.id] = true;
-                    evs.push({ type: "produce", id: t.id, value: r.v });
+                    if (logVisualEvents) evs.push({ type: "produce", id: t.id, value: r.v });
                     produced[t.id] = r.v;
                     q.push(t.id);
                 }
@@ -383,7 +389,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                     const result = asNum(ps.in) !== 0 ? ps.A! : ps.B!;
                     valAt[t.id] = result;
                     done[t.id] = true;
-                    evs.push({ type: "produce", id: t.id, value: result});
+                    if (logVisualEvents) evs.push({ type: "produce", id: t.id, value: result});
                     produced[t.id] = result;
                     q.push(t.id)
                 }
@@ -464,7 +470,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                     const v = mem.get(a) ?? {valueType: "int", value: 0};
                     valAt[t.id] = v;
                     done[t.id] = true;
-                    evs.push({ type: "produce", id: t.id, value: v});
+                    if (logVisualEvents) evs.push({ type: "produce", id: t.id, value: v});
                     produced[t.id] = v;
                     q.push(t.id);
                 }
@@ -509,7 +515,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                     const emit = (v: Value) => {
                         valAt[t.id] = v;
                         done[t.id] = true;
-                        evs.push({ type: "produce", id: t.id, value: v });
+                        if (logVisualEvents) evs.push({ type: "produce", id: t.id, value: v });
                         produced[t.id] = v;
                         q.push(t.id);
                     };
@@ -608,7 +614,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                     const ov: Value = { valueType: "int", value: v };
                     valAt[t.id] = ov;
                     done[t.id] = true;
-                    evs.push({ type: "produce", id: t.id, value: ov });
+                    if (logVisualEvents) evs.push({ type: "produce", id: t.id, value: ov });
                     produced[t.id] = ov;
                     q.push(t.id);
                 }
@@ -657,7 +663,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                     const result = sel === 1 ? ps.B! : ps.A!;
                     valAt[t.id] = result;
                     done[t.id] = true;
-                    evs.push({ type: "produce", id: t.id, value: result });
+                    if (logVisualEvents) evs.push({ type: "produce", id: t.id, value: result });
                     produced[t.id] = result;
                     q.push(t.id);
                 }
@@ -679,7 +685,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                     valAt[t.id] = sel === 0 ? d : zero;            // Y0 (primary)
                     altVal[`${t.id}·Y1`] = sel === 1 ? d : zero;
                     done[t.id] = true;
-                    evs.push({ type: "produce", id: t.id, value: valAt[t.id] });
+                    if (logVisualEvents) evs.push({ type: "produce", id: t.id, value: valAt[t.id] });
                     produced[t.id] = valAt[t.id];
                     q.push(t.id);
                 }
@@ -703,7 +709,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                     else altVal[`${t.id}·b${i}`] = bv;
                 }
                 done[t.id] = true;
-                evs.push({ type: "produce", id: t.id, value: valAt[t.id] });
+                if (logVisualEvents) evs.push({ type: "produce", id: t.id, value: valAt[t.id] });
                 produced[t.id] = valAt[t.id];
                 q.push(t.id);
             } else if (t.kind === "join" && !done[t.id]) {
@@ -727,7 +733,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                     const ov: Value = { valueType: "int", value: asNum(ps.A) + asNum(ps.B) * Math.pow(2, wA) };
                     valAt[t.id] = ov;
                     done[t.id] = true;
-                    evs.push({ type: "produce", id: t.id, value: ov });
+                    if (logVisualEvents) evs.push({ type: "produce", id: t.id, value: ov });
                     produced[t.id] = ov;
                     q.push(t.id);
                 }
@@ -757,7 +763,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                 const ov: Value = { valueType: "int", value: Math.floor(v / Math.pow(2, i0)) % Math.pow(2, w) };
                 valAt[t.id] = ov;
                 done[t.id] = true;
-                evs.push({ type: "produce", id: t.id, value: ov });
+                if (logVisualEvents) evs.push({ type: "produce", id: t.id, value: ov });
                 produced[t.id] = ov;
                 q.push(t.id);
             } else if (t.kind === "pin" && !done[t.id]) {
@@ -768,7 +774,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                 const v = ports[t.id].in!;
                 valAt[t.id] = v;
                 done[t.id] = true;
-                evs.push({ type: "produce", id: t.id, value: v });
+                if (logVisualEvents) evs.push({ type: "produce", id: t.id, value: v });
                 produced[t.id] = v;
                 q.push(t.id);
             }

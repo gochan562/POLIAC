@@ -443,6 +443,63 @@ top-level `produce` for value bubbles). LOOP/MAX use `quiet`, RUN/STEP use
 Expected: about 20-35% less evaluate time and much less GC on large graphs,
 plus the `some()`/`split()` scan disappears.
 
+#### P2 implementation and verification (2026-12-13)
+
+P2 is implemented without ISA, serialization, hardware, or non-event
+evaluator-result changes:
+
+- `EvalEnv.events` is `"full" | "quiet"`; omitted/`"full"` preserves the
+  existing event log. Quiet evaluation skips allocation of the bulky visual
+  `node`, `conn`, and `produce` events. The low-volume semantic events (for
+  example `out` and `err`) remain so LOOP still publishes its output/error
+  strip.
+- `Runtime.start(rate, events)` selects the clock's event mode. The editor's
+  LOOP path starts the runtime in quiet mode; STEP and RUN still call
+  `Runtime.step()` with its default full event log.
+- Quiet runtime ticks skip `compactEvents()` entirely. Chip expansion,
+  outputs, errors, produced values, state captures, writes, stores, memory,
+  filesystem, display, graphics, XY, and program-counter behavior are
+  unchanged.
+
+`scripts/quiet-tests.ts` adds 50 differential checks. It compares quiet and
+full evaluation results and runtime state over logic gates, typed buses,
+DFF feedback, REG capture, chips, invalid inputs, writes, and memory
+stores/loads. It also exercises the quiet LOOP clock path directly. The new
+suite passes 50/50.
+
+The existing suites remain green: smoke 376, runtime 95, SCS 296, FS 121,
+timer 58, logic 57, bus 57, component 33, replay 44, and render 26. The
+semantic audit remains 11 pass / 1 known failure (C1, chip-internal `read`).
+
+The benchmark harness now measures both modes. One final harness run gave
+these chain results (milliseconds per evaluation/step):
+
+| nodes | evaluate full | evaluate quiet | runtime step full | runtime step quiet |
+|---:|---:|---:|---:|---:|
+| 1,000 | 1.47 | 0.55 | 0.80 | 0.63 |
+| 3,000 | 1.82 | 1.51 | 2.16 | 1.64 |
+| 5,000 | 2.51 | 2.37 | 2.72 | 2.36 |
+| 10,000 | 5.51 | 4.73 | 5.94 | 4.90 |
+
+The 1,000-node chain's visual event count fell from 4,988 to 1; the other
+synthetic shapes fell from 3,493-49,990 events to 0-1. The quiet gain is
+workload-dependent rather than a fixed percentage because graph traversal
+and result construction remain. Chip-heavy runtime steps showed the largest
+compaction saving: 1.42→0.69 ms at 1k, 2.78→1.57 ms at 3k,
+5.51→2.66 ms at 5k, and 9.93→5.37 ms at 10k.
+
+Headless MAX throughput (400 ms windows) for the chain was 1,580→1,970
+ticks/s at 1k, 525→538 at 3k, 238→293 at 5k, and 115→143 at 10k. These
+headless numbers are noisy, especially at 3k, and are not browser rendering
+measurements.
+
+In the browser, the same 1,000-node chain completed 6,309 MAX LOOP ticks in
+10 seconds (approximately 631 ticks/s), versus the P1 browser measurement of
+5,111 ticks in 10 seconds (approximately 511 ticks/s) recorded above. A
+manual STEP still used the full event log: 998 nodes and 1,995 connections
+were highlighted, 997 value bubbles were present, and the output was `998`.
+No application console error was produced.
+
 ### P3 - Precompute per-program metadata and use the flat graph everywhere (about one day)
 
 Extend `CompiledGraph` with:

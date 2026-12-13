@@ -727,7 +727,9 @@ export function Machine({ active }: { active: boolean }) {
   const startLoop = () => {
     stopAnim(); // RUN/STEP and LOOP are mutually exclusive — LOOP takes over
     setActiveNodes(new Set()); setActiveConns(new Set()); setOuts([]); setErrs([]);
-    rt.start(speed);
+    // LOOP is the non-debug clock: skip the bulky visual event log. STEP
+    // and RUN still use Runtime.step()'s full event log for replay.
+    rt.start(speed, "quiet");
     // swallow the status-change notification so highlights from a previous
     // RUN don't flash before the clock's first tick lands
     loopAppliedTick.current = rt.getSnapshot().tickCount;
@@ -785,11 +787,12 @@ export function Machine({ active }: { active: boolean }) {
   useEffect(() => { rt.load(prog); }, [rt, prog]);
 
   // observe the runtime: while the clock is running, mirror each tick's
-  // result into presentation state. LOOP highlights the working
-  // connections/nodes each tick (live feedback, like the original behavior),
-  // BUT stopLoop clears them on STOP — LOOP is live running, not debugging,
-  // so the highlights do not persist after the clock stops (unlike debug
-  // RUN→PAUSE / STEP, which keep the last tick lit).
+  // result into presentation state. P2's quiet LOOP mode has no node/conn
+  // events, so LOOP mirrors available value/output/error readouts without
+  // per-wire flashes. stopLoop clears the active highlight layers on STOP —
+  // LOOP is live running, not debugging, so those overlays do not persist
+  // after the clock stops (unlike debug RUN→PAUSE / STEP, which keep the
+  // last tick lit).
   // Paint-aligned snapshot mirror. Runtime publications can arrive faster
   // than the browser paints (especially in MAX mode); the coalescer keeps
   // only the newest snapshot and publishes one combined presentation state

@@ -7,9 +7,11 @@
 //
 // What is measured, separately:
 //   compile      one cold compileGraph() — expansion, adjacency, cycle check
-//   evaluate     evaluated ticks on a warm graph, no Runtime, no snapshot
+//   evaluate     evaluated ticks on a warm graph, no Runtime, no snapshot;
+//                full and quiet event modes are measured separately
 //   step         Runtime.step() — injects, state view, evaluate, ff commit,
-//                snapshot publication (maps + 4KB screen + fs walk)
+//                snapshot publication (maps + 4KB screen + fs walk); full
+//                and quiet event modes are measured separately
 //   render       SSR proxy for the editor canvas (one NodeSvg + path per
 //                top-level node/wire) — the element tree rebuilt per snapshot
 //   events       Result.evs length; projection of the RUN/STEP event replay
@@ -142,7 +144,18 @@ function ms(fn: () => void, reps = 1): number {
 const SIZES = process.argv.slice(2).map(Number).filter((x) => x > 0);
 const sizes = SIZES.length ? SIZES : [1000, 3000, 5000, 10000];
 
-type Row = { name: string; n: number; compile: number; evalMs: number; stepMs: number; events: number; replayS: number };
+type Row = {
+    name: string;
+    n: number;
+    compile: number;
+    evalFullMs: number;
+    evalQuietMs: number;
+    stepFullMs: number;
+    stepQuietMs: number;
+    events: number;
+    quietEvents: number;
+    replayS: number;
+};
 const rows: Row[] = [];
 
 for (const n of sizes) {
@@ -161,22 +174,32 @@ for (const n of sizes) {
         const g = compileGraph(prog); // second object, same shape: not cached
         const flat = g.nodes.length;
 
-        // --- bare evaluate on a warm graph ---
+        // --- bare evaluate on a warm graph: full visual log vs quiet ---
         const reps = n >= 10000 ? 10 : n >= 5000 ? 15 : 25;
-        const evalMs = ms(() => {
-            evaluate(prog, new Map(), undefined, undefined, { injects: new Map(), ff: new Map() });
+        const evalFullMs = ms(() => {
+            evaluate(prog, new Map(), undefined, undefined, { injects: new Map(), ff: new Map(), events: "full" });
         }, reps);
-        const r = evaluate(prog, new Map(), undefined, undefined, { injects: new Map(), ff: new Map() });
+        const evalQuietMs = ms(() => {
+            evaluate(prog, new Map(), undefined, undefined, { injects: new Map(), ff: new Map(), events: "quiet" });
+        }, reps);
+        const r = evaluate(prog, new Map(), undefined, undefined, { injects: new Map(), ff: new Map(), events: "full" });
+        const quietResult = evaluate(prog, new Map(), undefined, undefined, { injects: new Map(), ff: new Map(), events: "quiet" });
 
         // --- Runtime.step (injects + view + evaluate + commit + snapshot) ---
-        const rt = new Runtime();
-        rt.load(prog);
-        const stepMs = ms(() => { rt.step(); }, Math.max(5, Math.floor(reps / 2)));
+        const rtFull = new Runtime();
+        const rtQuiet = new Runtime();
+        rtFull.load(prog);
+        rtQuiet.load(prog);
+        const stepFullMs = ms(() => { rtFull.step(); }, Math.max(5, Math.floor(reps / 2)));
+        const stepQuietMs = ms(() => { rtQuiet.step("quiet"); }, Math.max(5, Math.floor(reps / 2)));
 
         const frame = Math.max(16, Math.min(180, 900 / Math.max(1, r.evs.length)));
         rows.push({
-            name, n, compile: round(compile), evalMs: round(evalMs), stepMs: round(stepMs),
-            events: r.evs.length, replayS: round((r.evs.length * frame) / 1000),
+            name, n, compile: round(compile),
+            evalFullMs: round(evalFullMs), evalQuietMs: round(evalQuietMs),
+            stepFullMs: round(stepFullMs), stepQuietMs: round(stepQuietMs),
+            events: r.evs.length, quietEvents: quietResult.evs.length,
+            replayS: round((r.evs.length * frame) / 1000),
         });
         if (flat !== prog.nodes.length) {
             console.log(`  [${name} ${n}] flat nodes ${flat} (from ${prog.nodes.length} top-level)`);
@@ -187,12 +210,14 @@ for (const n of sizes) {
 function round(x: number): number { return Math.round(x * 100) / 100; }
 
 console.log("\n=== POLIAC engine benchmarks (ms unless noted) ===");
-console.log("shape      nodes  compile  evaluate  step   events  replay");
+console.log("shape      nodes  compile  eval-F  eval-Q  step-F  step-Q  events-F events-Q  replay");
 for (const r of rows) {
     console.log(
         `${r.name.padEnd(9)} ${String(r.n).padStart(6)} ${String(r.compile).padStart(8)} ` +
-        `${String(r.evalMs).padStart(9)} ${String(r.stepMs).padStart(6)} ` +
-        `${String(r.events).padStart(7)} ${String(r.replayS + "s").padStart(7)}`,
+        `${String(r.evalFullMs).padStart(7)} ${String(r.evalQuietMs).padStart(7)} ` +
+        `${String(r.stepFullMs).padStart(7)} ${String(r.stepQuietMs).padStart(7)} ` +
+        `${String(r.events).padStart(8)} ${String(r.quietEvents).padStart(8)} ` +
+        `${String(r.replayS + "s").padStart(7)}`,
     );
 }
 
@@ -274,16 +299,18 @@ console.log(`${N} events: ${round(allocMs)} ms  (a 10k-node chain pushes ~${(500
 const sleep = (t: number) => new Promise((res) => setTimeout(res, t));
 (async () => {
     console.log("\n=== MAX throughput (rate 0, headless, 400ms runs) ===");
-    console.log("shape      nodes  ticks  ticks/s");
+    console.log("shape      nodes  mode    ticks  ticks/s");
     for (const n of sizes) {
         for (const [name, make] of [["chain", chain], ["idle", idle]] as const) {
-            const rt = new Runtime();
-            rt.load(make(n));
-            rt.start(0);
-            await sleep(400);
-            rt.pause();
-            const ticks = rt.getSnapshot().tickCount;
-            console.log(`${name.padEnd(9)} ${String(n).padStart(6)} ${String(ticks).padStart(6)} ${String(Math.round(ticks / 0.4)).padStart(8)}`);
+            for (const mode of ["full", "quiet"] as const) {
+                const rt = new Runtime();
+                rt.load(make(n));
+                rt.start(0, mode);
+                await sleep(400);
+                rt.pause();
+                const ticks = rt.getSnapshot().tickCount;
+                console.log(`${name.padEnd(9)} ${String(n).padStart(6)} ${mode.padEnd(7)} ${String(ticks).padStart(6)} ${String(Math.round(ticks / 0.4)).padStart(8)}`);
+            }
         }
     }
     process.exit(0);
