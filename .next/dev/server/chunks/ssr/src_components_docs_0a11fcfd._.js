@@ -38,7 +38,7 @@ const LABEL_SM = {
 };
 // effective value of a node for rendering: what the machine would draw
 // (produced value of this tick wins, else the node's own constant)
-const eff = (n, produced)=>produced?.[n.id] ?? n.value;
+const eff = (n1, produced)=>produced?.[n1.id] ?? n1.value;
 const opLabel = (op)=>{
     if (op === "add") return "+";
     if (op === "sub") return "−";
@@ -50,185 +50,320 @@ const opLabel = (op)=>{
     if (op === "neq") return "≠";
     return "?";
 };
-// stroke color per kind (mirrors Machine.tsx)
-const strokeOf = (n)=>n.kind === "value" ? n.value ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"][n.value.valueType] : __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].op : n.kind === "read" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].read : n.kind === "write" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].write : n.kind === "load" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].load : n.kind === "store" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].store : n.kind === "file" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].file : n.kind === "in" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].in : n.kind === "if" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].if : n.kind === "label" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].label : n.kind === "jump" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].jump : n.kind === "jumpif" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].jumpif : n.kind === "display" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].display : n.kind === "xy" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].xy : n.kind === "gfx" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].gfx : __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].op;
+// stroke color per kind (mirrors Machine.tsx)const strokeOf = (n: Node): string =>
+n.kind === "value" ? n.value ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"][n.value.valueType] : __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].op : n.kind === "read" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].read : n.kind === "write" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].write : n.kind === "load" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].load : n.kind === "store" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].store : n.kind === "file" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].file : n.kind === "in" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].in : n.kind === "if" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].if : n.kind === "label" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].label : n.kind === "jump" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].jump : n.kind === "jumpif" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].jumpif : n.kind === "display" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].display : n.kind === "xy" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].xy : n.kind === "gfx" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].gfx : n.kind === "gate" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].gate : n.kind === "dff" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].dff : n.kind === "reg" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].reg : n.kind === "mux" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].mux : n.kind === "demux" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].demux : n.kind === "split" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].split : n.kind === "join" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].join : n.kind === "slice" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].slice : n.kind === "pin" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].pin : n.kind === "comp" ? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].comp : __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].op;
 // port geometry with render-time values (value circles resize with data)
-const portOf = (n, p, v)=>{
-    if (n.kind === "value" || n.kind === "read") {
-        const r = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["dia"])(v ?? n.value) / 2;
+const portOf = (n1, p, v, defs)=>{
+    if (n1.kind === "value" || n1.kind === "read") {
+        const r = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["dia"])(v ?? n1.value) / 2;
         return p === "out" ? {
-            x: n.x + r,
-            y: n.y
+            x: n1.x + r,
+            y: n1.y
         } : {
-            x: n.x,
-            y: n.y
+            x: n1.x,
+            y: n1.y
         };
     }
-    if (n.kind === "in") {
+    if (n1.kind === "in") {
         return p === "out" ? {
-            x: n.x + 20,
-            y: n.y
+            x: n1.x + 20,
+            y: n1.y
         } : {
-            x: n.x,
-            y: n.y
+            x: n1.x,
+            y: n1.y
         };
     }
-    if (n.kind === "operator") {
+    if (n1.kind === "operator") {
         if (p === "A") return {
-            x: n.x,
-            y: n.y - 28
+            x: n1.x,
+            y: n1.y - 28
         };
         if (p === "B") return {
-            x: n.x,
-            y: n.y + 28
+            x: n1.x,
+            y: n1.y + 28
         };
         return {
-            x: n.x + 28,
-            y: n.y
+            x: n1.x + 28,
+            y: n1.y
         };
     }
-    if (n.kind === "if") {
+    if (n1.kind === "if") {
         if (p === "in") return {
-            x: n.x - 32,
-            y: n.y
+            x: n1.x - 32,
+            y: n1.y
         };
         if (p === "A") return {
-            x: n.x,
-            y: n.y - 32
+            x: n1.x,
+            y: n1.y - 32
         };
         if (p === "B") return {
-            x: n.x,
-            y: n.y + 32
+            x: n1.x,
+            y: n1.y + 32
         };
         return {
-            x: n.x + 32,
-            y: n.y
+            x: n1.x + 32,
+            y: n1.y
         };
     }
-    if (n.kind === "xy") {
+    if (n1.kind === "xy") {
         if (p === "A") return {
-            x: n.x,
-            y: n.y - 28
+            x: n1.x,
+            y: n1.y - 28
         };
         if (p === "B") return {
-            x: n.x,
-            y: n.y + 28
+            x: n1.x,
+            y: n1.y + 28
         };
         return {
-            x: n.x,
-            y: n.y
+            x: n1.x,
+            y: n1.y
         };
     }
-    if (n.kind === "load") {
+    if (n1.kind === "load") {
         if (p === "A") return {
-            x: n.x - 32,
-            y: n.y
+            x: n1.x - 32,
+            y: n1.y
         };
         return {
-            x: n.x + 32,
-            y: n.y
+            x: n1.x + 32,
+            y: n1.y
         };
     }
-    if (n.kind === "store") {
+    if (n1.kind === "store") {
         if (p === "A") return {
-            x: n.x,
-            y: n.y - 32
+            x: n1.x,
+            y: n1.y - 32
         };
         if (p === "B") return {
-            x: n.x,
-            y: n.y + 32
+            x: n1.x,
+            y: n1.y + 32
         };
         return {
-            x: n.x,
-            y: n.y
+            x: n1.x,
+            y: n1.y
         };
     }
-    if (n.kind === "file") {
+    if (n1.kind === "file") {
         if (p === "A") return {
-            x: n.x - 36,
-            y: n.y
+            x: n1.x - 36,
+            y: n1.y
         };
         if (p === "B") return {
-            x: n.x,
-            y: n.y - 36
+            x: n1.x,
+            y: n1.y - 36
         };
         return {
-            x: n.x + 36,
-            y: n.y
+            x: n1.x + 36,
+            y: n1.y
         };
     }
-    if (n.kind === "label") {
+    if (n1.kind === "label") {
         return p === "out" ? {
-            x: n.x + 38,
-            y: n.y
+            x: n1.x + 38,
+            y: n1.y
         } : {
-            x: n.x,
-            y: n.y
+            x: n1.x,
+            y: n1.y
         };
     }
-    if (n.kind === "jump") {
+    if (n1.kind === "jump") {
         if (p === "in") return {
-            x: n.x - 38,
-            y: n.y
+            x: n1.x - 38,
+            y: n1.y
         };
         if (p === "A") return {
-            x: n.x,
-            y: n.y - 24
+            x: n1.x,
+            y: n1.y - 24
         };
         return {
-            x: n.x,
-            y: n.y
+            x: n1.x,
+            y: n1.y
         };
     }
-    if (n.kind === "jumpif") {
+    if (n1.kind === "jumpif") {
         if (p === "in") return {
-            x: n.x - 32,
-            y: n.y
+            x: n1.x - 32,
+            y: n1.y
         };
         if (p === "A") return {
-            x: n.x,
-            y: n.y - 32
+            x: n1.x,
+            y: n1.y - 32
         };
         if (p === "B") return {
-            x: n.x,
-            y: n.y + 32
+            x: n1.x,
+            y: n1.y + 32
         };
         return {
-            x: n.x,
-            y: n.y
+            x: n1.x,
+            y: n1.y
         };
     }
-    if (n.kind === "gfx") {
+    if (n1.kind === "gfx") {
         const h = 34;
         if (p === "A") return {
-            x: n.x,
-            y: n.y - h
+            x: n1.x,
+            y: n1.y - h
         };
         if (p === "B") return {
-            x: n.x,
-            y: n.y + h
+            x: n1.x,
+            y: n1.y + h
         };
         if (p === "C") return {
-            x: n.x - h,
-            y: n.y - h * 0.66
+            x: n1.x - h,
+            y: n1.y - h * 0.66
         };
         if (p === "in") return {
-            x: n.x - h,
-            y: n.y + h * 0.66
+            x: n1.x - h,
+            y: n1.y + h * 0.66
         };
         return {
-            x: n.x + h,
-            y: n.y
+            x: n1.x + h,
+            y: n1.y
+        };
+    }
+    // ---- hardware primitives (ISA v3), same geometry as the machine ----
+    if (n1.kind === "gate") {
+        const h = 24;
+        if (n1.op === "not") return p === "in" ? {
+            x: n1.x - h,
+            y: n1.y
+        } : {
+            x: n1.x + h,
+            y: n1.y
+        };
+        if (p === "A") return {
+            x: n1.x,
+            y: n1.y - h
+        };
+        if (p === "B") return {
+            x: n1.x,
+            y: n1.y + h
+        };
+        return {
+            x: n1.x + h,
+            y: n1.y
+        };
+    }
+    if (n1.kind === "dff" || n1.kind === "reg") {
+        const w = 40;
+        if (p === "A") return {
+            x: n1.x - w,
+            y: n1.y - 12
+        };
+        if (p === "B") return {
+            x: n1.x - w,
+            y: n1.y + 12
+        };
+        if (p === "nQ") return {
+            x: n1.x + w,
+            y: n1.y + 12
+        };
+        return {
+            x: n1.x + w,
+            y: n1.y - 12
+        };
+    }
+    if (n1.kind === "mux") {
+        const h = 28;
+        if (p === "in") return {
+            x: n1.x - h,
+            y: n1.y
+        };
+        if (p === "A") return {
+            x: n1.x,
+            y: n1.y - h
+        };
+        if (p === "B") return {
+            x: n1.x,
+            y: n1.y + h
+        };
+        return {
+            x: n1.x + h,
+            y: n1.y
+        };
+    }
+    if (n1.kind === "demux") {
+        const h = 28;
+        if (p === "in") return {
+            x: n1.x - h,
+            y: n1.y
+        };
+        if (p === "A") return {
+            x: n1.x,
+            y: n1.y - h
+        };
+        if (p === "Y1") return {
+            x: n1.x + h,
+            y: n1.y + 14
+        };
+        return {
+            x: n1.x + h,
+            y: n1.y - 14
+        };
+    }
+    if (n1.kind === "split") {
+        if (p === "in") return {
+            x: n1.x - 32,
+            y: n1.y
+        };
+        const w = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$isa$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["isBusWidth"])(n1.width) ? n1.width : 1;
+        const i = /^b\d+$/.test(p) ? Number(p.slice(1)) : 0;
+        return {
+            x: n1.x + 32,
+            y: n1.y + (i - (w - 1) / 2) * 12
+        };
+    }
+    if (n1.kind === "join") {
+        if (p === "A") return {
+            x: n1.x - 28,
+            y: n1.y - 14
+        };
+        if (p === "B") return {
+            x: n1.x - 28,
+            y: n1.y + 14
+        };
+        return {
+            x: n1.x + 36,
+            y: n1.y
+        };
+    }
+    if (n1.kind === "slice") {
+        return p === "in" ? {
+            x: n1.x - 32,
+            y: n1.y
+        } : {
+            x: n1.x + 32,
+            y: n1.y
+        };
+    }
+    if (n1.kind === "pin") {
+        return p === "in" ? {
+            x: n1.x - 28,
+            y: n1.y
+        } : {
+            x: n1.x + 28,
+            y: n1.y
+        };
+    }
+    if (n1.kind === "comp") {
+        const def = defs?.find((d)=>d.id === n1.ref);
+        const ins = (def?.nodes ?? []).filter((m)=>m.kind === "pin" && m.dir === "in");
+        const outs = (def?.nodes ?? []).filter((m)=>m.kind === "pin" && m.dir === "out");
+        const on = p === "in" ? ins : outs;
+        const i = Math.max(0, on.findIndex((m)=>m.name === p));
+        return {
+            x: n1.x + (p === "in" ? -54 : 54),
+            y: n1.y + (i - (Math.max(on.length, 1) - 1) / 2) * 22
         };
     }
     // print / write / display
     if (p === "in") return {
-        x: n.x - 32,
-        y: n.y
+        x: n1.x - 32,
+        y: n1.y
     };
     return {
-        x: n.x,
-        y: n.y
+        x: n1.x,
+        y: n1.y
     };
 };
 function viewBoxFor(nodes, produced) {
@@ -239,52 +374,75 @@ function viewBoxFor(nodes, produced) {
         maxX = Math.max(maxX, x);
         maxY = Math.max(maxY, y);
     };
-    for (const n of nodes){
-        const v = eff(n, produced);
+    for (const n1 of nodes){
+        const v = eff(n1, produced);
         const r = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["dia"])(v) / 2;
         const kinds = {
-            big: n.kind === "value" || n.kind === "read",
-            square: n.kind === "store" || n.kind === "xy",
-            wide: n.kind === "label" || n.kind === "jump" || n.kind === "load" || n.kind === "display" || n.kind === "file" || n.kind === "print" || n.kind === "write" || n.kind === "gfx" || n.kind === "operator" || n.kind === "if" || n.kind === "jumpif"
+            big: n1.kind === "value" || n1.kind === "read",
+            square: n1.kind === "store" || n1.kind === "xy",
+            wide: n1.kind === "label" || n1.kind === "jump" || n1.kind === "load" || n1.kind === "display" || n1.kind === "file" || n1.kind === "print" || n1.kind === "write" || n1.kind === "gfx" || n1.kind === "operator" || n1.kind === "if" || n1.kind === "jumpif"
         };
         if (kinds.big) {
-            grow(n.x - r, n.y - r);
-            grow(n.x + r + 8, n.y + r);
-        } else if (n.kind === "in") {
-            grow(n.x - 22, n.y - 22);
-            grow(n.x + 30, n.y + 22);
+            grow(n1.x - r, n1.y - r);
+            grow(n1.x + r + 8, n1.y + r);
+        } else if (n1.kind === "in") {
+            grow(n1.x - 22, n1.y - 22);
+            grow(n1.x + 30, n1.y + 22);
         } else if (kinds.square) {
-            grow(n.x - 34, n.y - 34);
-            grow(n.x + 34, n.y + 34);
-        } else if (n.kind === "file") {
-            grow(n.x - 42, n.y - 40);
-            grow(n.x + 42, n.y + 40);
-        } else if (n.kind === "label") {
-            grow(n.x - 44, n.y - 30);
-            grow(n.x + 42, n.y + 16);
-        } else if (n.kind === "jump") {
-            grow(n.x - 40, n.y - 26);
-            grow(n.x + 40, n.y + 18);
-        } else if (n.kind === "gfx") {
-            grow(n.x - 36, n.y - 36);
-            grow(n.x + 36, n.y + 36);
+            grow(n1.x - 34, n1.y - 34);
+            grow(n1.x + 34, n1.y + 34);
+        } else if (n1.kind === "file") {
+            grow(n1.x - 42, n1.y - 40);
+            grow(n1.x + 42, n1.y + 40);
+        } else if (n1.kind === "label") {
+            grow(n1.x - 44, n1.y - 30);
+            grow(n1.x + 42, n1.y + 16);
+        } else if (n1.kind === "jump") {
+            grow(n1.x - 40, n1.y - 26);
+            grow(n1.x + 40, n1.y + 18);
+        } else if (n1.kind === "gfx") {
+            grow(n1.x - 36, n1.y - 36);
+            grow(n1.x + 36, n1.y + 36);
+        } else if (n1.kind === "gate") {
+            grow(n1.x - 32, n1.y - 32);
+            grow(n1.x + 32, n1.y + 32);
+        } else if (n1.kind === "dff" || n1.kind === "reg") {
+            grow(n1.x - 48, n1.y - 34);
+            grow(n1.x + 48, n1.y + 34);
+        } else if (n1.kind === "mux" || n1.kind === "demux") {
+            grow(n1.x - 40, n1.y - 36);
+            grow(n1.x + 40, n1.y + 36);
+        } else if (n1.kind === "split") {
+            const bw = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$isa$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["isBusWidth"])(n1.width) ? n1.width : 1;
+            const half = Math.max(48, bw * 12 + 12) / 2;
+            grow(n1.x - 38, n1.y - half - 6);
+            grow(n1.x + 38, n1.y + half + 6);
+        } else if (n1.kind === "join") {
+            grow(n1.x - 38, n1.y - 34);
+            grow(n1.x + 42, n1.y + 34);
+        } else if (n1.kind === "slice" || n1.kind === "pin") {
+            grow(n1.x - 36, n1.y - 26);
+            grow(n1.x + 36, n1.y + 26);
+        } else if (n1.kind === "comp") {
+            grow(n1.x - 58, n1.y - 70);
+            grow(n1.x + 58, n1.y + 70);
         } else {
-            grow(n.x - 46, n.y - 40);
-            grow(n.x + 46, n.y + 40);
+            grow(n1.x - 46, n1.y - 40);
+            grow(n1.x + 46, n1.y + 40);
         }
         // compute nodes may grow a produced bubble to the right
-        if (n.kind === "operator" || n.kind === "if") {
-            const h = n.kind === "operator" ? 28 : 32;
-            if (produced?.[n.id]) grow(n.x + h + 18 + (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["dia"])(produced[n.id]) / 2 + 4, n.y);
+        if (n1.kind === "operator" || n1.kind === "if" || n1.kind === "gate" || n1.kind === "mux" || n1.kind === "join") {
+            const h = n1.kind === "operator" ? 28 : n1.kind === "gate" ? 24 : n1.kind === "join" ? 36 : n1.kind === "mux" ? 46 : 32;
+            if (produced?.[n1.id]) grow(n1.x + h + 18 + (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["dia"])(produced[n1.id]) / 2 + 4, n1.y);
         }
     }
     if (!nodes.length) return "0 0 400 200";
     return `${Math.round(minX - 30)} ${Math.round(minY - 34)} ${Math.round(maxX - minX + 148)} ${Math.round(maxY - minY + 62)}`;
 }
-function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, displays, xyPos, hotPorts, portLabels, regions, entryLabel, maxWidth, className }) {
-    const nodeById = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useMemo"])(()=>new Map(nodes.map((n)=>[
-                n.id,
-                n
+function NodeCanvas({ uid, nodes, conns, defs, activeNodes, activeConns, produced, displays, xyPos, hotPorts, portLabels, regions, entryLabel, maxWidth, className }) {
+    const nodeById = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useMemo"])(()=>new Map(nodes.map((n1)=>[
+                n1.id,
+                n1
             ])), [
         nodes
     ]);
@@ -295,14 +453,14 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
     const gid = `pd-grid-${uid}`;
     const mk = `pd-arr-${uid}`;
     const mka = `pd-arr-a-${uid}`;
-    const isHot = (n, p)=>hotPorts?.has(`${n.id}:${p}`) ?? false;
-    const portCircle = (n, p, color, key)=>{
+    const isHot = (n1, p)=>hotPorts?.has(`${n1.id}:${p}`) ?? false;
+    const portCircle = (n1, p, color, key)=>{
         // portOf returns absolute coords; this circle renders inside the node's
         // translated group, so subtract the node origin (mirrors Machine.tsx)
-        const pos = portOf(n, p, eff(n, produced));
-        const lx = pos.x - n.x;
-        const ly = pos.y - n.y;
-        const hot = p !== "out" && isHot(n, p);
+        const pos = portOf(n1, p, eff(n1, produced), defs);
+        const lx = pos.x - n1.x;
+        const ly = pos.y - n1.y;
+        const hot = p !== "out" && isHot(n1, p);
         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -314,7 +472,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                     strokeWidth: 1.5
                 }, void 0, false, {
                     fileName: "[project]/src/components/docs/canvas.tsx",
-                    lineNumber: 203,
+                    lineNumber: 282,
                     columnNumber: 9
                 }, this),
                 portLabels && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -327,21 +485,21 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                     children: p === "out" ? "out" : p
                 }, void 0, false, {
                     fileName: "[project]/src/components/docs/canvas.tsx",
-                    lineNumber: 205,
+                    lineNumber: 284,
                     columnNumber: 11
                 }, this)
             ]
         }, key ?? p, true, {
             fileName: "[project]/src/components/docs/canvas.tsx",
-            lineNumber: 202,
+            lineNumber: 281,
             columnNumber: 7
         }, this);
     };
-    const renderNode = (n)=>{
-        const v = eff(n, produced);
-        const pv = produced?.[n.id];
-        const stroke = strokeOf(n);
-        const act = activeNodes?.has(n.id) ?? false;
+    const renderNode = (n1)=>{
+        const v = eff(n1, produced);
+        const pv = produced?.[n1.id];
+        const stroke = strokeOf(n1);
+        const act = activeNodes?.has(n1.id) ?? false;
         const halo = act ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
             r: 40,
             fill: "none",
@@ -351,14 +509,14 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
             className: "pd-halo"
         }, void 0, false, {
             fileName: "[project]/src/components/docs/canvas.tsx",
-            lineNumber: 220,
+            lineNumber: 299,
             columnNumber: 24
         }, this) : null;
         const body = (()=>{
-            switch(n.kind){
+            switch(n1.kind){
                 case "value":
                     {
-                        const r = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["dia"])(v ?? n.value) / 2;
+                        const r = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["dia"])(v ?? n1.value) / 2;
                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                             children: [
                                 halo,
@@ -370,7 +528,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     opacity: "0.95"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 229,
+                                    lineNumber: 308,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -378,19 +536,19 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     dy: "0.35em",
                                     style: LABEL,
                                     fill: DARK,
-                                    children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["fmt"])(v ?? n.value)
+                                    children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["fmt"])(v ?? n1.value)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 230,
+                                    lineNumber: 309,
                                     columnNumber: 15
                                 }, this),
-                                portCircle(n, "out", stroke)
+                                portCircle(n1, "out", stroke)
                             ]
                         }, void 0, true);
                     }
                 case "read":
                     {
-                        const cv = v ?? n.value;
+                        const cv = v ?? n1.value;
                         const r = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["dia"])(cv) / 2;
                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                             children: [
@@ -403,7 +561,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     opacity: "0.95"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 241,
+                                    lineNumber: 320,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -411,10 +569,10 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     dy: "-0.1em",
                                     style: LABEL_SM,
                                     fill: DARK,
-                                    children: n.name ?? "_"
+                                    children: n1.name ?? "_"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 242,
+                                    lineNumber: 321,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -425,10 +583,10 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["fmt"])(cv)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 243,
+                                    lineNumber: 322,
                                     columnNumber: 15
                                 }, this),
-                                portCircle(n, "out", stroke)
+                                portCircle(n1, "out", stroke)
                             ]
                         }, void 0, true);
                     }
@@ -446,7 +604,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     opacity: hot ? 0.95 : 0.6
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 253,
+                                    lineNumber: 332,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -454,10 +612,10 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     dy: "-0.1em",
                                     style: LABEL_SM,
                                     fill: hot ? DARK : stroke,
-                                    children: (n.name ?? "?").slice(0, 10)
+                                    children: (n1.name ?? "?").slice(0, 10)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 254,
+                                    lineNumber: 333,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -468,10 +626,10 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: hot ? "1" : "0"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 255,
+                                    lineNumber: 334,
                                     columnNumber: 15
                                 }, this),
-                                portCircle(n, "out", stroke)
+                                portCircle(n1, "out", stroke)
                             ]
                         }, void 0, true);
                     }
@@ -491,7 +649,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     strokeWidth: "1.25"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 264,
+                                    lineNumber: 343,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -501,14 +659,14 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     fill: stroke,
                                     children: [
                                         "⚑ ",
-                                        n.name ?? "?"
+                                        n1.name ?? "?"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 265,
+                                    lineNumber: 344,
                                     columnNumber: 15
                                 }, this),
-                                entryLabel === n.name && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
+                                entryLabel === n1.name && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
                                     textAnchor: "middle",
                                     y: -22,
                                     style: LABEL_SM,
@@ -516,10 +674,10 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: "entry"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 267,
+                                    lineNumber: 346,
                                     columnNumber: 17
                                 }, this),
-                                portCircle(n, "out", stroke)
+                                portCircle(n1, "out", stroke)
                             ]
                         }, void 0, true);
                     }
@@ -539,7 +697,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     strokeWidth: "1.25"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 277,
+                                    lineNumber: 356,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -550,7 +708,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: "JUMP"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 278,
+                                    lineNumber: 357,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -561,11 +719,11 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: "↪"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 279,
+                                    lineNumber: 358,
                                     columnNumber: 15
                                 }, this),
-                                portCircle(n, "in", stroke),
-                                portCircle(n, "A", stroke)
+                                portCircle(n1, "in", stroke),
+                                portCircle(n1, "A", stroke)
                             ]
                         }, void 0, true);
                     }
@@ -581,7 +739,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     strokeWidth: "1.25"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 289,
+                                    lineNumber: 368,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -592,12 +750,12 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: "JIF"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 290,
+                                    lineNumber: 369,
                                     columnNumber: 15
                                 }, this),
-                                portCircle(n, "in", stroke),
-                                portCircle(n, "A", stroke),
-                                portCircle(n, "B", stroke)
+                                portCircle(n1, "in", stroke),
+                                portCircle(n1, "A", stroke),
+                                portCircle(n1, "B", stroke)
                             ]
                         }, void 0, true);
                     }
@@ -613,7 +771,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     strokeWidth: "1.25"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 301,
+                                    lineNumber: 380,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -624,7 +782,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: "IF"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 302,
+                                    lineNumber: 381,
                                     columnNumber: 15
                                 }, this),
                                 pv && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
@@ -637,7 +795,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                             stroke: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"][pv.valueType]
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/canvas.tsx",
-                                            lineNumber: 305,
+                                            lineNumber: 384,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -648,19 +806,19 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                             children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["fmt"])(pv)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/canvas.tsx",
-                                            lineNumber: 306,
+                                            lineNumber: 385,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 304,
+                                    lineNumber: 383,
                                     columnNumber: 17
                                 }, this),
-                                portCircle(n, "in", stroke),
-                                portCircle(n, "A", stroke),
-                                portCircle(n, "B", stroke),
-                                portCircle(n, "out", stroke)
+                                portCircle(n1, "in", stroke),
+                                portCircle(n1, "A", stroke),
+                                portCircle(n1, "B", stroke),
+                                portCircle(n1, "out", stroke)
                             ]
                         }, void 0, true);
                     }
@@ -668,9 +826,9 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                     {
                         const h = 28;
                         let pts = "";
-                        if (n.op === "add" || n.op === "sub") pts = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["poly"])(4, h);
-                        else if (n.op === "multiply") pts = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["poly"])(5, h);
-                        else if (n.op === "divide") pts = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["star"])(5, h * 1.15, h * 0.5);
+                        if (n1.op === "add" || n1.op === "sub") pts = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["poly"])(4, h);
+                        else if (n1.op === "multiply") pts = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["poly"])(5, h);
+                        else if (n1.op === "divide") pts = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["star"])(5, h * 1.15, h * 0.5);
                         else pts = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["poly"])(3, h * 1.15);
                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                             children: [
@@ -682,7 +840,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     strokeWidth: "1.25"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 326,
+                                    lineNumber: 405,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -690,10 +848,10 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     dy: "0.35em",
                                     style: LABEL,
                                     fill: stroke,
-                                    children: opLabel(n.op)
+                                    children: opLabel(n1.op)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 327,
+                                    lineNumber: 406,
                                     columnNumber: 15
                                 }, this),
                                 pv && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
@@ -706,7 +864,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                             stroke: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"][pv.valueType]
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/canvas.tsx",
-                                            lineNumber: 330,
+                                            lineNumber: 409,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -717,18 +875,18 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                             children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["fmt"])(pv)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/canvas.tsx",
-                                            lineNumber: 331,
+                                            lineNumber: 410,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 329,
+                                    lineNumber: 408,
                                     columnNumber: 17
                                 }, this),
-                                portCircle(n, "A", stroke),
-                                portCircle(n, "B", stroke),
-                                portCircle(n, "out", stroke)
+                                portCircle(n1, "A", stroke),
+                                portCircle(n1, "B", stroke),
+                                portCircle(n1, "out", stroke)
                             ]
                         }, void 0, true);
                     }
@@ -745,7 +903,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     strokeWidth: "1.25"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 345,
+                                    lineNumber: 424,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -753,13 +911,13 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     dy: "0.35em",
                                     style: LABEL_SM,
                                     fill: stroke,
-                                    children: (n.op ?? "").toUpperCase()
+                                    children: (n1.op ?? "").toUpperCase()
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 346,
+                                    lineNumber: 425,
                                     columnNumber: 15
                                 }, this),
-                                (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$isa$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["inputsOf"])(n).map((pp)=>portCircle(n, pp.port, stroke, pp.port))
+                                (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$isa$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["inputsOf"])(n1).map((pp)=>portCircle(n1, pp.port, stroke, pp.port))
                             ]
                         }, void 0, true);
                     }
@@ -775,7 +933,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     strokeWidth: "1.25"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 355,
+                                    lineNumber: 434,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -786,7 +944,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: "WRITE"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 356,
+                                    lineNumber: 435,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -794,13 +952,13 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     dy: "1em",
                                     style: LABEL,
                                     fill: stroke,
-                                    children: n.name ?? "_"
+                                    children: n1.name ?? "_"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 357,
+                                    lineNumber: 436,
                                     columnNumber: 15
                                 }, this),
-                                portCircle(n, "in", stroke)
+                                portCircle(n1, "in", stroke)
                             ]
                         }, void 0, true);
                     }
@@ -820,7 +978,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     strokeWidth: "1"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 366,
+                                    lineNumber: 445,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -831,7 +989,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: "LOAD"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 367,
+                                    lineNumber: 446,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -842,11 +1000,11 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: pv ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["fmt"])(pv) : "@?"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 368,
+                                    lineNumber: 447,
                                     columnNumber: 15
                                 }, this),
-                                portCircle(n, "A", stroke),
-                                portCircle(n, "out", stroke)
+                                portCircle(n1, "A", stroke),
+                                portCircle(n1, "out", stroke)
                             ]
                         }, void 0, true);
                     }
@@ -866,7 +1024,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     strokeWidth: "1.25"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 378,
+                                    lineNumber: 457,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -877,7 +1035,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: "STORE"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 379,
+                                    lineNumber: 458,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -888,17 +1046,17 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: "A▼B"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 380,
+                                    lineNumber: 459,
                                     columnNumber: 15
                                 }, this),
-                                portCircle(n, "A", stroke),
-                                portCircle(n, "B", stroke)
+                                portCircle(n1, "A", stroke),
+                                portCircle(n1, "B", stroke)
                             ]
                         }, void 0, true);
                     }
                 case "file":
                     {
-                        const two = n.op === "write" || n.op === "rename";
+                        const two = n1.op === "write" || n1.op === "rename";
                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                             children: [
                                 halo,
@@ -913,7 +1071,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     strokeWidth: "1"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 391,
+                                    lineNumber: 470,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -921,10 +1079,10 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     dy: "-1.2em",
                                     style: LABEL_SM,
                                     fill: stroke,
-                                    children: `F${(n.op ?? "").toUpperCase()}`
+                                    children: `F${(n1.op ?? "").toUpperCase()}`
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 392,
+                                    lineNumber: 471,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -935,18 +1093,18 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: pv ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["fmt"])(pv) : "…"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 393,
+                                    lineNumber: 472,
                                     columnNumber: 15
                                 }, this),
-                                portCircle(n, "A", stroke),
-                                two && portCircle(n, "B", stroke),
-                                portCircle(n, "out", stroke)
+                                portCircle(n1, "A", stroke),
+                                two && portCircle(n1, "B", stroke),
+                                portCircle(n1, "out", stroke)
                             ]
                         }, void 0, true);
                     }
                 case "display":
                     {
-                        const cv = displays?.[n.name ?? "_"];
+                        const cv = displays?.[n1.name ?? "_"];
                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                             children: [
                                 halo,
@@ -961,7 +1119,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     strokeWidth: "1"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 405,
+                                    lineNumber: 484,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -972,7 +1130,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: "DISP"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 406,
+                                    lineNumber: 485,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -983,10 +1141,10 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: cv !== undefined ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["fmt"])(cv) : "-"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 407,
+                                    lineNumber: 486,
                                     columnNumber: 15
                                 }, this),
-                                portCircle(n, "in", stroke)
+                                portCircle(n1, "in", stroke)
                             ]
                         }, void 0, true);
                     }
@@ -1006,7 +1164,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     strokeWidth: "1.25"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 416,
+                                    lineNumber: 495,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -1017,7 +1175,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: "XY"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 417,
+                                    lineNumber: 496,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -1028,11 +1186,11 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: xyPos ? `${Math.round(xyPos.x)},${Math.round(xyPos.y)}` : ""
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 418,
+                                    lineNumber: 497,
                                     columnNumber: 15
                                 }, this),
-                                portCircle(n, "A", stroke),
-                                portCircle(n, "B", stroke)
+                                portCircle(n1, "A", stroke),
+                                portCircle(n1, "B", stroke)
                             ]
                         }, void 0, true);
                     }
@@ -1049,7 +1207,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     strokeWidth: "1.25"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 431,
+                                    lineNumber: 510,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -1060,7 +1218,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: "PRINT"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 432,
+                                    lineNumber: 511,
                                     columnNumber: 15
                                 }, this),
                                 pv && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -1071,10 +1229,10 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                                     children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["fmt"])(pv)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/canvas.tsx",
-                                    lineNumber: 433,
+                                    lineNumber: 512,
                                     columnNumber: 22
                                 }, this),
-                                portCircle(n, "in", stroke)
+                                portCircle(n1, "in", stroke)
                             ]
                         }, void 0, true);
                     }
@@ -1083,11 +1241,11 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
             }
         })();
         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
-            transform: `translate(${n.x},${n.y})`,
+            transform: `translate(${n1.x},${n1.y})`,
             children: body
-        }, n.id, false, {
+        }, n1.id, false, {
             fileName: "[project]/src/components/docs/canvas.tsx",
-            lineNumber: 444,
+            lineNumber: 523,
             columnNumber: 7
         }, this);
     };
@@ -1113,12 +1271,12 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                             fill: GRID
                         }, void 0, false, {
                             fileName: "[project]/src/components/docs/canvas.tsx",
-                            lineNumber: 454,
+                            lineNumber: 533,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/canvas.tsx",
-                        lineNumber: 453,
+                        lineNumber: 532,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("marker", {
@@ -1133,12 +1291,12 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                             fill: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].conn
                         }, void 0, false, {
                             fileName: "[project]/src/components/docs/canvas.tsx",
-                            lineNumber: 457,
+                            lineNumber: 536,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/canvas.tsx",
-                        lineNumber: 456,
+                        lineNumber: 535,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("marker", {
@@ -1153,18 +1311,18 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                             fill: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COLOR"].connActive
                         }, void 0, false, {
                             fileName: "[project]/src/components/docs/canvas.tsx",
-                            lineNumber: 460,
+                            lineNumber: 539,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/canvas.tsx",
-                        lineNumber: 459,
+                        lineNumber: 538,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/docs/canvas.tsx",
-                lineNumber: 452,
+                lineNumber: 531,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -1173,7 +1331,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                 fill: `url(#${gid})`
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/canvas.tsx",
-                lineNumber: 463,
+                lineNumber: 542,
                 columnNumber: 7
             }, this),
             regions?.map((r, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
@@ -1191,7 +1349,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                             strokeDasharray: "5 4"
                         }, void 0, false, {
                             fileName: "[project]/src/components/docs/canvas.tsx",
-                            lineNumber: 466,
+                            lineNumber: 545,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -1206,13 +1364,13 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/docs/canvas.tsx",
-                            lineNumber: 470,
+                            lineNumber: 549,
                             columnNumber: 11
                         }, this)
                     ]
                 }, i, true, {
                     fileName: "[project]/src/components/docs/canvas.tsx",
-                    lineNumber: 465,
+                    lineNumber: 544,
                     columnNumber: 9
                 }, this)),
             conns.map((c)=>{
@@ -1230,7 +1388,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
                     markerEnd: active ? `url(#${mka})` : `url(#${mk})`
                 }, c.id, false, {
                     fileName: "[project]/src/components/docs/canvas.tsx",
-                    lineNumber: 483,
+                    lineNumber: 562,
                     columnNumber: 11
                 }, this);
             }),
@@ -1238,7 +1396,7 @@ function NodeCanvas({ uid, nodes, conns, activeNodes, activeConns, produced, dis
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/docs/canvas.tsx",
-        lineNumber: 451,
+        lineNumber: 530,
         columnNumber: 5
     }, this);
 }

@@ -1,0 +1,10 @@
+1:"$Sreact.fragment"
+2:I[47257,["/POLIAC/_next/static/chunks/2f236954d6a65e12.js"],"ClientPageRoot"]
+3:I[52683,["/POLIAC/_next/static/chunks/0b2d7ebc79160723.js","/POLIAC/_next/static/chunks/a5ae5d063b49d5e2.js"],"default"]
+6:I[97367,["/POLIAC/_next/static/chunks/2f236954d6a65e12.js"],"OutletBoundary"]
+7:"$Sreact.suspense"
+:HL["/POLIAC/_next/static/chunks/a36cc4bb37031944.css","style"]
+0:{"buildId":"tHf8JjtZR5i2C35D_RSI9","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","link","0",{"rel":"stylesheet","href":"/POLIAC/_next/static/chunks/a36cc4bb37031944.css","precedence":"next"}],["$","script","script-0",{"src":"/POLIAC/_next/static/chunks/0b2d7ebc79160723.js","async":true}],["$","script","script-1",{"src":"/POLIAC/_next/static/chunks/a5ae5d063b49d5e2.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
+4:{}
+5:"$0:rsc:props:children:0:props:serverProvidedParams:params"
+8:null

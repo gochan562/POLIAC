@@ -706,6 +706,12 @@
   border-color: var(--mc-fg-dim);
 }
 
+.mc-edit-bits {
+  text-align: center;
+  width: 62px;
+  padding: 4px 6px;
+}
+
 .mc-edit-foot {
   justify-content: flex-end;
   padding: 8px 12px;
@@ -1008,6 +1014,62 @@
     gap: 5px;
     padding: 0 8px;
   }
+}
+
+.mc-chip-panel {
+  flex-direction: column;
+  width: min(1100px, 96vw);
+  height: min(760px, 92vh);
+  display: flex;
+}
+
+.mc-chip-hint {
+  color: var(--mc-fg-faint, #5b6b82);
+  margin-left: 12px;
+  font-size: 10px;
+}
+
+.mc-chip-name-input {
+  border: 1px solid var(--mc-line, #1a2433);
+  color: var(--mc-fg, #b6c2d4);
+  font: inherit;
+  letter-spacing: .1em;
+  background: none;
+  width: 160px;
+  margin-left: 8px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+.mc-chip-name-input:focus {
+  border-color: var(--mc-fg-dim, #7fa0c0);
+  outline: none;
+}
+
+.mc-chip-tools {
+  border-bottom: 1px solid var(--mc-line, #1a2433);
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  display: flex;
+}
+
+.mc-chip-select {
+  color: var(--mc-fg, #b6c2d4);
+  border: 1px solid var(--mc-line, #1a2433);
+  font: inherit;
+  background: #0d1626;
+  border-radius: 2px;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+.mc-chip-canvas {
+  cursor: crosshair;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: block;
 }
 
 /*# sourceMappingURL=src_shape-computer_machine_7039e251.css.map*/

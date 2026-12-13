@@ -5,8 +5,12 @@
 __turbopack_context__.s([
     "Anatomy",
     ()=>Anatomy,
+    "BusDiagram",
+    ()=>BusDiagram,
     "ChannelCards",
     ()=>ChannelCards,
+    "ChipDiagram",
+    ()=>ChipDiagram,
     "CycleDemo",
     ()=>CycleDemo,
     "EditorMap",
@@ -71,7 +75,7 @@ function Fig({ children, bar, caption }) {
                 children: bar
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 23,
+                lineNumber: 24,
                 columnNumber: 15
             }, this),
             caption && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -79,13 +83,13 @@ function Fig({ children, bar, caption }) {
                 children: caption
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 24,
+                lineNumber: 25,
                 columnNumber: 19
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 21,
+        lineNumber: 22,
         columnNumber: 5
     }, this);
 }
@@ -107,14 +111,14 @@ function TabsMap() {
                                 children: "⌘"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 36,
+                                lineNumber: 37,
                                 columnNumber: 11
                             }, this),
                             " PROGRAM TAB"
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 35,
+                        lineNumber: 36,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -128,14 +132,14 @@ function TabsMap() {
                                 children: "made"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 40,
+                                lineNumber: 41,
                                 columnNumber: 38
                             }, this),
                             "."
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 38,
+                        lineNumber: 39,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -164,12 +168,12 @@ function TabsMap() {
                                         children: gp
                                     }, gp, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 45,
+                                        lineNumber: 46,
                                         columnNumber: 15
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 43,
+                                lineNumber: 44,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$canvas$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["NodeCanvas"], {
@@ -178,19 +182,19 @@ function TabsMap() {
                                 conns: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$programs$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["onePlusOne"])().conns
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 48,
+                                lineNumber: 49,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 42,
+                        lineNumber: 43,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 34,
+                lineNumber: 35,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -206,14 +210,14 @@ function TabsMap() {
                                 children: "▣"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 53,
+                                lineNumber: 54,
                                 columnNumber: 11
                             }, this),
                             " COMPUTER TAB"
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 52,
+                        lineNumber: 53,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -227,7 +231,7 @@ function TabsMap() {
                                 children: "run"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 57,
+                                lineNumber: 58,
                                 columnNumber: 54
                             }, this),
                             " and",
@@ -235,14 +239,14 @@ function TabsMap() {
                                 children: " receive input"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 58,
+                                lineNumber: 59,
                                 columnNumber: 11
                             }, this),
                             "."
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 55,
+                        lineNumber: 56,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -267,7 +271,7 @@ function TabsMap() {
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 62,
+                                        lineNumber: 63,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -281,7 +285,7 @@ function TabsMap() {
                                                 children: "STAGE"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 64,
+                                                lineNumber: 65,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -292,7 +296,7 @@ function TabsMap() {
                                                         children: "x"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                                        lineNumber: 65,
+                                                        lineNumber: 66,
                                                         columnNumber: 45
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -300,13 +304,13 @@ function TabsMap() {
                                                         children: "2"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                                        lineNumber: 65,
+                                                        lineNumber: 66,
                                                         columnNumber: 82
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 65,
+                                                lineNumber: 66,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -314,7 +318,7 @@ function TabsMap() {
                                                 children: "KEYS"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 66,
+                                                lineNumber: 67,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -325,7 +329,7 @@ function TabsMap() {
                                                         children: "RIGHT"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                                        lineNumber: 67,
+                                                        lineNumber: 68,
                                                         columnNumber: 45
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -336,13 +340,13 @@ function TabsMap() {
                                                         children: "held"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                                        lineNumber: 67,
+                                                        lineNumber: 68,
                                                         columnNumber: 86
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 67,
+                                                lineNumber: 68,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -350,7 +354,7 @@ function TabsMap() {
                                                 children: "CLOCK"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 68,
+                                                lineNumber: 69,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -361,7 +365,7 @@ function TabsMap() {
                                                         children: "TICKS"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                                        lineNumber: 69,
+                                                        lineNumber: 70,
                                                         columnNumber: 45
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -369,25 +373,25 @@ function TabsMap() {
                                                         children: "17"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                                        lineNumber: 69,
+                                                        lineNumber: 70,
                                                         columnNumber: 86
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 69,
+                                                lineNumber: 70,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 63,
+                                        lineNumber: 64,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 61,
+                                lineNumber: 62,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -401,7 +405,7 @@ function TabsMap() {
                                         children: "OUT"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 73,
+                                        lineNumber: 74,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -409,31 +413,31 @@ function TabsMap() {
                                         children: "2"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 74,
+                                        lineNumber: 75,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 72,
+                                lineNumber: 73,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 60,
+                        lineNumber: 61,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 51,
+                lineNumber: 52,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 33,
+        lineNumber: 34,
         columnNumber: 5
     }, this);
 }
@@ -459,7 +463,7 @@ function TickStepper() {
             children: PHASES[phase]
         }, void 0, false, {
             fileName: "[project]/src/components/docs/visuals.tsx",
-            lineNumber: 93,
+            lineNumber: 94,
             columnNumber: 12
         }, void 0),
         caption: "One tick of the counter program, replayed forever. The write commits after the wave, so the next tick reads the new value.",
@@ -480,17 +484,17 @@ function TickStepper() {
                 } : undefined
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 97,
+                lineNumber: 98,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/components/docs/visuals.tsx",
-            lineNumber: 96,
+            lineNumber: 97,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 92,
+        lineNumber: 93,
         columnNumber: 5
     }, this);
 }
@@ -528,7 +532,7 @@ function Anatomy() {
                         children: "A NODE, ANNOTATED"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 120,
+                        lineNumber: 121,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$canvas$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["NodeCanvas"], {
@@ -540,7 +544,7 @@ function Anatomy() {
                         portLabels: true
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 121,
+                        lineNumber: 122,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -548,13 +552,13 @@ function Anatomy() {
                         children: "value 3: circle, green (int), size follows magnitude, one output port"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 127,
+                        lineNumber: 128,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 119,
+                lineNumber: 120,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -567,7 +571,7 @@ function Anatomy() {
                                 children: "1"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 131,
+                                lineNumber: 132,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -578,19 +582,19 @@ function Anatomy() {
                                         children: "a kind"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 133,
+                                        lineNumber: 134,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "pd-step-d",
                                         children: [
-                                            "What it is. One of 16: ",
+                                            "What it is. One of 26: ",
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 className: "pd-code",
                                                 children: "value"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 134,
+                                                lineNumber: 135,
                                                 columnNumber: 63
                                             }, this),
                                             ", ",
@@ -599,7 +603,7 @@ function Anatomy() {
                                                 children: "operator"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 134,
+                                                lineNumber: 135,
                                                 columnNumber: 103
                                             }, this),
                                             ", ",
@@ -608,7 +612,7 @@ function Anatomy() {
                                                 children: "write"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 134,
+                                                lineNumber: 135,
                                                 columnNumber: 146
                                             }, this),
                                             ", ",
@@ -617,26 +621,26 @@ function Anatomy() {
                                                 children: "jump"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 134,
+                                                lineNumber: 135,
                                                 columnNumber: 186
                                             }, this),
                                             "…"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 134,
+                                        lineNumber: 135,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 132,
+                                lineNumber: 133,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 130,
+                        lineNumber: 131,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -647,7 +651,7 @@ function Anatomy() {
                                 children: "2"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 138,
+                                lineNumber: 139,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -658,7 +662,7 @@ function Anatomy() {
                                         children: "an optional configuration"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 140,
+                                        lineNumber: 141,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -666,19 +670,19 @@ function Anatomy() {
                                         children: "A constant, an operator, a command or a name. Edited by double-clicking the node."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 141,
+                                        lineNumber: 142,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 139,
+                                lineNumber: 140,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 137,
+                        lineNumber: 138,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -689,7 +693,7 @@ function Anatomy() {
                                 children: "3"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 145,
+                                lineNumber: 146,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -700,7 +704,7 @@ function Anatomy() {
                                         children: "a position"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 147,
+                                        lineNumber: 148,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -708,19 +712,19 @@ function Anatomy() {
                                         children: "Drag the body to move it. Layout is yours, and it is saved."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 148,
+                                        lineNumber: 149,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 146,
+                                lineNumber: 147,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 144,
+                        lineNumber: 145,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -731,7 +735,7 @@ function Anatomy() {
                                 children: "4"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 152,
+                                lineNumber: 153,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -742,7 +746,7 @@ function Anatomy() {
                                         children: "input ports and one output"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 154,
+                                        lineNumber: 155,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -754,7 +758,7 @@ function Anatomy() {
                                                 children: "A"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 155,
+                                                lineNumber: 156,
                                                 columnNumber: 69
                                             }, this),
                                             " ",
@@ -763,7 +767,7 @@ function Anatomy() {
                                                 children: "B"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 155,
+                                                lineNumber: 156,
                                                 columnNumber: 104
                                             }, this),
                                             " ",
@@ -772,7 +776,7 @@ function Anatomy() {
                                                 children: "C"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 155,
+                                                lineNumber: 156,
                                                 columnNumber: 139
                                             }, this),
                                             " ",
@@ -781,38 +785,38 @@ function Anatomy() {
                                                 children: "in"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 155,
+                                                lineNumber: 156,
                                                 columnNumber: 174
                                             }, this),
                                             ", plus the single output on the right edge."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 155,
+                                        lineNumber: 156,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 153,
+                                lineNumber: 154,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 151,
+                        lineNumber: 152,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 129,
+                lineNumber: 130,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 118,
+        lineNumber: 119,
         columnNumber: 5
     }, this);
 }
@@ -832,7 +836,7 @@ function BlockedWire({ variant }) {
                 strokeWidth: "1.2"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 169,
+                lineNumber: 170,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -842,7 +846,7 @@ function BlockedWire({ variant }) {
                 strokeWidth: "1.5"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 170,
+                lineNumber: 171,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -852,7 +856,7 @@ function BlockedWire({ variant }) {
                 fill: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLOR"].int
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 171,
+                lineNumber: 172,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -864,7 +868,7 @@ function BlockedWire({ variant }) {
                 children: "1"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 172,
+                lineNumber: 173,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -874,7 +878,7 @@ function BlockedWire({ variant }) {
                 fill: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLOR"].int
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 173,
+                lineNumber: 174,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -886,7 +890,7 @@ function BlockedWire({ variant }) {
                 children: "2"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 174,
+                lineNumber: 175,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("polygon", {
@@ -899,7 +903,7 @@ function BlockedWire({ variant }) {
                 strokeWidth: "1.2"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 175,
+                lineNumber: 176,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -912,7 +916,7 @@ function BlockedWire({ variant }) {
                 children: "+"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 177,
+                lineNumber: 178,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -924,7 +928,7 @@ function BlockedWire({ variant }) {
                 strokeWidth: "1.5"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 178,
+                lineNumber: 179,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -935,7 +939,7 @@ function BlockedWire({ variant }) {
                 children: "A"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 179,
+                lineNumber: 180,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -947,13 +951,13 @@ function BlockedWire({ variant }) {
                 children: "the new wire replaced the old one"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 180,
+                lineNumber: 181,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 168,
+        lineNumber: 169,
         columnNumber: 5
     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
         viewBox: "0 0 260 150",
@@ -967,7 +971,7 @@ function BlockedWire({ variant }) {
                 strokeDasharray: "4 3"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 184,
+                lineNumber: 185,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -978,7 +982,7 @@ function BlockedWire({ variant }) {
                 children: "a wire tries to enter"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 185,
+                lineNumber: 186,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -988,7 +992,7 @@ function BlockedWire({ variant }) {
                 fill: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$shape$2d$computer$2f$evaluator$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["COLOR"].int
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 186,
+                lineNumber: 187,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -1000,7 +1004,7 @@ function BlockedWire({ variant }) {
                 children: "7"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 187,
+                lineNumber: 188,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -1012,7 +1016,7 @@ function BlockedWire({ variant }) {
                 children: "sources only send, never receive"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 188,
+                lineNumber: 189,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -1024,13 +1028,13 @@ function BlockedWire({ variant }) {
                 children: "✕"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 189,
+                lineNumber: 190,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 183,
+        lineNumber: 184,
         columnNumber: 5
     }, this);
 }
@@ -1048,14 +1052,14 @@ function WireRules() {
                         children: "ONE WIRE PER INPUT PORT"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 199,
+                        lineNumber: 200,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(BlockedWire, {
                         variant: "replace"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 200,
+                        lineNumber: 201,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1066,20 +1070,20 @@ function WireRules() {
                                 children: "replaces"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 201,
+                                lineNumber: 202,
                                 columnNumber: 89
                             }, this),
                             " the old wire."
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 201,
+                        lineNumber: 202,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 198,
+                lineNumber: 199,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1090,14 +1094,14 @@ function WireRules() {
                         children: "SOURCES TAKE NO WIRES"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 204,
+                        lineNumber: 205,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(BlockedWire, {
                         variant: "source"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 205,
+                        lineNumber: 206,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1108,7 +1112,7 @@ function WireRules() {
                                 children: "value"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 206,
+                                lineNumber: 207,
                                 columnNumber: 36
                             }, this),
                             ", ",
@@ -1117,7 +1121,7 @@ function WireRules() {
                                 children: "read"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 206,
+                                lineNumber: 207,
                                 columnNumber: 76
                             }, this),
                             ", ",
@@ -1126,7 +1130,7 @@ function WireRules() {
                                 children: "in"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 206,
+                                lineNumber: 207,
                                 columnNumber: 115
                             }, this),
                             " and ",
@@ -1135,26 +1139,26 @@ function WireRules() {
                                 children: "label"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 206,
+                                lineNumber: 207,
                                 columnNumber: 155
                             }, this),
                             " are origins: they only send."
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 206,
+                        lineNumber: 207,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 203,
+                lineNumber: 204,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 197,
+        lineNumber: 198,
         columnNumber: 5
     }, this);
 }
@@ -1177,7 +1181,7 @@ function EditorMap() {
                             children: b
                         }, b, false, {
                             fileName: "[project]/src/components/docs/visuals.tsx",
-                            lineNumber: 219,
+                            lineNumber: 220,
                             columnNumber: 11
                         }, this)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1186,7 +1190,7 @@ function EditorMap() {
                         }
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 221,
+                        lineNumber: 222,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1194,7 +1198,7 @@ function EditorMap() {
                         children: "CLR"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 222,
+                        lineNumber: 223,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1202,7 +1206,7 @@ function EditorMap() {
                         children: "RESET"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 223,
+                        lineNumber: 224,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1210,7 +1214,7 @@ function EditorMap() {
                         children: "RUN"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 224,
+                        lineNumber: 225,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1218,7 +1222,7 @@ function EditorMap() {
                         children: "×1"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 225,
+                        lineNumber: 226,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1226,13 +1230,13 @@ function EditorMap() {
                         children: "LOOP"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 226,
+                        lineNumber: 227,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 217,
+                lineNumber: 218,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1246,7 +1250,7 @@ function EditorMap() {
                                 children: "INSTRUCTIONS"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 230,
+                                lineNumber: 231,
                                 columnNumber: 11
                             }, this),
                             [
@@ -1292,7 +1296,7 @@ function EditorMap() {
                                             children: g
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/visuals.tsx",
-                                            lineNumber: 233,
+                                            lineNumber: 234,
                                             columnNumber: 15
                                         }, this),
                                         rows.split(" ").map((r)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1303,19 +1307,19 @@ function EditorMap() {
                                                 ]
                                             }, r, true, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 235,
+                                                lineNumber: 236,
                                                 columnNumber: 17
                                             }, this))
                                     ]
                                 }, g, true, {
                                     fileName: "[project]/src/components/docs/visuals.tsx",
-                                    lineNumber: 232,
+                                    lineNumber: 233,
                                     columnNumber: 13
                                 }, this))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 229,
+                        lineNumber: 230,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1334,7 +1338,7 @@ function EditorMap() {
                                 children: "③ top bar: files + run controls"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 241,
+                                lineNumber: 242,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1345,10 +1349,10 @@ function EditorMap() {
                                     width: 108
                                 },
                                 className: "pd-ed-tag",
-                                children: "① palette: all 16 kinds, grouped"
+                                children: "① palette: all 26 kinds, grouped"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 242,
+                                lineNumber: 243,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1361,7 +1365,7 @@ function EditorMap() {
                                 children: "② canvas: place + wire"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 243,
+                                lineNumber: 244,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1375,24 +1379,24 @@ function EditorMap() {
                                     conns: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$programs$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["onePlusOne"])().conns
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/visuals.tsx",
-                                    lineNumber: 245,
+                                    lineNumber: 246,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 244,
+                                lineNumber: 245,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 240,
+                        lineNumber: 241,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 228,
+                lineNumber: 229,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1400,13 +1404,13 @@ function EditorMap() {
                 children: "④ OUTPUT strip prints values · ERROR strip reports the first fault of a tick · ⑤ legend (bottom left) shows the color code of every type and node kind"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 249,
+                lineNumber: 250,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 216,
+        lineNumber: 217,
         columnNumber: 5
     }, this);
 }
@@ -1493,7 +1497,7 @@ function TypePlay() {
                 children: c.label
             }, c.label, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 276,
+                lineNumber: 277,
                 columnNumber: 9
             }, void 0)),
         caption: "Circle size is data: it grows with the magnitude of the number (logarithmically). Strings and lists are a fixed size. Colors never lie: green int, blue number, orange string, purple list.",
@@ -1511,17 +1515,17 @@ function TypePlay() {
                 conns: []
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 285,
+                lineNumber: 286,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/components/docs/visuals.tsx",
-            lineNumber: 284,
+            lineNumber: 285,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 274,
+        lineNumber: 275,
         columnNumber: 5
     }, this);
 }
@@ -1542,7 +1546,7 @@ function NodeGallery() {
                         children: grp
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 299,
+                        lineNumber: 300,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1561,7 +1565,7 @@ function NodeGallery() {
                                                 children: e.name
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 304,
+                                                lineNumber: 305,
                                                 columnNumber: 19
                                             }, this),
                                             e.config && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1575,13 +1579,13 @@ function NodeGallery() {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 305,
+                                                lineNumber: 306,
                                                 columnNumber: 32
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 303,
+                                        lineNumber: 304,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1595,15 +1599,16 @@ function NodeGallery() {
                                                 e.node
                                             ],
                                             conns: [],
+                                            defs: e.defs,
                                             portLabels: true
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/docs/visuals.tsx",
-                                            lineNumber: 308,
+                                            lineNumber: 309,
                                             columnNumber: 19
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 307,
+                                        lineNumber: 308,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1618,13 +1623,13 @@ function NodeGallery() {
                                                 children: e.note
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                                lineNumber: 312,
+                                                lineNumber: 313,
                                                 columnNumber: 30
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 310,
+                                        lineNumber: 311,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1638,7 +1643,7 @@ function NodeGallery() {
                                                     children: "ports"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/docs/visuals.tsx",
-                                                    lineNumber: 315,
+                                                    lineNumber: 316,
                                                     columnNumber: 45
                                                 }, this),
                                                 " ",
@@ -1646,34 +1651,34 @@ function NodeGallery() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/docs/visuals.tsx",
-                                            lineNumber: 315,
+                                            lineNumber: 316,
                                             columnNumber: 19
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 314,
+                                        lineNumber: 315,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, e.name + (e.config ?? ""), true, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 302,
+                                lineNumber: 303,
                                 columnNumber: 15
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 300,
+                        lineNumber: 301,
                         columnNumber: 11
                     }, this)
                 ]
             }, grp, true, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 298,
+                lineNumber: 299,
                 columnNumber: 9
             }, this))
     }, void 0, false, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 296,
+        lineNumber: 297,
         columnNumber: 5
     }, this);
 }
@@ -1719,7 +1724,7 @@ function OpsRow() {
                                 strokeWidth: "1.2"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 342,
+                                lineNumber: 343,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
@@ -1731,13 +1736,13 @@ function OpsRow() {
                                 children: sym
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 343,
+                                lineNumber: 344,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 341,
+                        lineNumber: 342,
                         columnNumber: 13
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1750,19 +1755,19 @@ function OpsRow() {
                         children: op
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 345,
+                        lineNumber: 346,
                         columnNumber: 13
                     }, this)
                 ]
             }, op, true, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 340,
+                lineNumber: 341,
                 columnNumber: 11
             }, this);
         })
     }, void 0, false, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 336,
+        lineNumber: 337,
         columnNumber: 5
     }, this);
 }
@@ -1805,7 +1810,7 @@ function StateDoors() {
                                         children: "read x"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 361,
+                                        lineNumber: 362,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1813,13 +1818,13 @@ function StateDoors() {
                                         children: "static name in, value out"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 362,
+                                        lineNumber: 363,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 360,
+                                lineNumber: 361,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1837,7 +1842,7 @@ function StateDoors() {
                                         children: "load A"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 365,
+                                        lineNumber: 366,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1845,19 +1850,19 @@ function StateDoors() {
                                         children: "computed address in, value out"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 366,
+                                        lineNumber: 367,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 364,
+                                lineNumber: 365,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 359,
+                        lineNumber: 360,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1868,7 +1873,7 @@ function StateDoors() {
                         children: "→"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 369,
+                        lineNumber: 370,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1889,7 +1894,7 @@ function StateDoors() {
                                 children: "ONE STATE SPACE"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 376,
+                                lineNumber: 377,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1904,7 +1909,7 @@ function StateDoors() {
                                         children: '"x"'
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 378,
+                                        lineNumber: 379,
                                         columnNumber: 13
                                     }, this),
                                     " a string names a ",
@@ -1912,12 +1917,12 @@ function StateDoors() {
                                         children: "variable"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 378,
+                                        lineNumber: 379,
                                         columnNumber: 77
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 378,
+                                        lineNumber: 379,
                                         columnNumber: 102
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1925,7 +1930,7 @@ function StateDoors() {
                                         children: "3"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 379,
+                                        lineNumber: 380,
                                         columnNumber: 13
                                     }, this),
                                     " an int addresses ",
@@ -1933,12 +1938,12 @@ function StateDoors() {
                                         children: "memory cell 3"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 379,
+                                        lineNumber: 380,
                                         columnNumber: 65
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 379,
+                                        lineNumber: 380,
                                         columnNumber: 95
                                     }, this),
                                     "unwritten addresses read ",
@@ -1947,19 +1952,19 @@ function StateDoors() {
                                         children: "0"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 380,
+                                        lineNumber: 381,
                                         columnNumber: 38
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 377,
+                                lineNumber: 378,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 370,
+                        lineNumber: 371,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1970,7 +1975,7 @@ function StateDoors() {
                         children: "→"
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 383,
+                        lineNumber: 384,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1995,7 +2000,7 @@ function StateDoors() {
                                         children: "write x"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 386,
+                                        lineNumber: 387,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2003,13 +2008,13 @@ function StateDoors() {
                                         children: "value in, static name"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 387,
+                                        lineNumber: 388,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 385,
+                                lineNumber: 386,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2027,7 +2032,7 @@ function StateDoors() {
                                         children: "store A,B"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 390,
+                                        lineNumber: 391,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2035,25 +2040,25 @@ function StateDoors() {
                                         children: "value in, computed address"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 391,
+                                        lineNumber: 392,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 389,
+                                lineNumber: 390,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 384,
+                        lineNumber: 385,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 358,
+                lineNumber: 359,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2065,13 +2070,13 @@ function StateDoors() {
                 children: "Four nodes, four doors into the same room. read/write when you know the name at build time; load/store when the address is data."
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 395,
+                lineNumber: 396,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 357,
+        lineNumber: 358,
         columnNumber: 5
     }, this);
 }
@@ -2098,7 +2103,7 @@ function ChannelCards() {
                                 children: icons[d.dev]
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 411,
+                                lineNumber: 412,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2109,7 +2114,7 @@ function ChannelCards() {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 412,
+                                lineNumber: 413,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2120,13 +2125,13 @@ function ChannelCards() {
                                 children: d.dev === "KEYEV" ? "edge" : d.dev === "KEY" ? "level" : "readout"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 413,
+                                lineNumber: 414,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 410,
+                        lineNumber: 411,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2138,12 +2143,12 @@ function ChannelCards() {
                                 children: ch.trim()
                             }, ch, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 417,
+                                lineNumber: 418,
                                 columnNumber: 15
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 415,
+                        lineNumber: 416,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2151,18 +2156,18 @@ function ChannelCards() {
                         children: d.hint
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 420,
+                        lineNumber: 421,
                         columnNumber: 11
                     }, this)
                 ]
             }, d.dev, true, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 409,
+                lineNumber: 410,
                 columnNumber: 9
             }, this))
     }, void 0, false, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 407,
+        lineNumber: 408,
         columnNumber: 5
     }, this);
 }
@@ -2210,7 +2215,7 @@ function ScreenFrame({ cmds, size = 192, label }) {
                 }
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 452,
+                lineNumber: 453,
                 columnNumber: 7
             }, this),
             label && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2218,13 +2223,13 @@ function ScreenFrame({ cmds, size = 192, label }) {
                 children: label
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 453,
+                lineNumber: 454,
                 columnNumber: 17
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 451,
+        lineNumber: 452,
         columnNumber: 5
     }, this);
 }
@@ -2261,7 +2266,7 @@ function PaletteGrid() {
                         }
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 464,
+                        lineNumber: 465,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2271,31 +2276,31 @@ function PaletteGrid() {
                                 children: i
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 465,
+                                lineNumber: 466,
                                 columnNumber: 36
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 children: names[i]
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 465,
+                                lineNumber: 466,
                                 columnNumber: 52
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 465,
+                        lineNumber: 466,
                         columnNumber: 11
                     }, this)
                 ]
             }, i, true, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 463,
+                lineNumber: 464,
                 columnNumber: 9
             }, this))
     }, void 0, false, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 461,
+        lineNumber: 462,
         columnNumber: 5
     }, this);
 }
@@ -2341,7 +2346,7 @@ function PenDemo() {
                 label: "pen 8, then rect → red"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 481,
+                lineNumber: 482,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ScreenFrame, {
@@ -2349,13 +2354,13 @@ function PenDemo() {
                 label: "rect, then pen 8 → default near-white"
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 482,
+                lineNumber: 483,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 480,
+        lineNumber: 481,
         columnNumber: 5
     }, this);
 }
@@ -2376,12 +2381,12 @@ function CycleDemo() {
                     conns: program.conns
                 }, void 0, false, {
                     fileName: "[project]/src/components/docs/visuals.tsx",
-                    lineNumber: 494,
+                    lineNumber: 495,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 493,
+                lineNumber: 494,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2391,18 +2396,18 @@ function CycleDemo() {
                     children: "ERROR: CIRCULAR DEPENDENCY"
                 }, void 0, false, {
                     fileName: "[project]/src/components/docs/visuals.tsx",
-                    lineNumber: 497,
+                    lineNumber: 498,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 496,
+                lineNumber: 497,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 492,
+        lineNumber: 493,
         columnNumber: 5
     }, this);
 }
@@ -2441,7 +2446,7 @@ function ProvMarkers() {
                         children: i.m
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 516,
+                        lineNumber: 517,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2453,30 +2458,30 @@ function ProvMarkers() {
                                 children: i.t
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 517,
+                                lineNumber: 518,
                                 columnNumber: 17
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 517,
+                                lineNumber: 518,
                                 columnNumber: 72
                             }, this),
                             i.d
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 517,
+                        lineNumber: 518,
                         columnNumber: 11
                     }, this)
                 ]
             }, i.m, true, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 515,
+                lineNumber: 516,
                 columnNumber: 9
             }, this))
     }, void 0, false, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 513,
+        lineNumber: 514,
         columnNumber: 5
     }, this);
 }
@@ -2515,12 +2520,12 @@ function GfxOpCards() {
                             children: op
                         }, void 0, false, {
                             fileName: "[project]/src/components/docs/visuals.tsx",
-                            lineNumber: 549,
+                            lineNumber: 550,
                             columnNumber: 38
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 549,
+                        lineNumber: 550,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2528,7 +2533,7 @@ function GfxOpCards() {
                         children: desc[op]
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 550,
+                        lineNumber: 551,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2540,23 +2545,23 @@ function GfxOpCards() {
                             children: portsOf[op]
                         }, void 0, false, {
                             fileName: "[project]/src/components/docs/visuals.tsx",
-                            lineNumber: 552,
+                            lineNumber: 553,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 551,
+                        lineNumber: 552,
                         columnNumber: 11
                     }, this)
                 ]
             }, op, true, {
                 fileName: "[project]/src/components/docs/visuals.tsx",
-                lineNumber: 548,
+                lineNumber: 549,
                 columnNumber: 9
             }, this))
     }, void 0, false, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 546,
+        lineNumber: 547,
         columnNumber: 5
     }, this);
 }
@@ -2604,32 +2609,32 @@ function FileOpCards() {
                                 children: "op"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 573,
+                                lineNumber: 574,
                                 columnNumber: 20
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                 children: "ports"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 573,
+                                lineNumber: 574,
                                 columnNumber: 31
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                 children: "output"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/docs/visuals.tsx",
-                                lineNumber: 573,
+                                lineNumber: 574,
                                 columnNumber: 45
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/docs/visuals.tsx",
-                        lineNumber: 573,
+                        lineNumber: 574,
                         columnNumber: 16
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/docs/visuals.tsx",
-                    lineNumber: 573,
+                    lineNumber: 574,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -2641,12 +2646,12 @@ function FileOpCards() {
                                         children: op
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/docs/visuals.tsx",
-                                        lineNumber: 577,
+                                        lineNumber: 578,
                                         columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/visuals.tsx",
-                                    lineNumber: 577,
+                                    lineNumber: 578,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2656,36 +2661,36 @@ function FileOpCards() {
                                     children: rows[op][0]
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/visuals.tsx",
-                                    lineNumber: 578,
+                                    lineNumber: 579,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                     children: rows[op][1]
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/docs/visuals.tsx",
-                                    lineNumber: 579,
+                                    lineNumber: 580,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, op, true, {
                             fileName: "[project]/src/components/docs/visuals.tsx",
-                            lineNumber: 576,
+                            lineNumber: 577,
                             columnNumber: 13
                         }, this))
                 }, void 0, false, {
                     fileName: "[project]/src/components/docs/visuals.tsx",
-                    lineNumber: 574,
+                    lineNumber: 575,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/docs/visuals.tsx",
-            lineNumber: 572,
+            lineNumber: 573,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 571,
+        lineNumber: 572,
         columnNumber: 5
     }, this);
 }
@@ -2701,17 +2706,175 @@ function ErrorStrip({ msg }) {
             children: msg
         }, void 0, false, {
             fileName: "[project]/src/components/docs/visuals.tsx",
-            lineNumber: 593,
+            lineNumber: 594,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/docs/visuals.tsx",
-        lineNumber: 592,
+        lineNumber: 593,
         columnNumber: 5
     }, this);
 }
 _c19 = ErrorStrip;
-var _c, _c1, _c2, _c3, _c4, _c5, _c6, _c7, _c8, _c9, _c10, _c11, _c12, _c13, _c14, _c15, _c16, _c17, _c18, _c19;
+function BusDiagram() {
+    const nodes = [
+        {
+            id: "bv",
+            kind: "value",
+            x: 60,
+            y: 90,
+            value: {
+                valueType: "int",
+                value: 11
+            }
+        },
+        {
+            id: "bs",
+            kind: "split",
+            x: 220,
+            y: 90,
+            width: 4
+        },
+        {
+            id: "bj",
+            kind: "join",
+            x: 430,
+            y: 90
+        },
+        {
+            id: "bp",
+            kind: "print",
+            x: 590,
+            y: 90
+        }
+    ];
+    const conns = [
+        {
+            id: "bc1",
+            from: "bv",
+            to: "bs",
+            port: "in",
+            width: 4
+        },
+        {
+            id: "bc2",
+            from: "bs",
+            to: "bj",
+            port: "A",
+            fromPort: "b0",
+            width: 1
+        },
+        {
+            id: "bc3",
+            from: "bs",
+            to: "bj",
+            port: "B",
+            fromPort: "b1",
+            width: 1
+        },
+        {
+            id: "bc4",
+            from: "bj",
+            to: "bp",
+            width: 2
+        }
+    ];
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$canvas$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["NodeCanvas"], {
+        uid: "bus-diagram",
+        nodes: nodes,
+        conns: conns,
+        portLabels: true
+    }, void 0, false, {
+        fileName: "[project]/src/components/docs/visuals.tsx",
+        lineNumber: 615,
+        columnNumber: 10
+    }, this);
+}
+_c20 = BusDiagram;
+// one chip from the outside and from the inside: the same circuitry
+const ADDER_DEF = {
+    id: "docs_adder",
+    name: "ADDER",
+    nodes: [
+        {
+            id: "pa",
+            kind: "pin",
+            x: 110,
+            y: 90,
+            dir: "in",
+            name: "A"
+        },
+        {
+            id: "pb",
+            kind: "pin",
+            x: 110,
+            y: 160,
+            dir: "in",
+            name: "B"
+        },
+        {
+            id: "padd",
+            kind: "operator",
+            x: 290,
+            y: 125,
+            op: "add"
+        },
+        {
+            id: "py",
+            kind: "pin",
+            x: 450,
+            y: 125,
+            dir: "out",
+            name: "Y"
+        }
+    ],
+    conns: [
+        {
+            id: "pi1",
+            from: "pa",
+            to: "padd",
+            port: "A"
+        },
+        {
+            id: "pi2",
+            from: "pb",
+            to: "padd",
+            port: "B"
+        },
+        {
+            id: "pi3",
+            from: "padd",
+            to: "py",
+            port: "in"
+        }
+    ]
+};
+function ChipDiagram({ inside }) {
+    const nodes = inside ? ADDER_DEF.nodes : [
+        {
+            id: "inst",
+            kind: "comp",
+            x: 120,
+            y: 120,
+            ref: ADDER_DEF.id
+        }
+    ];
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$docs$2f$canvas$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["NodeCanvas"], {
+        uid: inside ? "chip-inside" : "chip-outside",
+        nodes: nodes,
+        conns: inside ? ADDER_DEF.conns : [],
+        defs: [
+            ADDER_DEF
+        ],
+        portLabels: true
+    }, void 0, false, {
+        fileName: "[project]/src/components/docs/visuals.tsx",
+        lineNumber: 640,
+        columnNumber: 5
+    }, this);
+}
+_c21 = ChipDiagram;
+var _c, _c1, _c2, _c3, _c4, _c5, _c6, _c7, _c8, _c9, _c10, _c11, _c12, _c13, _c14, _c15, _c16, _c17, _c18, _c19, _c20, _c21;
 __turbopack_context__.k.register(_c, "Fig");
 __turbopack_context__.k.register(_c1, "TabsMap");
 __turbopack_context__.k.register(_c2, "TickStepper");
@@ -2732,6 +2895,8 @@ __turbopack_context__.k.register(_c16, "ProvMarkers");
 __turbopack_context__.k.register(_c17, "GfxOpCards");
 __turbopack_context__.k.register(_c18, "FileOpCards");
 __turbopack_context__.k.register(_c19, "ErrorStrip");
+__turbopack_context__.k.register(_c20, "BusDiagram");
+__turbopack_context__.k.register(_c21, "ChipDiagram");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
 }

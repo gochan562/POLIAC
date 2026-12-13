@@ -1,0 +1,2 @@
+:HL["/POLIAC/_next/static/chunks/6dc1c81f535f8418.css","style"]
+0:{"buildId":"tHf8JjtZR5i2C35D_RSI9","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"/_not-found","paramType":null,"paramKey":"/_not-found","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}

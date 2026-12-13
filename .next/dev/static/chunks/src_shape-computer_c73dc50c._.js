@@ -677,6 +677,10 @@ function outPinsOf(n) {
                 "Q",
                 "nQ"
             ];
+        case "reg":
+            return [
+                "Q"
+            ]; // a register's word out, named like a DFF's
         case "demux":
             return [
                 "Y0",
@@ -871,9 +875,17 @@ function expandInto(nodes, conns, defs, prefix, seen, depth, acc) {
         });
     }
     // wires. Instance boundary wires are redirected to the expanded pin
-    // legs (pass-through nodes); every other wire is kept as-is.
+    // legs (pass-through nodes); every other wire is kept as-is, with
+    // this level's prefix applied to both endpoints (and the id, so two
+    // instances of one chip never share event ids).
+    const remap = (c)=>prefix === "" ? c : {
+            ...c,
+            from: `${prefix}${c.from}`,
+            to: `${prefix}${c.to}`,
+            id: `${prefix}${c.id}`
+        };
     if (compNodes.size === 0) {
-        for (const c of conns)acc.conns.push(c);
+        for (const c of conns)acc.conns.push(remap(c));
         return null;
     }
     const pins = new Map();
@@ -884,7 +896,7 @@ function expandInto(nodes, conns, defs, prefix, seen, depth, acc) {
         const toInst = compNodes.get(c.to);
         const fromInst = compNodes.get(c.from);
         if (!toInst && !fromInst) {
-            acc.conns.push(c);
+            acc.conns.push(remap(c));
             continue;
         }
         if (toInst && fromInst) {
@@ -904,9 +916,10 @@ function expandInto(nodes, conns, defs, prefix, seen, depth, acc) {
             acc.conns.push({
                 ...c,
                 port: "in",
+                fromPort: undefined,
                 from: `${prefix}${fromInst.id}§${oPin.id}`,
                 to: `${prefix}${toInst.id}§${iPins.id}`,
-                id: `${c.id}§io`
+                id: `${prefix}${c.id}§io`
             });
             continue;
         }
@@ -921,9 +934,10 @@ function expandInto(nodes, conns, defs, prefix, seen, depth, acc) {
             }
             acc.conns.push({
                 ...c,
+                from: `${prefix}${c.from}`,
                 to: `${prefix}${toInst.id}§${leg.id}`,
                 port: "in",
-                id: `${c.id}§in`
+                id: `${prefix}${c.id}§in`
             });
             continue;
         }
@@ -939,7 +953,9 @@ function expandInto(nodes, conns, defs, prefix, seen, depth, acc) {
         acc.conns.push({
             ...c,
             from: `${prefix}${fromInst.id}§${leg.id}`,
-            id: `${c.id}§out`
+            to: `${prefix}${c.to}`,
+            fromPort: undefined,
+            id: `${prefix}${c.id}§out`
         });
     }
     return null;
