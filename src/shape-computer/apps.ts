@@ -42,8 +42,9 @@ export type AppMeta = {
 export type AppManifest = { version: number; generated: string; apps: AppMeta[] };
 
 // The library root — static files served by Next.js from public/.
-const BASE_PATH =
-    process.env.NODE_ENV === "production" ? "/POLIAC" : "";
+// next.config.ts sets `basePath: "/POLIAC"` for every environment (dev
+// included), so the public files are always served under that prefix.
+const BASE_PATH = "/POLIAC";
 
 export const LIB_URL = `${BASE_PATH}/pol`;
 const MANIFEST_URL = `${LIB_URL}/manifest.json`;

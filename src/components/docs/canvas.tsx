@@ -7,8 +7,9 @@
 // sees here is exactly what the machine draws.
 
 import { useEffect, useMemo, useState } from "react";
-import { COLOR, dia, fmt, path, poly, port, star, diamond } from "@/shape-computer/evaluator";
-import { inputsOf } from "@/shape-computer/isa";
+import { COLOR, dia, fmt, path, pathMid, poly, port, star, diamond } from "@/shape-computer/evaluator";
+import { inputsOf, isBusWidth } from "@/shape-computer/isa";
+import type { ComponentDef } from "@/shape-computer/graph";
 import type { Connection, Node, Value } from "@/shape-computer/types";
 
 const FILL = "#0d1626";
@@ -52,10 +53,20 @@ const strokeOf = (n: Node): string =>
     : n.kind === "display" ? COLOR.display
     : n.kind === "xy" ? COLOR.xy
     : n.kind === "gfx" ? COLOR.gfx
+    : n.kind === "gate" ? COLOR.gate
+    : n.kind === "dff" ? COLOR.dff
+    : n.kind === "reg" ? COLOR.reg
+    : n.kind === "mux" ? COLOR.mux
+    : n.kind === "demux" ? COLOR.demux
+    : n.kind === "split" ? COLOR.split
+    : n.kind === "join" ? COLOR.join
+    : n.kind === "slice" ? COLOR.slice
+    : n.kind === "pin" ? COLOR.pin
+    : n.kind === "comp" ? COLOR.comp
     : COLOR.op;
 
 // port geometry with render-time values (value circles resize with data)
-const portOf = (n: Node, p: "A" | "B" | "C" | "in" | "out", v?: Value): { x: number; y: number } => {
+const portOf = (n: Node, p: "A" | "B" | "C" | "in" | "out" | string, v?: Value, defs?: ComponentDef[]): { x: number; y: number } => {
   if (n.kind === "value" || n.kind === "read") {
     const r = dia(v ?? n.value) / 2;
     return p === "out" ? { x: n.x + r, y: n.y } : { x: n.x, y: n.y };
@@ -115,6 +126,63 @@ const portOf = (n: Node, p: "A" | "B" | "C" | "in" | "out", v?: Value): { x: num
     if (p === "in") return { x: n.x - h, y: n.y + h * 0.66 };
     return { x: n.x + h, y: n.y };
   }
+  // ---- hardware primitives (ISA v3), same geometry as the machine ----
+  if (n.kind === "gate") {
+    const h = 24;
+    if (n.op === "not") return p === "in" ? { x: n.x - h, y: n.y } : { x: n.x + h, y: n.y };
+    if (p === "A") return { x: n.x, y: n.y - h };
+    if (p === "B") return { x: n.x, y: n.y + h };
+    return { x: n.x + h, y: n.y };
+  }
+  if (n.kind === "dff" || n.kind === "reg") {
+    const w = 40;
+    if (p === "A") return { x: n.x - w, y: n.y - 12 };
+    if (p === "B") return { x: n.x - w, y: n.y + 12 };
+    if (p === "nQ") return { x: n.x + w, y: n.y + 12 };
+    return { x: n.x + w, y: n.y - 12 };
+  }
+  if (n.kind === "mux") {
+    const h = 28;
+    if (p === "in") return { x: n.x - h, y: n.y };
+    if (p === "A") return { x: n.x, y: n.y - h };
+    if (p === "B") return { x: n.x, y: n.y + h };
+    return { x: n.x + h, y: n.y };
+  }
+  if (n.kind === "demux") {
+    const h = 28;
+    if (p === "in") return { x: n.x - h, y: n.y };
+    if (p === "A") return { x: n.x, y: n.y - h };
+    if (p === "Y1") return { x: n.x + h, y: n.y + 14 };
+    return { x: n.x + h, y: n.y - 14 };
+  }
+  if (n.kind === "split") {
+    if (p === "in") return { x: n.x - 32, y: n.y };
+    const w = isBusWidth(n.width) ? n.width : 1;
+    const i = /^b\d+$/.test(p) ? Number(p.slice(1)) : 0;
+    return { x: n.x + 32, y: n.y + (i - (w - 1) / 2) * 12 };
+  }
+  if (n.kind === "join") {
+    if (p === "A") return { x: n.x - 28, y: n.y - 14 };
+    if (p === "B") return { x: n.x - 28, y: n.y + 14 };
+    return { x: n.x + 36, y: n.y };
+  }
+  if (n.kind === "slice") {
+    return p === "in" ? { x: n.x - 32, y: n.y } : { x: n.x + 32, y: n.y };
+  }
+  if (n.kind === "pin") {
+    return p === "in" ? { x: n.x - 28, y: n.y } : { x: n.x + 28, y: n.y };
+  }
+  if (n.kind === "comp") {
+    const def = defs?.find((d) => d.id === n.ref);
+    const ins = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "in");
+    const outs = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "out");
+    const on = p === "in" ? ins : outs;
+    const i = Math.max(0, on.findIndex((m) => m.name === p));
+    return {
+      x: n.x + (p === "in" ? -54 : 54),
+      y: n.y + (i - (Math.max(on.length, 1) - 1) / 2) * 22,
+    };
+  }
   // print / write / display
   if (p === "in") return { x: n.x - 32, y: n.y };
   return { x: n.x, y: n.y };
@@ -145,10 +213,21 @@ export function viewBoxFor(nodes: Node[], produced?: Record<string, Value>): str
     else if (n.kind === "label") { grow(n.x - 44, n.y - 30); grow(n.x + 42, n.y + 16); }
     else if (n.kind === "jump") { grow(n.x - 40, n.y - 26); grow(n.x + 40, n.y + 18); }
     else if (n.kind === "gfx") { grow(n.x - 36, n.y - 36); grow(n.x + 36, n.y + 36); }
+    else if (n.kind === "gate") { grow(n.x - 32, n.y - 32); grow(n.x + 32, n.y + 32); }
+    else if (n.kind === "dff" || n.kind === "reg") { grow(n.x - 48, n.y - 34); grow(n.x + 48, n.y + 34); }
+    else if (n.kind === "mux" || n.kind === "demux") { grow(n.x - 40, n.y - 36); grow(n.x + 40, n.y + 36); }
+    else if (n.kind === "split") {
+      const bw = isBusWidth(n.width) ? n.width : 1;
+      const half = Math.max(48, bw * 12 + 12) / 2;
+      grow(n.x - 38, n.y - half - 6); grow(n.x + 38, n.y + half + 6);
+    }
+    else if (n.kind === "join") { grow(n.x - 38, n.y - 34); grow(n.x + 42, n.y + 34); }
+    else if (n.kind === "slice" || n.kind === "pin") { grow(n.x - 36, n.y - 26); grow(n.x + 36, n.y + 26); }
+    else if (n.kind === "comp") { grow(n.x - 58, n.y - 70); grow(n.x + 58, n.y + 70); }
     else { grow(n.x - 46, n.y - 40); grow(n.x + 46, n.y + 40); }
     // compute nodes may grow a produced bubble to the right
-    if (n.kind === "operator" || n.kind === "if") {
-      const h = n.kind === "operator" ? 28 : 32;
+    if (n.kind === "operator" || n.kind === "if" || n.kind === "gate" || n.kind === "mux" || n.kind === "join") {
+      const h = n.kind === "operator" ? 28 : n.kind === "gate" ? 24 : n.kind === "join" ? 36 : n.kind === "mux" ? 46 : 32;
       if (produced?.[n.id]) grow(n.x + h + 18 + dia(produced[n.id]) / 2 + 4, n.y);
     }
   }
@@ -165,6 +244,7 @@ export type NodeCanvasProps = {
   uid: string;
   nodes: Node[];
   conns: Connection[];
+  defs?: ComponentDef[];             // chip definitions (comp pin names)
   activeNodes?: Set<string>;
   activeConns?: Set<string>;
   produced?: Record<string, Value>;
@@ -179,7 +259,7 @@ export type NodeCanvasProps = {
 };
 
 export function NodeCanvas({
-  uid, nodes, conns, activeNodes, activeConns, produced,
+  uid, nodes, conns, defs, activeNodes, activeConns, produced,
   displays, xyPos, hotPorts, portLabels, regions, entryLabel,
   maxWidth, className,
 }: NodeCanvasProps) {
@@ -191,10 +271,10 @@ export function NodeCanvas({
 
   const isHot = (n: Node, p: string) => hotPorts?.has(`${n.id}:${p}`) ?? false;
 
-  const portCircle = (n: Node, p: "A" | "B" | "C" | "in" | "out", color: string, key?: string) => {
+  const portCircle = (n: Node, p: string, color: string, key?: string) => {
     // portOf returns absolute coords; this circle renders inside the node's
     // translated group, so subtract the node origin (mirrors Machine.tsx)
-    const pos = portOf(n, p, eff(n, produced));
+    const pos = portOf(n, p, eff(n, produced), defs);
     const lx = pos.x - n.x;
     const ly = pos.y - n.y;
     const hot = p !== "out" && isHot(n, p);
@@ -348,6 +428,151 @@ export function NodeCanvas({
             </>
           );
         }
+        // ---- hardware primitives (ISA v3): real gates, stateful parts,
+        // typed buses and chip instances — drawn exactly like the machine
+        case "gate": {
+          const h = 22;
+          const pts = n.op === "not" ? poly(3, h * 1.3) : poly(6, h);
+          return (
+            <>
+              {halo}
+              <polygon points={pts} fill={FILL} stroke={stroke} strokeWidth="1.25" />
+              <text textAnchor="middle" dy="0.35em" style={LABEL_SM} fill={stroke}>{(n.op ?? "and").toUpperCase()}</text>
+              {pv && (
+                <g transform={`translate(${h + 16}, 0)`} className="pd-produced">
+                  <circle r="12" fill={pv.value === 1 ? stroke : GRID} stroke={stroke} strokeWidth="1" />
+                  <text textAnchor="middle" dy="0.35em" style={LABEL} fill={pv.value === 1 ? DARK : stroke}>{fmt(pv)}</text>
+                </g>
+              )}
+              {(n.op === "not" ? ["in"] : ["A", "B"]).map((pp) => portCircle(n, pp, stroke))}
+              {portCircle(n, "out", stroke)}
+            </>
+          );
+        }
+        case "dff":
+        case "reg": {
+          const w = 84, h = 48;
+          return (
+            <>
+              {halo}
+              <rect x={-w / 2} y={-h / 2} width={w} height={h} rx="2" fill={FILL} stroke={stroke} strokeWidth="1.25" />
+              <text textAnchor="middle" dy="-0.15em" style={LABEL_SM} fill={stroke}>
+                {n.kind === "dff" ? "DFF" : `REG${n.width ?? 1}`}
+              </text>
+              <text textAnchor="middle" dy="1.05em" style={LABEL} fill={stroke}>{pv ? fmt(pv) : (n.kind === "dff" ? "Q/nQ" : "bus")}</text>
+              <text x={-w / 2 + 5} y={-2} style={LABEL_SM} fill={stroke} opacity="0.7">{n.kind === "dff" ? "D" : "data"}</text>
+              <text x={-w / 2 + 5} y={h / 2 - 4} style={LABEL_SM} fill={stroke} opacity="0.7">{n.kind === "dff" ? "clk" : "load"}</text>
+              {portCircle(n, "A", stroke)}
+              {portCircle(n, "B", stroke)}
+              {portCircle(n, "Q", stroke)}
+              {n.kind === "dff" && portCircle(n, "nQ", stroke)}
+            </>
+          );
+        }
+        case "mux": {
+          return (
+            <>
+              {halo}
+              <polygon points="-28,-26 28,-12 28,12 -28,26" fill={FILL} stroke={stroke} strokeWidth="1.25" />
+              <text textAnchor="middle" dy="0.35em" style={LABEL_SM} fill={stroke}>MUX</text>
+              {pv && (
+                <g transform="translate(46, 0)" className="pd-produced">
+                  <circle r={dia(pv) / 2} fill={COLOR[pv.valueType]} stroke={COLOR[pv.valueType]} strokeWidth="1" />
+                  <text textAnchor="middle" dy="0.35em" style={LABEL} fill={DARK}>{fmt(pv)}</text>
+                </g>
+              )}
+              {["in", "A", "B", "out"].map((pp) => portCircle(n, pp, stroke))}
+            </>
+          );
+        }
+        case "demux": {
+          return (
+            <>
+              {halo}
+              <polygon points="-28,-12 28,-26 28,26 -28,12" fill={FILL} stroke={stroke} strokeWidth="1.25" />
+              <text textAnchor="middle" dy="0.35em" style={LABEL_SM} fill={stroke}>DEMUX</text>
+              {["in", "A", "Y0", "Y1"].map((pp) => portCircle(n, pp, stroke))}
+            </>
+          );
+        }
+        case "split": {
+          const bw = isBusWidth(n.width) ? n.width : 1;
+          const sh = Math.max(48, bw * 12 + 12);
+          return (
+            <>
+              {halo}
+              <rect x={-26} y={-sh / 2} width={52} height={sh} rx="2" fill={FILL} stroke={stroke} strokeWidth="1.25" />
+              <text textAnchor="middle" dy="-0.1em" style={LABEL_SM} fill={stroke}>SPLIT</text>
+              <text textAnchor="middle" dy="1em" style={LABEL} fill={stroke}>{`×${bw}`}</text>
+              {portCircle(n, "in", stroke)}
+              {Array.from({ length: bw }, (_, i) => portCircle(n, `b${i}`, stroke, `b${i}`))}
+            </>
+          );
+        }
+        case "join": {
+          return (
+            <>
+              {halo}
+              <rect x={-30} y={-26} width={60} height={52} rx="2" fill={FILL} stroke={stroke} strokeWidth="1.25" />
+              <text textAnchor="middle" dy="-0.1em" style={LABEL_SM} fill={stroke}>JOIN</text>
+              <text textAnchor="middle" dy="1em" style={LABEL} fill={stroke}>{pv ? fmt(pv) : "⨝"}</text>
+              {["A", "B", "out"].map((pp) => portCircle(n, pp, stroke))}
+            </>
+          );
+        }
+        case "slice": {
+          const hi = (n.index ?? 0) + (n.width ?? 1) - 1;
+          return (
+            <>
+              {halo}
+              <rect x={-30} y={-22} width={60} height={44} rx="2" fill={FILL} stroke={stroke} strokeWidth="1.25" />
+              <text textAnchor="middle" dy="-0.1em" style={LABEL_SM} fill={stroke}>TAP</text>
+              <text textAnchor="middle" dy="1em" style={LABEL} fill={stroke}>{`[${n.index ?? 0}:${hi}]`}</text>
+              {portCircle(n, "in", stroke)}
+              {portCircle(n, "out", stroke)}
+            </>
+          );
+        }
+        case "pin": {
+          return (
+            <>
+              {halo}
+              <rect x={-26} y={-14} width={52} height={28} rx="2" fill={FILL} stroke={stroke} strokeWidth="1.25"
+                strokeDasharray={n.dir === "out" ? "5 3" : undefined} />
+              <text textAnchor="middle" dy="0.35em" style={LABEL_SM} fill={stroke}>{(n.name ?? "?").slice(0, 7)}</text>
+              {portCircle(n, "in", stroke)}
+              {portCircle(n, "out", stroke)}
+            </>
+          );
+        }
+        case "comp": {
+          const def = defs?.find((d) => d.id === n.ref);
+          const ins = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "in");
+          const outs = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "out");
+          const rows = Math.max(ins.length, outs.length, 1);
+          const ch = Math.max(56, rows * 22 + 16);
+          const cw = 108;
+          const leg = (i: number, count: number, side: -1 | 1) => ({
+            x: side * (cw / 2),
+            y: (i - (count - 1) / 2) * 22,
+          });
+          return (
+            <>
+              {halo}
+              <rect x={-cw / 2} y={-ch / 2} width={cw} height={ch} rx="3" fill={FILL} stroke={stroke} strokeWidth="1.5" />
+              <text textAnchor="middle" dy="-0.1em" style={LABEL_SM} fill={stroke}>{(def?.name ?? n.ref ?? "?").slice(0, 12)}</text>
+              <text textAnchor="middle" dy="1em" style={LABEL} fill={stroke} opacity="0.7">chip</text>
+              {ins.map((m, i) => {
+                const pp = leg(i, ins.length, -1);
+                return <circle key={m.id} cx={pp.x} cy={pp.y} r="5.5" fill={DARK} stroke={COLOR.pin} strokeWidth="1.25" />;
+              })}
+              {outs.map((m, i) => {
+                const pp = leg(i, outs.length, 1);
+                return <circle key={m.id} cx={pp.x} cy={pp.y} r="5.5" fill={DARK} stroke={COLOR.pin} strokeWidth="1.25" />;
+              })}
+            </>
+          );
+        }
         case "write": {
           return (
             <>
@@ -476,14 +701,25 @@ export function NodeCanvas({
         const f = nodeById.get(c.from);
         const t = nodeById.get(c.to);
         if (!f || !t) return null;
-        const a = portOf(f, "out", eff(f, produced));
+        const a = portOf(f, c.fromPort ?? "out", eff(f, produced), defs);
         const b = portOf(t, (c.port ?? "in") as "A" | "B" | "C" | "in", eff(t, produced));
         const active = activeConns?.has(c.id) ?? false;
+        // a declared width is a real bus: one thicker wire carrying an
+        // unsigned N-bit integer, labelled with its width
+        const bus = isBusWidth(c.width) ? c.width : 0;
+        const mid = bus ? pathMid(a, b) : null;
         return (
-          <path key={c.id} d={path(a, b)} fill="none"
-            stroke={active ? COLOR.connActive : COLOR.conn}
-            strokeWidth={active ? 1.5 : 1}
-            markerEnd={active ? `url(#${mka})` : `url(#${mk})`} />
+          <g key={c.id}>
+            <path d={path(a, b)} fill="none"
+              stroke={active ? COLOR.connActive : COLOR.conn}
+              strokeWidth={bus ? (active ? 3.2 : 2.6) : (active ? 1.5 : 1)}
+              markerEnd={active ? `url(#${mka})` : `url(#${mk})`} />
+            {mid && (
+              <text x={mid.x} y={mid.y - 4} textAnchor="middle" fontSize={9} fill={COLOR.split} opacity={0.9}>
+                ×{bus}
+              </text>
+            )}
+          </g>
         );
       })}
       {nodes.map(renderNode)}

@@ -14,6 +14,7 @@ import {
   Anatomy, ChannelCards, CycleDemo, EditorMap, ErrorStrip, FileOpCards,
   Fig, GfxOpCards, NodeGallery, OpsRow, PaletteGrid, PenDemo, ProvMarkers,
   ScreenFrame, StateDoors, TabsMap, TickStepper, TypePlay, WireRules,
+  BusDiagram, ChipDiagram,
 } from "./visuals";
 import {
   arrayMachine, arrayPattern, counter, keymove, onePlusOne, typewriter,
@@ -172,7 +173,7 @@ export default function DocsSite() {
             <div className="pd-grid2">
               <div className="pd-card">
                 <div className="pd-card-t"><span style={{ color: "#22c55e" }}>●</span> NODE</div>
-                <div className="pd-card-d">A component: a constant, an addition, a variable write, a drawing command. There are 16 kinds. That is the entire instruction set.</div>
+                <div className="pd-card-d">A component: a constant, an addition, a variable write, a drawing command, a logic gate, a chip. There are 26 kinds. That is the entire instruction set.</div>
               </div>
               <div className="pd-card">
                 <div className="pd-card-t"><span style={{ color: "#475569" }}>⌁</span> WIRE</div>
@@ -405,7 +406,10 @@ export default function DocsSite() {
           {/* ------------------------------------------------ §6 */}
           <Sec id="s6" n="§06" title="The node reference">
             <p className="pd-lead">
-              The complete instruction set: 16 node kinds, grouped by role.
+              The complete instruction set: 26 node kinds, grouped by role.
+              The first 16 are the general-purpose core; LOGIC, BUS and CHIPS
+              are the hardware layer, and they expand to nothing but gates,
+              wires and typed integers.
               Port notation: <span className="pd-code">A</span>,
               <span className="pd-code">B</span>, <span className="pd-code">C</span>,
               <span className="pd-code">in</span> are input ports;
@@ -413,6 +417,63 @@ export default function DocsSite() {
               node&apos;s right edge.
             </p>
             <NodeGallery />
+
+            <h3 className="pd-h3">Logic, buses and chips</h3>
+            <p className="pd-p">
+              The hardware layer is not a second machine. A gate is a truth
+              table over strict 1-bit inputs, a bus is one integer on a wire
+              that declares its width, and a chip is gates and wires with a
+              name. All of it stays inspectable.
+            </p>
+            <p className="pd-p">
+              <span className="pd-code">gate</span> computes{" "}
+              <span className="pd-code">and or not xor nand nor xnor</span>.
+              Its inputs must be exactly 0 or 1; a numeric truth value belongs
+              to <span className="pd-code">if</span>, not to a gate.{" "}
+              <span className="pd-code">dff</span> and{" "}
+              <span className="pd-code">reg</span> are the state boundary:
+              their Q reads the tick-start value, and the capture commits at
+              the tick boundary. Q wired back into D through logic is
+              therefore legal circuitry, not a cycle.{" "}
+              <span className="pd-code">mux</span> and{" "}
+              <span className="pd-code">demux</span> route values by a 1-bit
+              selector.
+            </p>
+            <p className="pd-p">
+              A wire can declare a width from 1 to 32 bits. It then carries an
+              unsigned integer that must fit, checked on delivery and again at
+              every width-typed output. Widths are part of execution, not a
+              label: <span className="pd-code">ERROR: BUS</span> stops a value
+              that does not fit. Select a wire to declare its width.
+            </p>
+            <Fig caption="a 4-bit bus enters SPLIT, two bit pins re-join into a 2-bit bus, PRINT receives it. Thick paths are declared buses (×N).">
+              <BusDiagram />
+            </Fig>
+            <p className="pd-p">
+              <span className="pd-code">SPLIT</span> breaks a bus into its bits,
+              LSB first. <span className="pd-code">JOIN</span> assembles wider
+              buses from two fields. <span className="pd-code">TAP</span>{" "}
+              (<span className="pd-code">slice</span>) reads a field without
+              disturbing the rest. All bus math is arithmetic, never signed
+              JavaScript bitwise.
+            </p>
+            <p className="pd-p">
+              A chip is a saved circuit. Select some nodes and press CHIP: the
+              selection moves into a definition, each crossing wire becomes an
+              input or output leg, and one instance stays wired where the
+              selection was. Double-click an instance to see the gates. Edits
+              update every instance, and chips may contain other chips.
+              Recursion is refused, because a definition may never contain
+              itself.
+            </p>
+            <div className="pd-grid2">
+              <Fig caption="one chip, seen from the outside: pins are its legs">
+                <ChipDiagram />
+              </Fig>
+              <Fig caption="the same chip, opened: pins, an operator, three wires">
+                <ChipDiagram inside />
+              </Fig>
+            </div>
 
             <h3 className="pd-h3">The operator shapes</h3>
             <p className="pd-p">
@@ -1124,7 +1185,7 @@ export default function DocsSite() {
           {/* ------------------------------------------------ §18 */}
           <Sec id="s18" n="§18" title="Quick reference card">
             <div className="pd-qref">
-              <h4>THE 16 NODE KINDS</h4>
+              <h4>THE 26 NODE KINDS</h4>
               <div className="pd-tablewrap">
                 <table className="pd-table">
                   <thead><tr><th>kind</th><th>group</th><th>ports</th><th>one line</th></tr></thead>
@@ -1145,6 +1206,16 @@ export default function DocsSite() {
                     <tr><td><span className="pd-code">display</span></td><td>OUTPUT</td><td>in</td><td>named STAGE register, persists</td></tr>
                     <tr><td><span className="pd-code">xy</span></td><td>OUTPUT</td><td>A, B</td><td>move the plotter (x, y)</td></tr>
                     <tr><td><span className="pd-code">gfx</span></td><td>SCREEN</td><td>per op</td><td>cls pen px rect line circle text</td></tr>
+                    <tr><td><span className="pd-code">gate</span></td><td>LOGIC</td><td>A, B, out</td><td>and or not xor nand nor xnor over strict bits</td></tr>
+                    <tr><td><span className="pd-code">dff</span></td><td>LOGIC</td><td>A, B, Q, nQ</td><td>tick-start state, captures on the falling clock</td></tr>
+                    <tr><td><span className="pd-code">reg</span></td><td>LOGIC</td><td>A, B, Q</td><td>bus-width capture while load is 1</td></tr>
+                    <tr><td><span className="pd-code">mux</span></td><td>LOGIC</td><td>in, A, B, out</td><td>sel 0 passes A, sel 1 passes B</td></tr>
+                    <tr><td><span className="pd-code">demux</span></td><td>LOGIC</td><td>in, A, Y0, Y1</td><td>route the input to one of two outputs</td></tr>
+                    <tr><td><span className="pd-code">split</span></td><td>BUS</td><td>in, b0..bn</td><td>a bus into its bits, LSB first</td></tr>
+                    <tr><td><span className="pd-code">join</span></td><td>BUS</td><td>A, B, out</td><td>low and high fields into a wider bus</td></tr>
+                    <tr><td><span className="pd-code">slice</span></td><td>BUS</td><td>in, out</td><td>the width-bit field starting at index</td></tr>
+                    <tr><td><span className="pd-code">pin</span></td><td>CHIPS</td><td>in, out</td><td>a chip&apos;s boundary leg</td></tr>
+                    <tr><td><span className="pd-code">comp</span></td><td>CHIPS</td><td>definition</td><td>a placed chip instance</td></tr>
                   </tbody>
                 </table>
               </div>

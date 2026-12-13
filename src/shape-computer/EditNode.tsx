@@ -5,7 +5,7 @@
 // stateless (it edits the parent program through those callbacks).
 
 import { COLOR } from "./evaluator";
-import { BUS_WIDTHS, FILE_OPS, GATE_OPS, GFX_OPS, INPUT_DEVICES, OPERATORS } from "./isa";
+import { BUS_WIDTHS, FILE_OPS, GATE_OPS, GFX_OPS, INPUT_DEVICES, OPERATORS, isBusWidth } from "./isa";
 import type { Node, Value } from "./types";
 
 export type EditNodeProps = {
@@ -136,6 +136,18 @@ export function EditNode({
                   style={{ borderColor: editing.width === w ? COLOR.split : undefined }}
                   onClick={() => setWidth(editing.id, w)}>{w}b</button>
               ))}
+              {/* arbitrary widths are supported (1..32 bits) — the buttons
+                  are the common sizes, this field takes the rest */}
+              <input className="mc-edit-input mc-edit-bits" type="number" min={1} max={32}
+                title="custom width in bits (1..32)"
+                placeholder="n"
+                value={editing.width ?? ""}
+                onChange={(e) => {
+                  const raw = e.target.value;
+                  if (raw === "") return;
+                  const w = Math.round(Number(raw));
+                  if (isBusWidth(w)) setWidth(editing.id, w);
+                }} />
             </div>
             <div className="mc-edit-hint">the declared signal width in bits (unsigned)</div>
           </div>

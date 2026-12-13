@@ -240,7 +240,13 @@ export function Machine({ active }: { active: boolean }) {
   const moveNode = (id: string, x: number, y: number) =>
     setProg((s) => ({ ...s, nodes: s.nodes.map((n) => (n.id === id ? { ...n, x, y } : n)) }));
   const delNode = (id: string) =>
-    setProg((s) => ({ nodes: s.nodes.filter((n) => n.id !== id), conns: s.conns.filter((c) => c.from !== id && c.to !== id) }));
+    setProg((s) => ({
+      nodes: s.nodes.filter((n) => n.id !== id),
+      conns: s.conns.filter((c) => c.from !== id && c.to !== id),
+      // keep every chip definition: deleting an instance must not
+      // invalidate the other instances (or the palette)
+      components: s.components,
+    }));
   const delConn = (id: string) => setProg((s) => ({ ...s, conns: s.conns.filter((c) => c.id !== id) }));
   const link = (from: string, to: string, portArg?: "A" | "B" | "C", fromPort?: string) =>
     setProg((s) => {
@@ -269,7 +275,9 @@ export function Machine({ active }: { active: boolean }) {
     stopAnim();
     rt.pause();
     rt.reset();
-    setProg({ nodes: program.nodes, conns: program.conns });
+    // components travel with the program: a canvas full of chip
+    // instances is useless without the definitions they refer to
+    setProg({ nodes: program.nodes, conns: program.conns, components: program.components });
     setOuts([]); setErrs([]); setActiveNodes(new Set()); setActiveConns(new Set()); setProduced({}); setSel(null);
     setView({ x: 0, y: 0, zoom: 1 });
   };
@@ -416,6 +424,12 @@ export function Machine({ active }: { active: boolean }) {
   // RUN — pause keeps every variable/display/the screen, and resume (or
   // STEP) continues from the exact same state.
   const DEBUG_FRAME_MS = 180; // per-event animation cadence (legacy RUN pace)
+  // Hardware ticks (chips, buses) emit far more events than a scalar
+  // program, so a fixed cadence would make one tick take minutes. Target a
+  // roughly constant tick playback (~0.9 s) while keeping small ticks at
+  // the legacy pace: the machine never feels stuck behind its highlight
+  // animation, and STEP stays responsive on large graphs.
+  const debugFrameMs = (events: number) => Math.max(16, Math.min(DEBUG_FRAME_MS, 900 / Math.max(1, events)));
   const startDebug = () => {
     if (timer.current) clearTimeout(timer.current);
     if (snap.status === "running") rt.pause(); // LOOP and debug are mutually exclusive
@@ -438,6 +452,7 @@ export function Machine({ active }: { active: boolean }) {
         return;
       }
       let i = 0;
+      const frame = debugFrameMs(r.evs.length);
       const aN = new Set<string>(), aC = new Set<string>();
       const prod: Record<string, Value> = {};
       const playEvents = () => {
@@ -457,7 +472,7 @@ export function Machine({ active }: { active: boolean }) {
           setErrs((p) => [...p, e.msg]);
           if (e.id) setActiveNodes(new Set([e.id]));
         }
-        timer.current = setTimeout(playEvents, DEBUG_FRAME_MS);
+        timer.current = setTimeout(playEvents, frame);
       };
       timer.current = setTimeout(playEvents, 40);
     };
@@ -505,6 +520,7 @@ export function Machine({ active }: { active: boolean }) {
     setOuts([]); setErrs([]);
     const r = rt.step();
     let i = 0;
+    const frame = debugFrameMs(r.evs.length);
     const aN = new Set<string>(), aC = new Set<string>();
     const prod: Record<string, Value> = { ...seed };
     const playEvents = () => {
@@ -523,7 +539,7 @@ export function Machine({ active }: { active: boolean }) {
         setErrs((p) => [...p, e.msg]);
         if (e.id) setActiveNodes(new Set([e.id]));
       }
-      timer.current = setTimeout(playEvents, DEBUG_FRAME_MS);
+      timer.current = setTimeout(playEvents, frame);
     };
     setRunning(true);
     timer.current = setTimeout(playEvents, 30);
@@ -751,6 +767,17 @@ export function Machine({ active }: { active: boolean }) {
     setProg((s) => {
       const prev = (s.components ?? []).find((d) => d.id === next.id);
       if (!prev) return s;
+      // pins removed or flipped cannot keep their outside wires: a wire to
+      // a pin that no longer exists would dangle, so it is pruned (the
+      // definition edit is the authoritative side of the boundary)
+      const gone = prev.nodes.filter((o) =>
+        o.kind === "pin" && !next.nodes.some((m) => m.id === o.id && m.kind === "pin"));
+      const flipped = next.nodes.filter((m) => {
+        if (m.kind !== "pin") return false;
+        const o = prev.nodes.find((x) => x.id === m.id);
+        return !!o && o.kind === "pin" && o.dir !== m.dir;
+      });
+      const stale = [...gone, ...flipped];
       const renames = new Map<string, string>();
       for (const m of next.nodes) {
         if (m.kind !== "pin") continue;
@@ -758,17 +785,51 @@ export function Machine({ active }: { active: boolean }) {
         if (old && (old.name ?? "") !== (m.name ?? "")) renames.set(old.name ?? "", m.name ?? "");
       }
       const instances = new Set(s.nodes.filter((n) => n.kind === "comp" && n.ref === next.id).map((n) => n.id));
-      const conns = s.conns.map((c) => {
-        if (instances.has(c.to) && renames.has(c.port ?? "")) return { ...c, port: renames.get(c.port ?? "") };
-        if (instances.has(c.from) && renames.has(c.fromPort ?? "")) return { ...c, fromPort: renames.get(c.fromPort ?? "") };
-        return c;
-      });
+      const conns = s.conns
+        .filter((c) => {
+          if (!instances.has(c.to) && !instances.has(c.from)) return true;
+          for (const pin of stale) {
+            if (pin.dir === "in" && instances.has(c.to) && c.port === (pin.name ?? "")) return false;
+            if (pin.dir === "out" && instances.has(c.from) && (c.fromPort ?? "out") === (pin.name ?? "")) return false;
+          }
+          return true;
+        })
+        .map((c) => {
+          if (instances.has(c.to) && renames.has(c.port ?? "")) return { ...c, port: renames.get(c.port ?? "") };
+          if (instances.has(c.from) && renames.has(c.fromPort ?? "")) return { ...c, fromPort: renames.get(c.fromPort ?? "") };
+          return c;
+        });
       return {
         ...s,
         components: (s.components ?? []).map((d) => (d.id === next.id ? next : d)),
         conns,
       };
     });
+  };
+  // discard a definition and every placed instance of it. A chip that is
+  // itself used inside another definition cannot be discarded (that would
+  // leave a dangling reference) — remove it from the outer chip first.
+  const deleteDef = (id: string) => {
+    const def = (prog.components ?? []).find((d) => d.id === id);
+    if (!def) return;
+    const users = (prog.components ?? []).filter((d) =>
+      d.id !== id && d.nodes.some((n) => n.kind === "comp" && n.ref === id));
+    if (users.length) {
+      setErrs([`ERROR: CHIP - "${def.name}" is used inside ${users.map((d) => `"${d.name}"`).join(", ")} (remove it there first)`]);
+      return;
+    }
+    if (!confirm(`Discard chip "${def.name}" and every placed instance?`)) return;
+    setProg((s) => {
+      const inst = new Set(s.nodes.filter((n) => n.kind === "comp" && n.ref === id).map((n) => n.id));
+      return {
+        ...s,
+        nodes: s.nodes.filter((n) => !inst.has(n.id)),
+        conns: s.conns.filter((c) => !inst.has(c.from) && !inst.has(c.to)),
+        components: (s.components ?? []).filter((d) => d.id !== id),
+      };
+    });
+    setChipOpen(null);
+    setErrs([]);
   };
   // encapsulate the current selection (shift-click multi-select, or the
   // single selected node) into a reusable chip + one placed instance
@@ -1238,6 +1299,18 @@ export function Machine({ active }: { active: boolean }) {
                     style={{ borderColor: selConn.width === w ? COLOR.split : undefined }}
                     onClick={() => setConnWidth(selConn.id, w)}>{w}b</button>
                 ))}
+                {/* any width 1..32 is legal (the parts support arbitrary
+                    bus widths); the buttons are just the common sizes */}
+                <input className="mc-edit-input mc-edit-bits" type="number" min={1} max={32}
+                  title="custom width in bits (1..32)"
+                  placeholder="n"
+                  value={selConn.width ?? ""}
+                  onChange={(e) => {
+                    const raw = e.target.value;
+                    if (raw === "") { setConnWidth(selConn.id, undefined); return; }
+                    const w = Math.round(Number(raw));
+                    if (isBusWidth(w)) setConnWidth(selConn.id, w);
+                  }} />
               </div>
               <div className="mc-edit-hint">
                 word = legacy untyped wire (any value). A declared width is a bus:
@@ -1290,6 +1363,7 @@ export function Machine({ active }: { active: boolean }) {
           activeConns={activeConns}
           prefix={chipPrefix}
           updateDef={updateDef}
+          onDelete={() => deleteDef(chipDef.id)}
           onClose={() => setChipOpen(null)}
         />
       )}

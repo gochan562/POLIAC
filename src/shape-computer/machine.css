@@ -560,6 +560,8 @@
   border-radius: 0;
 }
 .mc-edit-input:focus { border-color: var(--mc-fg-dim); }
+/* compact numeric field beside the common bus-width buttons */
+.mc-edit-bits { width: 62px; padding: 4px 6px; text-align: center; }
 
 .mc-edit-foot {
   padding: 8px 12px;
@@ -829,6 +831,12 @@
 /* --- chip inspector (ISA v3): open a component, see its real circuitry --- */
 .mc-chip-panel { width: min(1100px, 96vw); height: min(760px, 92vh); display: flex; flex-direction: column; }
 .mc-chip-hint { font-size: 10px; color: var(--mc-fg-faint, #5b6b82); margin-left: 12px; }
+.mc-chip-name-input {
+  background: transparent; border: 1px solid var(--mc-line, #1a2433);
+  color: var(--mc-fg, #b6c2d4); font: inherit; font-size: 12px;
+  letter-spacing: 0.1em; padding: 2px 6px; width: 160px; margin-left: 8px;
+}
+.mc-chip-name-input:focus { outline: none; border-color: var(--mc-fg-dim, #7fa0c0); }
 .mc-chip-tools {
   display: flex; align-items: center; gap: 8px; padding: 8px 12px;
   border-bottom: 1px solid var(--mc-line, #1a2433);

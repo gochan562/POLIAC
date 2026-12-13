@@ -13,13 +13,16 @@
 import { useEffect, useRef, useState } from "react";
 import { COLOR, path, pathMid, port, uid } from "./evaluator";
 import type { ComponentDef } from "./graph";
+import { BUS_WIDTHS, isBusWidth } from "./isa";
 import type { RuntimeSnapshot } from "./runtime";
 import type { Node, Value } from "./types";
 import { NodeSvg, inputPorts } from "./NodeSvg";
 import { EditNode } from "./EditNode";
 
-// the mini palette for building inside a chip (no control flow, no
-// nested instances — keeps recursion out by construction)
+// the mini palette for building inside a chip (no control flow — that is
+// top-level only). Other chips in the program can also be placed here:
+// nesting is real circuitry, and the list excludes this chip and every
+// chip that (transitively) contains it, so a cycle can never be built.)
 const CHIP_PAL: Array<{ label: string; make: (x: number, y: number) => Node }> = [
   { label: "VALUE", make: (x, y) => ({ id: uid("n"), kind: "value", x, y, value: { valueType: "int", value: 1 } }) },
   { label: "AND", make: (x, y) => ({ id: uid("n"), kind: "gate", x, y, op: "and" }) },
@@ -52,10 +55,11 @@ export type ChipEditorProps = {
   activeConns: Set<string>;
   prefix?: string;
   updateDef: (next: ComponentDef) => void;
+  onDelete: () => void;
   onClose: () => void;
 };
 
-export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns, prefix, updateDef, onClose }: ChipEditorProps) {
+export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns, prefix, updateDef, onDelete, onClose }: ChipEditorProps) {
   const [sel, setSel] = useState<string | null>(null);
   const [editId, setEditId] = useState<string | null>(null);
   const [dragConn, setDragConn] = useState<{ from: string; fromPort?: string; x: number; y: number } | null>(null);
@@ -72,6 +76,17 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
     return { x: (cx - (r?.left ?? 0) - v.x) / v.zoom, y: (cy - (r?.top ?? 0) - v.y) / v.zoom };
   };
   const byId = new Map(def.nodes.map((n) => [n.id, n]));
+  // chips that can legally be placed inside THIS one: never itself, and
+  // never a chip that already contains this one (directly or through a
+  // chain) — that would close a recursive definition
+  const references = (id: string, target: string, seen = new Set<string>()): boolean => {
+    if (id === target) return true;
+    if (seen.has(id)) return false;
+    seen.add(id);
+    const d = defs.find((x) => x.id === id);
+    return (d?.nodes ?? []).some((n) => n.kind === "comp" && n.ref ? references(n.ref, target, seen) : false);
+  };
+  const placeable = defs.filter((d) => d.id !== def.id && !references(d.id, def.id));
   const portOn = (node: Node, portName: string) => {
     if (node.kind === "comp") {
       const d = defs.find((x) => x.id === node.ref);
@@ -186,6 +201,21 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
   };
 
   const editing = editId ? byId.get(editId) : undefined;
+  // a selected wire opens the same width inspector the main canvas has —
+  // bus widths are part of the circuitry, so they must be editable here
+  const selConn = sel ? def.conns.find((c) => c.id === sel) : undefined;
+  const setConnWidth = (id: string, width: number | undefined) =>
+    updateDef({
+      ...def,
+      conns: def.conns.map((c) => {
+        if (c.id !== id) return c;
+        if (width === undefined) {
+          const { width: _drop, ...rest } = c;
+          return rest;
+        }
+        return { ...c, width };
+      }),
+    });
   const setName = (id: string, name: string) =>
     updateDef({ ...def, nodes: def.nodes.map((n) => (n.id === id ? { ...n, name } : n)) });
   const setValue = (id: string, value: Value) =>
@@ -203,15 +233,29 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
     <div className="mc-lib" onMouseDown={onClose}>
       <div className="mc-lib-panel mc-chip-panel" onMouseDown={(e) => e.stopPropagation()}>
         <div className="mc-lib-hdr">
-          <span>CHIP: {def.name}</span>
+          <span>CHIP:</span>
+          <input className="mc-chip-name-input" type="text" value={def.name} maxLength={16}
+            title="chip name (the palette label)"
+            onChange={(e) => updateDef({ ...def, name: e.target.value })} />
           <span className="mc-chip-hint">{def.nodes.length} nodes · {def.conns.length} wires · edits update every instance</span>
           <button className="mc-lib-close" onClick={onClose} title="close chip">×</button>
         </div>
         <div className="mc-chip-tools">
           <select value={palChoice} onChange={(e) => setPalChoice(e.target.value)} className="mc-chip-select">
             {CHIP_PAL.map((p) => <option key={p.label} value={p.label}>{p.label}</option>)}
+            {placeable.length > 0 && (
+              <optgroup label="CHIPS">
+                {placeable.map((d) => <option key={d.id} value={`chip:${d.id}`}>CHIP: {d.name}</option>)}
+              </optgroup>
+            )}
           </select>
           <button className="mc-btn mc-btn-ghost" onClick={() => {
+            if (palChoice.startsWith("chip:")) {
+              const d = placeable.find((x) => `chip:${x.id}` === palChoice);
+              if (!d) return;
+              updateDef({ ...def, nodes: [...def.nodes, { id: uid("n"), kind: "comp", x: 160, y: 160, ref: d.id }] });
+              return;
+            }
             const p = CHIP_PAL.find((q) => q.label === palChoice)!;
             updateDef({ ...def, nodes: [...def.nodes, p.make(160, 160)] });
           }}>ADD</button>
@@ -221,6 +265,8 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
               if (byId.has(sel)) delNode(sel);
               else delConn(sel);
             }}>DELETE</button>
+          <button className="mc-btn mc-btn-warn" onClick={onDelete}
+            title="remove this chip definition and every instance of it">DISCARD</button>
           <span className="mc-chip-hint">drag to move · drag from an out pin to wire · double-click to edit</span>
         </div>
         <svg ref={svgRef} className="mc-chip-canvas" onMouseDown={onCanvasMouseDown} onWheel={onWheel}>
@@ -270,6 +316,44 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
             ))}
           </g>
         </svg>
+        {selConn && (
+          <div className="mc-edit" onMouseDown={() => setSel(null)}>
+            <form className="mc-edit-form" onMouseDown={(e) => e.stopPropagation()}
+              onSubmit={(e) => { e.preventDefault(); setSel(null); }}>
+              <div className="mc-edit-hdr">WIRE</div>
+              <div className="mc-edit-row">
+                <label>WIDTH</label>
+                <div className="mc-edit-types">
+                  <button type="button" className={`mc-edit-type ${selConn.width === undefined ? "is-on" : ""}`}
+                    style={{ borderColor: selConn.width === undefined ? COLOR.op : undefined }}
+                    onClick={() => setConnWidth(selConn.id, undefined)}>word</button>
+                  {BUS_WIDTHS.map((w) => (
+                    <button key={w} type="button" className={`mc-edit-type ${selConn.width === w ? "is-on" : ""}`}
+                      style={{ borderColor: selConn.width === w ? COLOR.split : undefined }}
+                      onClick={() => setConnWidth(selConn.id, w)}>{w}b</button>
+                  ))}
+                  <input className="mc-edit-input mc-edit-bits" type="number" min={1} max={32}
+                    title="custom width in bits (1..32)" placeholder="n"
+                    value={selConn.width ?? ""}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      if (raw === "") { setConnWidth(selConn.id, undefined); return; }
+                      const w = Math.round(Number(raw));
+                      if (isBusWidth(w)) setConnWidth(selConn.id, w);
+                    }} />
+                </div>
+                <div className="mc-edit-hint">
+                  word = legacy untyped wire (any value). A declared width is a bus:
+                  unsigned integers only, range-checked end to end.
+                </div>
+              </div>
+              <div className="mc-edit-foot">
+                <button type="button" className="mc-btn mc-btn-warn" onClick={() => { delConn(selConn.id); setSel(null); }}>DELETE</button>
+                <button type="button" className="mc-btn" onClick={() => setSel(null)}>CLOSE</button>
+              </div>
+            </form>
+          </div>
+        )}
         {editing && (
           <EditNode editing={editing}
             onClose={() => setEditId(null)}

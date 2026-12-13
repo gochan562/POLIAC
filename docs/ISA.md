@@ -1,140 +1,170 @@
-# The POLIAC Instruction Set (ISA v2)
+# The POLIAC Instruction Set (ISA v3)
 
-The node system redesigned around a small set of general-purpose primitives
-(BASELINE §20). This document is the spec; `src/shape-computer/isa.ts` is
-its executable form — the single source of truth the evaluator, the runtime
-and the editor all derive from. Nothing here is new magic: every semantic
-rule below already existed; the redesign removes duplicated node kinds,
-unifies the state model, and centralizes the conventions.
+The node system is a small set of general-purpose primitives (BASELINE §20)
+plus a hardware layer: real Boolean gates, stateful parts, typed buses and
+reusable chips. This document is the spec; `src/shape-computer/isa.ts` is its
+executable form — the single source of truth the evaluator, the runtime, the
+editor and the serialization format all derive from.
 
-**16 node kinds.** Each has one clear purpose; composable into the rest.
+**26 node kinds.** Every one of them remains inspectable: a chip expands to
+ordinary gates and wires, and a bus is one declared multi-bit signal rather
+than a cosmetic bundle.
 
-## The audit that motivated it (v1 → v2)
-
-The v1 system had **20 kinds**, several of which duplicated each other:
-
-| v1 | problem | v2 |
-| --- | --- | --- |
-| `list` | a constant — exactly what `value` does with a list-typed value | **removed**, `value` covers it |
-| `key`, `keyev`, `mouse`, `time` | four kinds with an *identical* contract: named source, seeded by the runtime each tick, unknown channel reads 0. They differed only in which device they read | **one `in` node** — name is `DEV:CHANNEL` |
-| `read`/`write` vs `load`/`store` | two parallel state systems (named variables vs addressed cells) with copy-paste semantics | **one state space**: a string address names a variable, a non-negative integer addresses a cell; `read`/`write` are the static-name face, `load`/`store` the computed-address face |
-| port knowledge | duplicated in four places (evaluator `port()`, editor `inputPorts()`, per-kind JSX, the BFS readiness checks), drifting independently | **isa.ts** declares each kind's ports once; evaluator readiness, editor wiring validation and the waiting-error messages are all generated from it |
-| `op` immutable | a node's op (ADD, FREAD, RECT…) was fixed at creation | the edit modal picks from the isa.ts vocabulary (`setOp`) |
-
-Retained as distinct on purpose (not duplication): `print` (console log) vs
-`display` (named registers) vs `xy` (plotter) vs `gfx` (display) — different
-output devices, like real machines. `jump` kept alongside `jumpif` — both
-canonical control flow, and self-jumps are how regions loop. The 8 operator
-ops stay one node kind; several are derivable (`gt(a,b) ≡ lt(b,a)`,
-`neq ≡ 1−eq`) but symmetry beats pedantry — ops are configurations of one
-kind, not kinds.
-
-## The 16 kinds, by role
+## Kinds by role
 
 ### SOURCES — seed every tick, no inputs
 
-| kind | op | behavior |
-| --- | --- | --- |
-| `value` | — | a constant of any type: `int`, `number`, `string`, `list` |
-| `read` | — | variable read (static `name`); resolves the tick-start value, default int 0 |
-| `in` | — | hardware input read; `name` = `DEV:CHANNEL` (see channels below); unknown channel/device reads int 0 — lenient I/O, input never errors |
-| `label` | — | names a region; seeds its own name string (the jump-target namespace) |
+| kind | behavior |
+| --- | --- |
+| `value` | a constant of any type: `int`, `number`, `string`, `list` |
+| `read` | variable read (static `name`); resolves the tick-start value, default int 0 |
+| `in` | hardware input read; `name` = `DEV:CHANNEL`; unknown channel/device reads int 0 |
+| `label` | names a region; seeds its own name string (the jump-target namespace) |
 
-`in` channels: `KEY:<name>` (1 while held — level), `KEYEV:<name>` (1 if
-pressed this tick — edge) with `KEYEV:LAST` → the pressed key's name as a
-string, `MOUSE:X / Y / L / M / R / CLK` (position, button levels, click
-edge), `TIME:TICKS / MS / SEC / DT` (tick counter, int ms since reset,
-fractional seconds, ms since the previous tick). **New hardware will be new
-channels, never new node kinds.**
+`in` channels: `KEY:<name>` (1 while held), `KEYEV:<name>` (1 on the press
+edge) with `KEYEV:LAST` → the key's name, `MOUSE:X / Y / L / M / R / CLK`,
+`TIME:TICKS / MS / SEC / DT`. New hardware is a new channel, never a new
+node kind.
 
 ### COMPUTE — pure, one value out
 
 | kind | ops | behavior |
 | --- | --- | --- |
-| `operator` | `add sub multiply divide lt gt eq neq` | binary ALU. Numeric with int/float typing (int∘int→int; add is also string-concat and list-concat); comparisons yield int 1/0; divide by zero errors |
-| `if` | — | the value mux: `in` (numeric, nonzero = true) ? `A` : `B` |
-| `load` | — | state read by **value address** (port A): non-negative integer → memory cell, string → named variable; uninitialized reads int 0 |
-| `file` | `read write delete rename mkdir list exists` | disk op: `read`/`list`/`exists` produce values, `write`/`delete`/`rename`/`mkdir` commit mutations after the tick (returns 1/bytes) |
+| `operator` | `add sub multiply divide lt gt eq neq` | binary ALU with int/float typing; comparisons yield int 1/0; divide by zero errors |
+| `if` | — | value mux: `in` nonzero ? `A` : `B` |
+| `load` | — | state read by **value address**: non-negative integer → memory cell, string → named variable |
+| `file` | `read write delete rename mkdir list exists` | disk op; reads resolve against the tick-start disk, mutations commit after the tick |
+
+### LOGIC — real 1-bit circuitry (v3)
+
+Gates are truth tables over strict bits: every input must be **exactly**
+int 0 or 1. Numeric truthiness belongs to `if`, not to a gate.
+
+| kind | ports | behavior |
+| --- | --- | --- |
+| `gate` | `A`, `B` (not: `in`) → `out` | `and or not xor nand nor xnor` |
+| `dff` | `A` = D, `B` = CLK → `Q`, `nQ` | transparent while CLK is 1; captures on the falling edge |
+| `reg` | `A` = data bus, `B` = load → `Q` | captures `A` when load is 1; width 1..32 |
+| `mux` | `in` = sel, `A` = data0, `B` = data1 → `out` | sel 0 → A, sel 1 → B |
+| `demux` | `in` = data, `A` = sel → `Y0`, `Y1` | routes to one of two outputs (the other reads 0) |
+
+`dff` and `reg` are the state boundary: `Q` reads the TICK-START state, and
+the capture commits at the tick boundary (`ffNext`). Clocked feedback such
+as Q → logic → D is therefore legal circuitry, not a combinational cycle.
+Independent instances of one chip never share flip-flops or registers.
+
+### BUSES — typed multi-bit wires (v3)
+
+A connection may declare `width` 1..32. An undeclared wire is the legacy
+word wire (any value, no range check). A declared bus carries **unsigned
+integers** only: the value must be an integer in `[0, 2^width - 1]`, checked
+on delivery and at every width-typed output. All bus math is arithmetic
+(`Math.pow`, floor, modulo) because JavaScript bitwise operators are signed
+32-bit.
+
+| kind | ports | behavior |
+| --- | --- | --- |
+| `split` | `in` = bus (exactly `width` bits) → `b0 … b{width-1}` | one 1-bit output pin per bit, LSB first |
+| `join` | `A` = low bits, `B` = high bits → `out` | result width = wire A width + wire B width; both wires must declare widths |
+| `slice` | `in` = bus → `out` | taps the `width`-bit field starting at `index`; the input bus must be at least `index + width` wide |
+
+The editor draws each bus as one thicker path labelled `×N`, and the wire
+inspector declares its width (the common sizes are buttons; any width
+1..32 is accepted by the numeric field). Width mismatches are refused both
+interactively and at execution (`ERROR: WIDTH` / `ERROR: BUS`).
+
+### CHIPS — reusable circuitry (v3)
+
+`comp` is an instance of a `ComponentDef` stored on the program. A
+definition is ordinary circuitry plus boundary `pin` nodes (`dir` in/out,
+`name` = pin name); pins survive expansion as real pass-through elements.
+Clicking an instance in the editor and choosing CHIP (or double-clicking an
+instance) opens the definition: every gate and wire is visible and editable,
+and edits update every instance.
+
+- **Encapsulation** lifts the selected nodes and their internal wires into a
+  definition, turns every crossing wire into an input or output leg, and
+  leaves one placed instance wired exactly where the selection was.
+- **Nesting** is allowed: a definition may place other chips. Recursion is
+  not: a definition that contains itself, directly or transitively, is an
+  expansion error (and the chip editor excludes candidates that would close
+  a cycle).
+- **Control flow stays top-level.** `label`, `jump` and `jumpif` cannot be
+  encapsulated; a chip is data-path circuitry, not a hidden function.
+- **Expansion** prefixes inner ids `${instanceId}§${innerId}` so events map
+  back to the owning instance. The runtime collapses internal events onto
+  the instance, keeping one highlight per chip per tick.
 
 ### SINKS — fire once when inputs complete; effects commit after the tick
 
 | kind | behavior |
 | --- | --- |
 | `write` | variable write (static `name`) |
-| `store` | state write by **value address** (A = address, B = value): integer → cell, string → variable — `write` is the static-name form of exactly this |
+| `store` | state write by value address: integer → cell, string → variable |
 | `print` | console output (the OUTPUT strip) |
 | `display` | named output register (the STAGE readouts) |
-| `xy` | plotter output (A = x, B = y — the XY trace) |
-| `gfx` | display command: `cls pen px rect line circle text` — rasterized after the tick in emission order (painter's algorithm) |
+| `xy` | plotter output (A = x, B = y) |
+| `gfx` | display command: `cls pen px rect line circle text`, rasterized after the tick in emission order |
 
 ### CONTROL — regions + the program counter (§12)
 
 | kind | behavior |
 | --- | --- |
 | `label` | entry = the first label; a label's region is everything it reaches |
-| `jump` | `in` = activation (any value), `A` = target label name |
-| `jumpif` | `in` = condition, `A` = true target, `B` = false target (**optional**: absent B on false = fall off = halt) |
+| `jump` | `in` = activation, `A` = target label name |
+| `jumpif` | `in` = condition, `A` = true target, `B` = false target (optional; falling off halts) |
 
 ## The one state space
 
 Variables and memory cells are one store with two address forms:
 
-- `read x` ≡ `load` with the constant address `"x"`; `write x v` ≡ `store`
-  at `"x"` — the ergonomic, static-name face.
-- `load`/`store` take the address as a **value**, so it can be computed
-  mid-graph: `mem[i]` (arrays, data structures — integer addressing), or a
-  **runtime-computed variable name** (string concat → load: dynamic named
-  state).
+- `read x` is `load` with the constant address `"x"`; `write x v` is `store`
+  at `"x"` — the static-name face.
+- `load`/`store` take the address as a value, so it can be computed
+  mid-graph: `mem[i]` (integer addressing) or a runtime-computed variable
+  name (string addressing).
 
-All four share the same tick discipline: reads resolve the tick-start
-snapshot, writes/stores commit after evaluation (a same-tick load of what
-you stored sees the old value — state exists at tick boundaries), and all
-default to int 0 when uninitialized.
+All share the tick discipline: reads resolve the tick-start snapshot,
+writes/stores commit after evaluation (a same-tick load of what you stored
+sees the old value), and uninitialized state reads int 0.
 
-## Conventions (the consistency contract)
+## Conventions
 
 - **Ports.** Every kind's inputs are declared once in `isa.ts`
-  (`inputsOf`), op-aware for `operator`/`file`/`gfx`. The evaluator's
-  firing condition, the editor's legal wiring targets, and the
-  `ERROR: <NODE> - waiting for N input(s)` messages are all derived from
-  that table — they cannot disagree. Geometry (`port()` in evaluator.ts)
-  is the only other piece: sources are circles with one `out`; two-input
-  nodes put A top / B bottom; activation `in` on the left.
-- **Types.** `int` / `number` / `string` / `list`. Predicates and
-  conditions are numeric (nonzero = true). Coordinates, pen colors,
-  addresses-as-integers must be integers. Type mismatches are errors that
-  abort the tick (partial effects still land — the writes policy).
-- **Errors.** One format — `ERROR: <NAME> - <problem>` — where NAME is the
-  op when the op *is* the node (`ADD`, `FREAD`, `GFX RECT`) and the kind
-  otherwise (`IF`, `LOAD`…). Invalid accesses (bad addresses, non-numeric
-  conditions, unknown jump targets) abort the tick. Unseeded input
-  sources are silent; their consumers report waiting.
-- **I/O leniency.** Input hardware never errors — unknown channels read 0.
-  Output hardware validates strictly (errors abort the tick).
-- **Commit discipline.** `write`, `store`, `file` mutations, `gfx`
-  rasterization all commit after the tick, in acceptance order.
-- **Node configuration.** `value` (a Value), `name` (read/write/in/display/
-  label), `op` (operator/file/gfx) — all editable in the modal; ops are
-  picked from the isa.ts vocabulary.
-- **Visual.** Palette grouped by role (VALUES / STATE / COMPUTE / CONTROL /
-  INPUT / OUTPUT / SCREEN / DISK); one color per kind (`COLOR`), types
-  color constants by their value type.
+  (`inputsOf`), op-aware for `operator`/`file`/`gfx`; outputs come from
+  `outPinsOf` (multi-output parts: DFF `Q`/`nQ`, register `Q`, DEMUX
+  `Y0`/`Y1`, SPLIT `b0..bn`). Firing, legal wiring targets and waiting
+  messages all derive from that table.
+- **Types.** `int` / `number` / `string` / `list`. Predicates and conditions
+  are numeric (nonzero = true). Gate inputs are strict bits. Coordinates,
+  pen colors and integer addresses must be integers. Type mismatches abort
+  the tick; partial effects still land (the writes policy).
+- **Errors.** One format, `ERROR: <NAME> - <problem>`, where NAME is the op
+  when the op is the node (`ADD`, `FREAD`, `GFX RECT`) and the kind otherwise
+  (`IF`, `LOAD`). Width faults use `ERROR: WIDTH` (part/wire disagreement)
+  and `ERROR: BUS` (value does not fit or is not an unsigned integer).
+- **I/O leniency.** Input hardware never errors; unknown channels read 0.
+  Output hardware validates strictly.
+- **Commit discipline.** `write`, `store`, file mutations, `gfx`
+  rasterization, flip-flop/register captures and display registers all
+  commit after the tick, in acceptance order.
+- **Visual.** Palette grouped by role (VALUES / STATE / COMPUTE / LOGIC /
+  CONTROL / INPUT / OUTPUT / SCREEN / DISK / BUS / CHIPS); one color per
+  kind, types color constants by value type.
 
 ## Universality
 
-Nothing was lost — the minimal core is unchanged: `eq`+`add`+`sub`+`if`+
-`jump` on variables already compile Minsky two-counter machines (minsky.ts,
-§13), and the unified state space strictly *extends* what load/store could
-address. Complex computations, loops, data structures (integer-addressed
-arrays — demo `array`), dynamic named state (demo `bank`), interactive
-applications (`paint`, `kbd`, `move`, `bouncy`), and hardware interaction
-(gfx/file/in) all run on the 16 kinds.
+The minimal core is unchanged: `eq`+`add`+`sub`+`if`+`jump` on variables
+compiles Minsky two-counter machines, and the unified state space strictly
+extends what load/store could address. The hardware layer adds nothing
+opaque: a chip expands to gates, a bus is an integer on a wire with a
+declared width, and a register is a DFF with a wider capture.
 
-## Migration notes
+## Migration notes (v2 → v3)
 
-No persisted-program surface exists (nothing is saved outside the repo), so
-the migration was in-repo only: demos and tests rewritten
-(`list`→`value`, `key`/`keyev`/`mouse`/`time`→`in` with `DEV:CHANNEL`
-names), and one documented semantic change: **string addresses to
-load/store are now valid** (they name variables) instead of errors. The
-`stores` result/events widened to `addr: number | string`.
+No persisted-program surface is invalidated: v1 `.pol` files remain
+readable, and the encoder still emits v1 bytes for programs that use none of
+the new features. Programs using gates, stateful parts, bus widths, named
+ports or chips are written as format v2 (see `docs/SCS-FORMAT.md`). The
+existing 16 kinds keep their v2 semantics; `HARDWARE_DEMOS` (`RIPPLE8`,
+`BANK4`) are the reference builds for the new layer.

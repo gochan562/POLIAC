@@ -8,7 +8,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { COLOR, evaluate, poly, star } from "@/shape-computer/evaluator";
 import { FILE_OPS, GFX_OPS, INPUT_DEVICES, OPERATORS } from "@/shape-computer/isa";
 import { applyGfxCmds, newScreen, PALETTE, PALETTE_RGB } from "@/shape-computer/screen";
-import type { GfxCmd, GfxOp, Operator, Value } from "@/shape-computer/types";
+import type { ComponentDef } from "@/shape-computer/graph";
+import type { Connection, GfxCmd, GfxOp, Node, Operator, Value } from "@/shape-computer/types";
 import { NodeCanvas, useTickWave } from "./canvas";
 import { cyclic, GALLERY, onePlusOne, waveDemo } from "./programs";
 
@@ -131,7 +132,7 @@ export function Anatomy() {
           <div className="pd-step-n">1</div>
           <div className="pd-step-b">
             <div className="pd-step-t">a kind</div>
-            <div className="pd-step-d">What it is. One of 16: <span className="pd-code">value</span>, <span className="pd-code">operator</span>, <span className="pd-code">write</span>, <span className="pd-code">jump</span>…</div>
+            <div className="pd-step-d">What it is. One of 26: <span className="pd-code">value</span>, <span className="pd-code">operator</span>, <span className="pd-code">write</span>, <span className="pd-code">jump</span>…</div>
           </div>
         </div>
         <div className="pd-step">
@@ -239,7 +240,7 @@ export function EditorMap() {
         </div>
         <div className="pd-ed-canvas" style={{ padding: 6 }}>
           <div style={{ position: "absolute", top: 8, left: 10 }} className="pd-ed-tag">③ top bar: files + run controls</div>
-          <div style={{ position: "absolute", top: 52, left: 4, width: 108 }} className="pd-ed-tag">① palette: all 16 kinds, grouped</div>
+          <div style={{ position: "absolute", top: 52, left: 4, width: 108 }} className="pd-ed-tag">① palette: all 26 kinds, grouped</div>
           <div style={{ position: "absolute", bottom: 42, right: 10 }} className="pd-ed-tag">② canvas: place + wire</div>
           <div style={{ paddingTop: 76, paddingBottom: 10 }}>
             <NodeCanvas uid="editor-map" nodes={onePlusOne().nodes} conns={onePlusOne().conns} />
@@ -305,7 +306,7 @@ export function NodeGallery() {
                   {e.config && <span style={{ color: "var(--p-faint)", fontSize: 10 }}>config: {e.config}</span>}
                 </div>
                 <div style={{ maxWidth: 300, margin: "0 auto" }}>
-                  <NodeCanvas uid={`gal-${e.node.id}`} nodes={[e.node]} conns={[]} portLabels />
+                  <NodeCanvas uid={`gal-${e.node.id}`} nodes={[e.node]} conns={[]} defs={e.defs} portLabels />
                 </div>
                 <div className="pd-card-d">
                   {e.behavior}
@@ -592,5 +593,51 @@ export function ErrorStrip({ msg }: { msg: string }) {
     <div className="pd-term" style={{ border: "1px solid var(--p-line)" }}>
       <span className="pd-term-err">{msg}</span>
     </div>
+  );
+}
+
+// -------------------------------------------------- §6 buses and chips
+
+// a 4-bit bus split into bits, two of which are re-joined into a 2-bit bus
+export function BusDiagram() {
+  const nodes: Node[] = [
+    { id: "bv", kind: "value", x: 60, y: 90, value: { valueType: "int", value: 11 } },
+    { id: "bs", kind: "split", x: 220, y: 90, width: 4 },
+    { id: "bj", kind: "join", x: 430, y: 90 },
+    { id: "bp", kind: "print", x: 590, y: 90 },
+  ];
+  const conns: Connection[] = [
+    { id: "bc1", from: "bv", to: "bs", port: "in", width: 4 },
+    { id: "bc2", from: "bs", to: "bj", port: "A", fromPort: "b0", width: 1 },
+    { id: "bc3", from: "bs", to: "bj", port: "B", fromPort: "b1", width: 1 },
+    { id: "bc4", from: "bj", to: "bp", width: 2 },
+  ];
+  return <NodeCanvas uid="bus-diagram" nodes={nodes} conns={conns} portLabels />;
+}
+
+// one chip from the outside and from the inside: the same circuitry
+const ADDER_DEF: ComponentDef = {
+  id: "docs_adder",
+  name: "ADDER",
+  nodes: [
+    { id: "pa", kind: "pin", x: 110, y: 90, dir: "in", name: "A" },
+    { id: "pb", kind: "pin", x: 110, y: 160, dir: "in", name: "B" },
+    { id: "padd", kind: "operator", x: 290, y: 125, op: "add" },
+    { id: "py", kind: "pin", x: 450, y: 125, dir: "out", name: "Y" },
+  ],
+  conns: [
+    { id: "pi1", from: "pa", to: "padd", port: "A" },
+    { id: "pi2", from: "pb", to: "padd", port: "B" },
+    { id: "pi3", from: "padd", to: "py", port: "in" },
+  ],
+};
+
+export function ChipDiagram({ inside }: { inside?: boolean }) {
+  const nodes: Node[] = inside
+    ? ADDER_DEF.nodes
+    : [{ id: "inst", kind: "comp", x: 120, y: 120, ref: ADDER_DEF.id }];
+  return (
+    <NodeCanvas uid={inside ? "chip-inside" : "chip-outside"} nodes={nodes}
+      conns={inside ? ADDER_DEF.conns : []} defs={[ADDER_DEF]} portLabels />
   );
 }

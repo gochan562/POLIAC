@@ -5,6 +5,7 @@
 // real editor.
 
 import type { Connection, Node, Program, Value } from "@/shape-computer/types";
+import type { ComponentDef } from "@/shape-computer/graph";
 
 const n = (id: string, kind: Node["kind"], x: number, y: number, extra: Partial<Node> = {}): Node => ({
   id, kind, x, y, ...extra,
@@ -214,7 +215,7 @@ export const cyclic = (): Program => ({
   ],
 });
 
-// The 16 node kinds of the ISA (§6 reference gallery data)
+// The 26 node kinds of the ISA (§6 reference gallery data)
 export type GalleryEntry = {
   kind: Node["kind"];
   name: string;
@@ -223,6 +224,7 @@ export type GalleryEntry = {
   ports: string;
   behavior: string;
   node: Node;
+  defs?: ComponentDef[];             // chip definitions, for comp pin names
   note?: string;
 };
 
@@ -233,6 +235,20 @@ const g = (
   kind, name, group, ports, behavior, config, note,
   node: { id: `g_${kind}${config ? `_${config}` : ""}`, kind, x: 170, y: 70, ...node },
 });
+
+// A tiny chip definition used by the §6 gallery: three pins in, two out.
+const GAL_FULLADD: ComponentDef = {
+  id: "gal_fulladd",
+  name: "FULLADD",
+  nodes: [
+    { id: "ga", kind: "pin", x: 120, y: 90, dir: "in", name: "A" },
+    { id: "gb", kind: "pin", x: 120, y: 150, dir: "in", name: "B" },
+    { id: "gc", kind: "pin", x: 120, y: 210, dir: "in", name: "CI" },
+    { id: "gs", kind: "pin", x: 320, y: 120, dir: "out", name: "S" },
+    { id: "go", kind: "pin", x: 320, y: 180, dir: "out", name: "CO" },
+  ],
+  conns: [],
+};
 
 export const GALLERY: GalleryEntry[] = [
   // SOURCES
@@ -267,6 +283,29 @@ export const GALLERY: GalleryEntry[] = [
     {}, "no config"),
   g("gfx", "gfx", "SINKS", "per op", "Emits one drawing command for the 64×64 screen, rasterized after the tick.",
     { op: "rect" }, "op: cls pen px rect line circle text"),
+  // LOGIC
+  g("gate", "gate", "LOGIC", "A, B, one output (not: in)", "A real Boolean truth table over strict 1-bit inputs. Values must be exactly 0 or 1; numeric truthiness belongs to if.",
+    { op: "and" }, "op: and or not xor nand nor xnor"),
+  g("dff", "dff", "LOGIC", "A (D), B (clk) → Q, nQ", "A flip-flop. Q reads the tick-start state; the capture commits at the tick boundary on the falling clock edge.",
+    {}, "no config", "Clock feedback is legal circuitry, not a combinational cycle."),
+  g("reg", "reg", "LOGIC", "A (data), B (load) → Q", "A flip-flop widened to a bus: captures A while load is 1, holds it otherwise. Width 1..32 bits.",
+    { width: 8 }, "width in bits (1..32)"),
+  g("mux", "mux", "LOGIC", "in (sel), A, B, one output", "A 1-bit selector: sel 0 passes A, sel 1 passes B. Data can be words or buses.",
+    {}, "no config"),
+  g("demux", "demux", "LOGIC", "in (data), A (sel) → Y0, Y1", "Routes the input to one of two outputs; the other reads 0. The write-select of a register file.",
+    {}, "no config"),
+  // BUS
+  g("split", "split", "BUS", "in (bus) → b0 … bn", "Breaks one bus into its individual bits, LSB first. The input wire must be exactly width bits wide.",
+    { width: 8 }, "width in bits (1..32)"),
+  g("join", "join", "BUS", "A (low), B (high), one output", "Assembles a wider bus from two fields. The result width is the sum of the two declared wire widths.",
+    {}, "no config", "Both input wires must declare widths."),
+  g("slice", "slice", "BUS", "in (bus), one output", "Taps a width-bit field starting at index, without splitting the rest of the bus. The input must be at least index + width bits.",
+    { width: 3, index: 3 }, "width, index"),
+  // CHIPS
+  g("pin", "pin", "CHIPS", "in, one output", "A chip's boundary leg. In a definition it is where data enters or leaves; expansion keeps it as a real pass-through element.",
+    { dir: "in", name: "A" }, "name, dir: in / out"),
+  { ...g("comp", "comp", "CHIPS", "resolved from the definition", "An instance of a chip definition: ordinary gates and wires with a name. Double-click it in the editor to inspect and edit the circuitry.",
+    { ref: "gal_fulladd" }, "ref: a definition"), defs: [GAL_FULLADD] },
   // CONTROL
   g("jump", "jump", "CONTROL", "in (activation), A (target)", "Next tick, execution continues at the target label's region.",
     {}, "no config"),

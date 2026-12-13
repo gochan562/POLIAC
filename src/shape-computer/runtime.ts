@@ -33,7 +33,7 @@
 // tick DRAINS the queues at tick start, so `in` KEYEV/MOUSE-CLK reads see
 // "what happened since the previous tick".
 
-import type {Node, Program, Result, Value} from "./types";
+import type {Ev, Node, Program, Result, Value} from "./types";
 import {evaluate} from "./evaluator";
 import {parseChannel} from "./isa";
 import {applyFsOp, fsWalk, newFs, type FsDir, type FsEntry} from "./fs";
@@ -358,6 +358,46 @@ export class Runtime {
         this.notify();
     }
 
+    // Chips expand into their gates at evaluation time, so a tick can emit
+    // events for every internal node of every placed instance. The editor
+    // only draws the instance (its internals live in the chip view), so
+    // those events are collapsed onto the instance id and de-duplicated:
+    // one flash per chip per tick instead of hundreds of invisible ones.
+    // Boundary outputs are still surfaced through `produced` and `outs`.
+    private compactEvents(evs: Ev[]): Ev[] {
+        if (!evs.some((e) => ("id" in e && e.id?.includes("§")))) return evs;
+        const out: Ev[] = [];
+        const seen = new Set<string>();
+        const push = (e: Ev, key: string) => {
+            if (seen.has(key)) return;
+            seen.add(key);
+            out.push(e);
+        };
+        for (const e of evs) {
+            if (e.type === "node" || e.type === "conn") {
+                if (e.id.includes("§")) {
+                    const top = e.id.split("§")[0];
+                    push({ type: "node", id: top }, `n:${top}`);
+                } else push(e, `${e.type}:${e.id}`);
+                continue;
+            }
+            if (e.type === "produce") {
+                if (e.id.includes("§")) continue; // internals have no bubble
+                push(e, `p:${e.id}`);
+                continue;
+            }
+            if (e.type === "err") {
+                if (e.id?.includes("§")) {
+                    const top = e.id.split("§")[0];
+                    push({ ...e, id: top }, `e:${top}:${e.msg}`);
+                } else push(e, `e:${e.id ?? ""}:${e.msg}`);
+                continue;
+            }
+            out.push(e);
+        }
+        return out;
+    }
+
     // Execute exactly one tick of the loaded program and return its
     // result. Works in any status; a running clock keeps its schedule.
     step(): Result {
@@ -403,6 +443,7 @@ export class Runtime {
                 else if (n.kind === "in") injects.set(n.id, this.readInput(n.name ?? "", tickInput));
             }
             r = evaluate(this.prog, view, flow ? this.pc! : undefined, this.fsRoot, { injects, ff: this.ff });
+            r.evs = this.compactEvents(r.evs);
         }
         // commit writes/stores after evaluation — same-tick reads/loads see
         // the old value. Stores route by address type: an integer address

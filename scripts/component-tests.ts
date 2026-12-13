@@ -138,6 +138,14 @@ console.log("\n[4] nested chips + recursion guards");
   };
   const r = evaluate(p);
   check("nested NOT → NOT through a chip of chips (0 → 0)", r.outs[0]?.value === 0 && r.errs.length === 0, r.errs.join("|"));
+  // the whole hierarchy survives a .pol round trip: definitions, nested
+  // references, inner pins and wires
+  const back = decode(encode(p, META));
+  check("nested chip definitions serialize and reopen",
+    (back.program.components?.length ?? 0) === 2 &&
+    evaluate(back.program).outs[0]?.value === 0 &&
+    evaluate(back.program).errs.length === 0,
+    JSON.stringify(back.program.components?.map((d) => d.name)));
   // recursive definition: a chip containing itself
   const rec: Program = {
     nodes: [n("inst", "comp", { ref: "self" })],
@@ -234,6 +242,58 @@ console.log("\n[7] BANK4 (the library's 4×4-bit register file)");
   rt4.load(BANK4.program);
   rt4.step(); rt4.step();
   check("a fresh runtime with the same program is independent (R0 = 9 again)", rt4.step().outs[0]?.value === 9);
+}
+
+console.log("\n[8] a bus crosses a chip boundary through its pin legs");
+{
+  // PASS8: IN pin → OUT pin, no logic. The value is a bus on both wires.
+  const passChip = {
+    id: "pass8", name: "PASS8",
+    nodes: [
+      n("a", "pin", { dir: "in", name: "A" }),
+      n("y", "pin", { dir: "out", name: "Y" }),
+    ],
+    conns: [{ id: "i", from: "a", to: "y", port: "in", width: 8 }],
+  };
+  const p: Program = {
+    nodes: [val("v", 200), n("inst", "comp", { ref: "pass8" }), n("p", "print")],
+    conns: [
+      { id: "c1", from: "v", to: "inst", port: "A", width: 8 },
+      { id: "c2", from: "inst", to: "p", fromPort: "Y", width: 8 },
+    ],
+    components: [passChip],
+  };
+  const r = evaluate(p);
+  check("an 8-bit bus flows through a chip's input and output legs",
+    r.outs[0]?.value === 200 && r.errs.length === 0, r.errs.join("|"));
+  // and the width discipline still applies across the boundary
+  const bad: Program = {
+    ...p,
+    conns: [
+      { id: "c1", from: "v", to: "inst", port: "A", width: 8 },
+      { id: "c2", from: "inst", to: "p", fromPort: "Y", width: 4 },
+    ],
+  };
+  check("a width mismatch at a chip leg is refused",
+    evaluate(bad).errs.some((m) => m.startsWith("ERROR: BUS")));
+}
+
+console.log("\n[9] the runtime collapses chip-internal events onto the instance");
+{
+  const rt = new Runtime();
+  rt.load({
+    nodes: [val("v", 1), n("inst", "comp", { ref: "notchip" }), n("p", "print")],
+    conns: [
+      { id: "c1", from: "v", to: "inst", port: "A" },
+      { id: "c2", from: "inst", to: "p", fromPort: "Y" },
+    ],
+    components: [notChip()],
+  });
+  const r = rt.step();
+  const ids = r.evs.flatMap((e) => ("id" in e && e.id ? [e.id] : []));
+  check("no internal (§) id leaks into the editor's events", ids.every((id) => !id.includes("§")), ids.join(","));
+  check("the chip instance itself is highlighted", ids.includes("inst"));
+  check("the collapsed tick still produces the right output", r.outs[0]?.value === 0 && r.errs.length === 0);
 }
 
 console.log(`\n========== COMPONENT TESTS: ${pass} passed, ${fail} failed ==========`);

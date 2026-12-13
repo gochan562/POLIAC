@@ -219,6 +219,33 @@ console.log("\n[7] runtime integration: an 8-bit register counts through its bus
   check("8-bit reg + adder counts 1,2,3", JSON.stringify(seq) === "[1,2,3]", JSON.stringify(seq));
 }
 
+console.log("\n[8] arbitrary widths (1..32), not just the standard word sizes");
+{
+  const split3 = (v: number, pin: string) => evaluate({
+    nodes: [val("v", v), n("s", "split", { width: 3 }), n("p", "print")],
+    conns: [wire("c1", "v", "s", { width: 3 }), { id: "c2", from: "s", to: "p", fromPort: pin }],
+  });
+  // 0b101 = 5
+  check("3-bit split b0 of 5 = 1", split3(5, "b0").outs[0]?.value === 1);
+  check("3-bit split b1 of 5 = 0", split3(5, "b1").outs[0]?.value === 0);
+  check("3-bit split b2 of 5 = 1", split3(5, "b2").outs[0]?.value === 1);
+  check("3-bit split refuses 8 (overflow)", split3(8, "b0").errs.some((m) => m.startsWith("ERROR: BUS")));
+  const j = evaluate({
+    nodes: [val("lo", 5), val("hi", 2), n("j", "join"), n("p", "print")],
+    conns: [
+      wire("c1", "lo", "j", { port: "A", width: 3 }),
+      wire("c2", "hi", "j", { port: "B", width: 3 }),
+      wire("c3", "j", "p", { width: 6 }),
+    ],
+  });
+  check("join 3+3 bits → 6-bit bus (5 + 2·8 = 21)", j.outs[0]?.value === 21 && j.errs.length === 0, j.errs.join("|"));
+  const s = evaluate({
+    nodes: [val("v", 0b101101), n("s", "slice", { width: 3, index: 3 }), n("p", "print")],
+    conns: [wire("c1", "v", "s", { width: 6 }), wire("c2", "s", "p", { width: 3 })],
+  });
+  check("slice 3 bits at index 3 of 0b101101 = 0b101", s.outs[0]?.value === 5 && s.errs.length === 0, s.errs.join("|"));
+}
+
 console.log(`\n========== BUS TESTS: ${pass} passed, ${fail} failed ==========`);
 if (failures.length) { console.log("Failures:"); failures.forEach((f) => console.log("  - " + f)); }
 process.exit(fail === 0 ? 0 : 1);
