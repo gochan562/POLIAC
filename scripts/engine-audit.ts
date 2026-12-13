@@ -22,10 +22,10 @@ const SV = (v: string): Value => ({ valueType: "string", value: v });
 const fmt = (vs?: Value[]) => (vs ?? []).map((v) => `${v.valueType}:${v.value}`).join(", ") || "(none)";
 
 // ---- 1. `read` INSIDE a component gets the runtime's variable value? ------
-// The Runtime builds `injects` by iterating the TOP-LEVEL node list
-// (runtime.ts step(): `for (const n of this.prog.nodes)`). Component
-// contents are expanded under `${inst}§` ids, so a read node inside a chip
-// is never in that map and falls back to its own (undefined) `.value`.
+// Before P3, Runtime built `injects` from the TOP-LEVEL node list while the
+// evaluator saw component contents under `${inst}§` ids. P3 now resolves the
+// injection targets over the expanded flat graph, so the chip source receives
+// the same tick-start variable as a top-level source.
 {
     const inner: Node[] = [
         { id: "r", kind: "read", x: 0, y: 0, name: "x" },
@@ -57,11 +57,12 @@ const fmt = (vs?: Value[]) => (vs ?? []).map((v) => `${v.valueType}:${v.value}`)
     const r = rt.step();
     check("chip-internal `read` sees the variable (expect 7)", fmt(r.outs) === "int:7", `got ${fmt(r.outs)} errs=${r.errs.join("; ")}`);
 
-    // same program, run through a pure evaluate with the injects the runtime
-    // would build (top-level ids only) documents the cause
+    // A pure evaluate() still has no runtime injection unless the caller
+    // supplies the expanded node id; this preserves the documented pure-
+    // evaluation boundary while Runtime now supplies that flat id.
     const inj = new Map<string, Value>();
     const pure = evaluate(chipProg, new Map([["x", IV(7)]]), undefined, undefined, { injects: inj });
-    check("chip-internal `read` with top-level injects only (same failure mode)", fmt(pure.outs) !== "int:7", `got ${fmt(pure.outs)}`);
+    check("pure evaluate without a flat chip injection still has no value", fmt(pure.outs) !== "int:7", `got ${fmt(pure.outs)}`);
 }
 
 // ---- 2. write/store INSIDE a component (ids are prefixed, names are not) --

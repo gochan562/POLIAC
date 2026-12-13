@@ -207,12 +207,13 @@ canvas for empty ticks.
 
 ## Correctness findings
 
-### C1 (high): `read` and `in` inside a chip never receive runtime state
+### C1 (high, fixed in P3): `read` and `in` inside a chip never receive runtime state
 
-`Runtime.step()` builds `injects` from `this.prog.nodes` (top level), but the
-evaluator sees the expanded flat graph with ids `inst§read`. A chip's `read`
-node is never in the map, falls back to its own `value` (undefined for a
-`read` node), is not seeded, and every consumer waits forever:
+Before P3, `Runtime.step()` built `injects` from `this.prog.nodes` (top
+level), but the evaluator saw the expanded flat graph with ids `inst§read`.
+A chip's `read` node was never in the map, fell back to its own `value`
+(undefined for a `read` node), was not seeded, and every consumer waited
+forever:
 
 ```
 FAIL  chip-internal `read` sees the variable (expect 7)
@@ -523,6 +524,67 @@ Then:
 Expected: control-flow fixed cost approaches the active-region size (from
 1.6-2.1 ms/tick at 10k to tens of microseconds), and chip `read`/`in` starts
 working. This is the only plan item that touches correctness.
+
+#### P3 implementation and verification (2026-12-13)
+
+P3 is implemented without ISA, serialization, hardware, or rendering changes:
+
+- `CompiledGraph` now carries flat source metadata, flat runtime injection
+  targets, top-level labels/name lookup, duplicate-label detection,
+  `hasFlow`/`hasChips`, and cached active-region metadata (region ids,
+  ordered active nodes, and ordered seed sources).
+- `Runtime.step()` obtains the compiled graph by Program identity and builds
+  injections from its flat `read`/`in` targets. A chip source is keyed by its
+  expanded id (`instance§source`), so variables and hardware channels reach
+  chip and nested-chip sources correctly.
+- `evaluate()` uses the precomputed label map and seeds only the active
+  region's source list. Its missing-input pass visits only the active region
+  when control flow is active. Flat-program order is retained for source
+  seeds, node delivery, and error messages.
+- The WeakMap compile cache remains keyed by Program object identity. A new
+  Program object compiles fresh metadata; nested expansion, expanded register
+  ids, and independent chip instance state are unchanged.
+
+This fixes C1. `scripts/engine-audit.ts` now passes 12/12; the previous
+chip-internal `read` failure is gone. The new
+`scripts/flat-runtime-tests.ts` adds 30 passing checks covering compiled
+metadata, read/in sources inside chips, nested chips, multiple instances,
+top-level injection, `.pol` save/load round trips with chips and runtime
+inputs, active-region behavior, compile-cache identity, and normal-versus-
+quiet result/state equality.
+
+The existing suites remain green: smoke 376, runtime 95, SCS 296, FS 121,
+timer 58, logic 57, bus 57, component 33, replay 44, render 26, quiet 50,
+and documentation programs 27.
+
+The benchmark harness was run sequentially against a clean `0db852e` worktree
+and the P3 tree with the same sizes and command. The most direct evidence
+is the control-flow fixed-cost case (a tiny active region in a large
+program), in milliseconds per tick:
+
+| total nodes | evaluate before | evaluate after | runtime step before | runtime step after |
+|---:|---:|---:|---:|---:|
+| 1,000 | 0.18 | 0.10 | 0.20 | 0.10 |
+| 3,000 | 0.64 | 0.27 | 0.62 | 0.29 |
+| 5,000 | 0.98 | 0.50 | 1.02 | 0.44 |
+| 10,000 | 1.78 | 0.83 | 1.44 | 0.89 |
+
+Headless MAX throughput for that fixed-cost program changed as follows:
+
+| total nodes | full before → after | quiet before → after |
+|---:|---:|---:|
+| 1,000 | 4,848 → 14,780 ticks/s | 6,203 → 15,448 ticks/s |
+| 3,000 | 2,280 → 5,200 ticks/s | 2,198 → 5,055 ticks/s |
+| 5,000 | 1,358 → 2,650 ticks/s | 1,363 → 2,615 ticks/s |
+| 10,000 | 665 → 1,353 ticks/s | 673 → 1,325 ticks/s |
+
+The ordinary chain benchmark did not show a consistent P3 improvement, as
+expected: P3 targets per-tick metadata and active-region overhead, not the
+full-event-log allocation path. For example, chain evaluation at 10k measured
+5.22→5.30 ms in full mode and 4.55→4.49 ms in quiet mode. These results do
+not support a blanket chain-speedup claim. The 400 ms headless MAX windows
+remain noisy, while the fixed-cost benchmark exercises the exact path P3
+changed.
 
 ### P4 - Correctness batch (half day)
 

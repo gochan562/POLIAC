@@ -243,9 +243,8 @@ for (const n of sizes) {
 }
 
 // ---- fixed per-tick overhead: a tiny active region in a huge program ----
-// Control flow gates DELIVERY to the active region, but seeding, the final
-// missing-input pass and the label index still walk every flat node each
-// tick. This program executes ~20 nodes while carrying n-20 inert ones.
+// P3 precomputes labels, sources, and each label's active region, so this
+// measures the cost of executing ~20 nodes while carrying n-20 inert ones.
 function idle(n: number): Program {
     const label = node("label", { name: "TOP" });
     const one = node("value", { value: IV(1) });

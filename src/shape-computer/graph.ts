@@ -14,7 +14,10 @@
 //              semantic: BFS delivery and event order follow it)
 //   inTo       id → incoming connections
 //   cycle      first node on a wire cycle, or null
-//   active(e)  the label-e region set (cached per entry label)
+//   sources    flat value/read/in/label/dff/reg seed metadata
+//   injections flat read/in targets for Runtime state injection
+//   labels     top-level label metadata and name lookup
+//   active(e)  the label-e region (ids, ordered nodes, ordered sources)
 //
 // Caching contract: a WeakMap keyed on the Program OBJECT. Programs are
 // treated as immutable — the editor replaces the object on every edit and
@@ -175,6 +178,25 @@ export function expandProgram(p: Program): Expanded {
 
 // ---- the compiled graph ----
 
+export type CompiledSource = {
+    id: string;
+    kind: "value" | "read" | "in" | "label" | "dff" | "reg";
+    name?: string;
+    node: Node;
+};
+
+export type InjectionTarget = {
+    id: string;               // expanded flat node id
+    kind: "read" | "in";
+    name: string;             // resolved runtime channel/variable name
+};
+
+export type CompiledRegion = {
+    ids: Set<string>;         // every node in the active region
+    nodes: Node[];            // active nodes in flat-program order
+    sources: CompiledSource[];// seed sources for this region
+};
+
 export type CompiledGraph = {
     source: Program;          // the program object it was compiled from
     flat: Program;            // component-expanded (=== source when no instances)
@@ -185,7 +207,14 @@ export type CompiledGraph = {
     outOf: Map<string, Connection[]>;
     inTo: Map<string, Connection[]>;
     cycle: string | null;     // first node found on a wire cycle (null = acyclic)
-    active(e: string): Set<string>; // cached region analysis per entry label
+    sources: CompiledSource[];// value/read/in/label/dff/reg seed metadata
+    injections: InjectionTarget[]; // flat read/in nodes resolved by Runtime
+    labels: Node[];           // top-level control-flow labels
+    labelByName: Map<string, Node>;
+    duplicateLabel: { name: string; id: string } | null;
+    hasFlow: boolean;
+    hasChips: boolean;
+    active(e: string): CompiledRegion; // cached region analysis per entry label
 };
 
 // The forward region walk skips jump TARGET wires (they only NAME a
@@ -275,6 +304,37 @@ export function compileGraph(p: Program): CompiledGraph {
         (outOf.get(c.from) ?? outOf.set(c.from, []).get(c.from)!).push(c);
         (inTo.get(c.to) ?? inTo.set(c.to, []).get(c.to)!).push(c);
     }
+
+    const sources: CompiledSource[] = [];
+    const injections: InjectionTarget[] = [];
+    const labels: Node[] = [];
+    const labelByName = new Map<string, Node>();
+    let duplicateLabel: { name: string; id: string } | null = null;
+    for (const n of flat.nodes) {
+        if (n.kind === "value" || n.kind === "read" || n.kind === "in" ||
+            n.kind === "label" || n.kind === "dff" || n.kind === "reg") {
+            sources.push({ id: n.id, kind: n.kind, name: n.name, node: n });
+        }
+        if (n.kind === "read") {
+            injections.push({ id: n.id, kind: "read", name: n.name ?? "_" });
+        } else if (n.kind === "in") {
+            injections.push({ id: n.id, kind: "in", name: n.name ?? "" });
+        }
+    }
+    // Control flow is top-level only. Keep label metadata on the source
+    // program even when component expansion failed, so Runtime's hasFlow
+    // decision keeps its pre-P3 semantics for invalid chip definitions.
+    for (const n of p.nodes) {
+        if (n.kind !== "label") continue;
+        labels.push(n);
+        const name = n.name ?? "";
+        if (labelByName.has(name)) {
+            if (!duplicateLabel) duplicateLabel = { name, id: n.id };
+        } else {
+            labelByName.set(name, n);
+        }
+    }
+
     const g: CompiledGraph = {
         source: p,
         flat,
@@ -285,14 +345,29 @@ export function compileGraph(p: Program): CompiledGraph {
         outOf,
         inTo,
         cycle: null,
-        active: () => new Set<string>(),
+        sources,
+        injections,
+        labels,
+        labelByName,
+        duplicateLabel,
+        hasFlow: labels.length > 0,
+        hasChips: p.nodes.some((n) => n.kind === "comp"),
+        active: () => ({ ids: new Set<string>(), nodes: [], sources: [] }),
     };
     g.cycle = findCycle(g);
-    const cache = new Map<string, Set<string>>();
+    const cache = new Map<string, CompiledRegion>();
     g.active = (entry: string) => {
-        let a = cache.get(entry);
-        if (!a) { a = computeActive({ nodeById, outOf, inTo }, entry); cache.set(entry, a); }
-        return a;
+        let region = cache.get(entry);
+        if (!region) {
+            const ids = computeActive({ nodeById, outOf, inTo }, entry);
+            // Preserve flat-program order for both lists: event/error order
+            // must not change when a flow program executes a small region.
+            const nodes = flat.nodes.filter((n) => ids.has(n.id));
+            const regionSources = sources.filter((s) => s.kind === "label" || ids.has(s.id));
+            region = { ids, nodes, sources: regionSources };
+            cache.set(entry, region);
+        }
+        return region;
     };
     return g;
 }

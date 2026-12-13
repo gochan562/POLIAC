@@ -35,6 +35,7 @@
 
 import type {EvalEventMode, Ev, Node, Program, Result, Value} from "./types";
 import {evaluate} from "./evaluator";
+import {getCompiled} from "./graph";
 import {parseChannel} from "./isa";
 import {applyFsOp, fsWalk, newFs, type FsDir, type FsEntry} from "./fs";
 import {applyGfxCmds, DEFAULT_PEN, newScreen, type Framebuffer} from "./screen";
@@ -429,7 +430,8 @@ export class Runtime {
         // can never grow stale behind a paused machine's next live tick
         const tickInput = this.input.drainTick();
         this.lastTickInput = tickInput; // §15: publish what this tick consumed
-        const flow = this.prog.nodes.some((n) => n.kind === "label");
+        const compiled = getCompiled(this.prog);
+        const flow = compiled.hasFlow;
         let r: Result;
         if (flow && this.pc === null) {
             // program halted: a region ended without jumping. The clock
@@ -442,14 +444,14 @@ export class Runtime {
             // string keys are variables. The disk root is passed
             // read-only: reads see the tick-start disk; mutations come
             // back as r.fsops and commit below. read/in values are passed
-            // as an injects map (node id → tick-start value) instead of
-            // rebuilding the program each tick — the compiled graph cache
-            // in graph.ts stays warm across ticks.
+            // as an injects map (flat node id → tick-start value) from the
+            // compiled graph, so sources inside expanded chips receive the
+            // same runtime state as top-level sources.
             const view = new Map<number | string, Value>([...this.mem, ...this.state]);
             const injects = new Map<string, Value>();
-            for (const n of this.prog.nodes) {
-                if (n.kind === "read") injects.set(n.id, this.readVar(n.name ?? "_"));
-                else if (n.kind === "in") injects.set(n.id, this.readInput(n.name ?? "", tickInput));
+            for (const target of compiled.injections) {
+                if (target.kind === "read") injects.set(target.id, this.readVar(target.name));
+                else injects.set(target.id, this.readInput(target.name, tickInput));
             }
             r = evaluate(this.prog, view, flow ? this.pc! : undefined, this.fsRoot, { injects, ff: this.ff, events });
             // Chip event compaction is part of full visual logging only.

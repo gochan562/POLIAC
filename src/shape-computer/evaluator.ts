@@ -1,6 +1,6 @@
 import type { Connection, EvalEnv, Ev, FileOp, GfxCmd, GfxOp, LogicOp, Mem, Node, Program, Result, Value} from "./types";
 import { asBit, bitOf, busMax, inWidthReq, inputsOf, isBusWidth, isSource, noInput, nodeName, outPinsOf, ready, staticOutWidth, waitingFor, MAX_BUS } from "./isa";
-import { getCompiled } from "./graph";
+import { getCompiled, type CompiledRegion } from "./graph";
 import { cloneFs, decodeFile, encodeValue, fsDelete, fsExists, fsListDir, fsMkdir, fsReadFile, fsRename, fsWriteFile, newFs, type FsDir, type FsErr, type FsOp } from "./fs";
 
 const num = (v?: Value): v is Value & { value: number} =>
@@ -192,7 +192,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
     const ffNext: Record<string, Value> = {}; // stateful parts' tick-boundary captures
     let xy : Result["xy"] = null;
     let nextPc: string | undefined;
-    let active: Set<string> | null = null; // control flow: this tick's region
+    let active: CompiledRegion | null = null; // control flow: this tick's region
     const finish = (): Result => ({ evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc, ffNext });
     // error + abort (one shape for every invalid input — id highlights the node)
     const fail = (m: string, id?: string): Result => {
@@ -219,20 +219,14 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
 
     // ---- control flow: labels partition the program into regions ----
     // Programs without labels evaluate exactly as before (active = null).
-    const labelNodes = g.nodes.filter((n) => n.kind === "label");
-    const labelByName = new Map<string, Node>();
-    if (labelNodes.length) {
-        for (const l of labelNodes) {
-            const nm = l.name ?? "";
-            if (labelByName.has(nm)) {
-                const m = `ERROR: LABEL - duplicate name "${nm}"`;
-                evs.push({type: "err", msg: m, id: l.id});
-                errs.push(m);
-                return finish();
-            }
-            labelByName.set(nm, l);
+    if (g.hasFlow) {
+        if (g.duplicateLabel) {
+            const m = `ERROR: LABEL - duplicate name "${g.duplicateLabel.name}"`;
+            evs.push({type: "err", msg: m, id: g.duplicateLabel.id});
+            errs.push(m);
+            return finish();
         }
-        if (pc !== undefined && !labelByName.has(pc)) {
+        if (pc !== undefined && !g.labelByName.has(pc)) {
             // a location that no longer exists in this program: execute
             // nothing (freeze) — an invalid location can never corrupt
             // runtime state by restarting mid-state
@@ -240,11 +234,12 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
         }
         // the entry point is the FIRST label in the program; an explicit
         // pc (from the Runtime) starts at its region
-        const entry = labelByName.get(pc ?? (labelNodes[0].name ?? ""))!;
+        const entry = g.labelByName.get(pc ?? (g.labels[0].name ?? ""))!;
         active = g.active(entry.id);
     }
     const nodeById = g.nodeById;
     const out = (id: string) => g.outOf.get(id) ?? [];
+    const seedSources = active?.sources ?? g.sources;
 
     const valAt : Record<string, Value> = {};
     const done: Record<string, boolean> = {};
@@ -261,7 +256,8 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
     // (read = variables, in = hardware channels), and labels. env.injects
     // carries the Runtime's tick-start values by node id (no program copy
     // per tick); a pure evaluate() call seeds from the node's own value.
-    for (const n of g.nodes) {
+    for (const source of seedSources) {
+        const n = source.node;
         if (n.kind === "value" || n.kind === "read" || n.kind === "in") {
             const sv = env.injects?.get(n.id) ?? n.value;
             if (sv) {
@@ -309,7 +305,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
             if (!t) continue;
             // control flow: only the active label's region executes this
             // tick — inactive nodes neither fire nor error
-            if (active && !active.has(t.id)) continue;
+            if (active && !active.ids.has(t.id)) continue;
             const sv = resolvePin(src, c.fromPort);
             if (!sv) continue; // named a pin that does not exist (editor prevents) — skip like a missing node
             if (logVisualEvents) {
@@ -399,7 +395,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                 // string naming an existing label)
                 const ps = ports[t.id];
                 if (ready(t, ps)) {
-                    const tgt = ps.A!.valueType === "string" ? labelByName.get(String(ps.A!.value ?? "")) : undefined;
+                    const tgt = ps.A!.valueType === "string" ? g.labelByName.get(String(ps.A!.value ?? "")) : undefined;
                     if (!tgt) {
                         const m = ps.A!.valueType === "string"
                             ? `ERROR: JUMP - unknown target "${String(ps.A!.value)}"`
@@ -429,7 +425,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
                     const take = asNum(ps.in) !== 0;
                     const tv = take ? ps.A! : ps.B;
                     if (tv !== undefined) {
-                        const tgt = tv.valueType === "string" ? labelByName.get(String(tv.value ?? "")) : undefined;
+                        const tgt = tv.valueType === "string" ? g.labelByName.get(String(tv.value ?? "")) : undefined;
                         if (!tgt) {
                             const m = tv.valueType === "string"
                                 ? `ERROR: JUMPIF - unknown target "${String(tv.value)}"`
@@ -782,10 +778,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
     }
     // surface missing-input errors — generated from the isa.ts port
     // table, so the message can never drift from the declared inputs
-    for (const n of g.nodes) {
-        // control flow: nodes outside this tick's region are skipped
-        // silently — they are not executing, not broken
-        if (active && !active.has(n.id)) continue;
+    for (const n of active?.nodes ?? g.nodes) {
         const ps = ports[n.id] ?? {};
         // sources (value/read/in) are seeded by the Runtime's inject();
         // without a value there is nothing to report — pure evaluate()
