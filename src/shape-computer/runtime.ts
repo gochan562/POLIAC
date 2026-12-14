@@ -44,6 +44,76 @@ import {InputState, MOUSE_NOPOS, type TickInput} from "./input";
 const ZERO: Value = { valueType: "int", value: 0 };
 const EMPTY: Program = { nodes: [], conns: [] };
 
+// Snapshot sections are treated as immutable between publications. A dirty
+// bit means the live state may have changed; clean sections reuse the old object.
+const DIRTY = {
+    Vars: 1 << 0,
+    Mem: 1 << 1,
+    Displays: 1 << 2,
+    Ffs: 1 << 3,
+    Keys: 1 << 4,
+    Mouse: 1 << 5,
+    InputTick: 1 << 6,
+    Xy: 1 << 7,
+    Pc: 1 << 8,
+    Screen: 1 << 9,
+    Pen: 1 << 10,
+    Files: 1 << 11,
+    Time: 1 << 12,
+    Clock: 1 << 13,
+    Last: 1 << 14,
+    Outputs: 1 << 15,
+    Errors: 1 << 16,
+    Produced: 1 << 17,
+    Status: 1 << 18,
+    TickCount: 1 << 19,
+} as const;
+
+const stringRecord = <V>(map: Map<string, V>): Record<string, V> => {
+    const out: Record<string, V> = {};
+    for (const [key, value] of map) out[key] = value;
+    return out;
+};
+
+const numberRecord = <V>(map: Map<number, V>): Record<string, V> => {
+    const out: Record<string, V> = {};
+    for (const [key, value] of map) out[String(key)] = value;
+    return out;
+};
+
+const sameValue = (a: Value, b: Value): boolean => {
+    if (a.valueType !== b.valueType) return false;
+    if (a.valueType === "list") {
+        const ai = a.items ?? [];
+        const bi = b.items ?? [];
+        return ai.length === bi.length && ai.every((value, i) => sameValue(value, bi[i]));
+    }
+    return a.value === b.value;
+};
+
+const sameValues = (a: readonly Value[], b: readonly Value[]): boolean =>
+    a.length === b.length && a.every((value, i) => sameValue(value, b[i]));
+
+const sameStrings = (a: readonly string[], b: readonly string[]): boolean =>
+    a.length === b.length && a.every((value, i) => value === b[i]);
+
+const sameProduced = (a: Record<string, Value>, b: Record<string, Value>): boolean => {
+    let count = 0;
+    for (const key in a) {
+        if (!Object.prototype.hasOwnProperty.call(a, key)) continue;
+        count++;
+        if (!Object.prototype.hasOwnProperty.call(b, key) || !sameValue(a[key], b[key])) return false;
+    }
+    for (const key in b) if (Object.prototype.hasOwnProperty.call(b, key)) count--;
+    return count === 0;
+};
+
+const sameBytes = (a: Uint8Array, b: Uint8Array): boolean => {
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+    return true;
+};
+
 // Control flow (§12): label names are the jump-target namespace, and the
 // entry point is the FIRST label in the program.
 const labelName = (n: Node): string => (n.kind === "label" ? (n.name ?? "") : "");
@@ -93,7 +163,7 @@ export type RuntimeSnapshot = {
     inputTick: { downs: string[]; lastKey: string; clicks: number } | null;
     xy: { x: number; y: number } | null;     // last xy node output
     pc: string | null;                        // control location (label name); null = halted / no control flow (§12)
-    screen: Uint8Array;                       // virtual display framebuffer, W×H palette indices (§14; a fresh copy per publish)
+    screen: Uint8Array;                       // virtual display framebuffer, W×H palette indices (§14; immutable copy reused until pixels change)
     pen: number;                              // current drawing color (palette index, §14)
     // virtual disk listing (§17): every file and directory with its size
     // and text/binary kind, sorted by path — a read-only plain-data view
@@ -163,6 +233,7 @@ export class Runtime {
     // the component-definition chain and local node kind that produced it.
     private ffOwners = new Map<string, string>();
     private listeners = new Set<() => void>();
+    private dirty = 0;
     private snap: RuntimeSnapshot = {
         status: "idle", tickCount: 0, vars: {}, mem: {}, displays: {}, ffs: {}, keys: [], xy: null, pc: null,
         screen: newScreen(), pen: DEFAULT_PEN, last: null,
@@ -189,50 +260,92 @@ export class Runtime {
         // publishes ONE snapshot at its end, so MAX mode's thousands of
         // ticks per second cannot hammer subscribers (React re-renders)
         if (this.batching) return;
+        this.publish();
+    }
+
+    private publish() {
+        if (this.dirty === 0) return;
         this.snap = this.buildSnap();
+        this.dirty = 0;
         for (const l of [...this.listeners]) l();
     }
 
     private buildSnap(): RuntimeSnapshot {
-        const vars: Record<string, Value> = {};
-        for (const [k, v] of this.state) vars[k] = v;
-        const mem: Record<string, Value> = {};
-        for (const [k, v] of this.mem) mem[String(k)] = v;
-        const displays: Record<string, Value> = {};
-        for (const [k, v] of this.displayMap) displays[k] = v;
-        const ffs: Record<string, Value> = {};
-        for (const [k, v] of this.ff) ffs[k] = v;
+        const prev = this.snap;
+        const dirty = this.dirty;
+        let last = this.lastResult;
+        if (last && prev.last) {
+            if ((dirty & DIRTY.Outputs) && sameValues(last.outs, prev.last.outs)) last.outs = prev.last.outs;
+            if ((dirty & DIRTY.Errors) && sameStrings(last.errs, prev.last.errs)) last.errs = prev.last.errs;
+            // shortcut: compare whole produced maps; add per-node diffs only
+            // if profiling shows that map dominates publication.
+            if ((dirty & DIRTY.Produced) && sameProduced(last.produced, prev.last.produced)) {
+                last.produced = prev.last.produced;
+            }
+        }
+
+        const xy = dirty & DIRTY.Xy
+            ? this.xyPos && prev.xy && this.xyPos.x === prev.xy.x && this.xyPos.y === prev.xy.y
+                ? prev.xy
+                : this.xyPos
+            : prev.xy;
+
         return {
             status: this.status,
             tickCount: this.ticks,
-            vars,
-            mem,
-            displays,
-            ffs,
-            keys: [...this.input.held].sort(),
-            mouse: {
-                x: this.input.mouseX,
-                y: this.input.mouseY,
-                over: this.input.over,
-                buttons: [...this.input.buttons].sort((a, b) => a - b),
-            },
-            inputTick: this.lastTickInput
-                ? { downs: [...this.lastTickInput.downs].sort(), lastKey: this.input.lastKeyPressed(this.lastTickInput), clicks: this.lastTickInput.clicks.length }
-                : null,
-            xy: this.xyPos,
+            vars: dirty & DIRTY.Vars ? stringRecord(this.state) : prev.vars,
+            mem: dirty & DIRTY.Mem ? numberRecord(this.mem) : prev.mem,
+            displays: dirty & DIRTY.Displays ? stringRecord(this.displayMap) : prev.displays,
+            ffs: dirty & DIRTY.Ffs ? stringRecord(this.ff) : prev.ffs,
+            keys: dirty & DIRTY.Keys ? [...this.input.held].sort() : prev.keys,
+            mouse: dirty & DIRTY.Mouse
+                ? {
+                    x: this.input.mouseX,
+                    y: this.input.mouseY,
+                    over: this.input.over,
+                    buttons: [...this.input.buttons].sort((a, b) => a - b),
+                }
+                : prev.mouse,
+            inputTick: dirty & DIRTY.InputTick ? this.inputTickValue() : prev.inputTick,
+            xy,
             pc: this.pc,
-            // fresh copy per publish: subscribers can never mutate the
-            // live framebuffer through the snapshot (4KB/tick — cheap)
-            screen: Uint8Array.from(this.fb),
+            // Copy only after a drawing command changed the live pixels.
+            // Subscribers still cannot mutate the live framebuffer.
+            // shortcut: the 4 KiB compare precedes a copy; add rasterizer
+            // change tracking only if screen-heavy profiling needs it.
+            screen: dirty & DIRTY.Screen && !sameBytes(this.fb, prev.screen)
+                ? Uint8Array.from(this.fb)
+                : prev.screen,
             pen: this.pen,
             // §17: read-only disk listing (plain data, freshly walked)
-            files: fsWalk(this.fsRoot),
+            files: dirty & DIRTY.Files ? fsWalk(this.fsRoot) : prev.files,
             // §18: the last executed tick's time reads (programs' view)
-            time: this.tickTime,
+            time: dirty & DIRTY.Time ? this.tickTime : prev.time,
             // §18: clock observability — rate, budget, last cycle's work
-            clock: { rate: this.rate, budget: WORK_BUDGET_MS, cycleMs: Math.round(this.cycleMs * 10) / 10, cycleTicks: this.cycleTicks },
-            last: this.lastResult,
+            clock: dirty & DIRTY.Clock
+                ? { rate: this.rate, budget: WORK_BUDGET_MS, cycleMs: Math.round(this.cycleMs * 10) / 10, cycleTicks: this.cycleTicks }
+                : prev.clock,
+            last,
         };
+    }
+
+    private inputTickValue(): RuntimeSnapshot["inputTick"] {
+        const tick = this.lastTickInput;
+        if (!tick) return null;
+        return {
+            downs: [...tick.downs].sort(),
+            lastKey: this.input.lastKeyPressed(tick),
+            clicks: tick.clicks.length,
+        };
+    }
+
+    private inputTickChanged(prev: RuntimeSnapshot["inputTick"]): boolean {
+        const tick = this.lastTickInput;
+        if (!tick) return prev !== null;
+        if (!prev) return true;
+        if (prev.downs.length !== tick.downs.size || prev.clicks !== tick.clicks.length) return true;
+        for (const down of tick.downs) if (!prev.downs.includes(down)) return true;
+        return prev.lastKey !== this.input.lastKeyPressed(tick);
     }
 
     // ---- program ----
@@ -290,7 +403,11 @@ export class Runtime {
         // too: publish once so getSnapshot() never exposes a deleted DFF.
         // Ordinary live edits remain silent.
         if (next === this.pc && !pruned) return;
-        this.pc = next;
+        if (next !== this.pc) {
+            this.pc = next;
+            this.dirty |= DIRTY.Pc;
+        }
+        if (pruned) this.dirty |= DIRTY.Ffs;
         this.notify();
     }
 
@@ -307,9 +424,14 @@ export class Runtime {
     // rate (constructor default 200 = the legacy UI cadence).
     start(rateMs: number = this.rate, events: EvalEventMode = this.eventMode) {
         if (this.timer !== null) return;
-        this.rate = Math.max(0, rateMs);
+        const nextRate = Math.max(0, rateMs);
+        if (nextRate !== this.rate) {
+            this.rate = nextRate;
+            this.dirty |= DIRTY.Clock;
+        }
         this.eventMode = events;
         this.status = "running";
+        this.dirty |= DIRTY.Status;
         this.timer = setTimeout(() => this.cycle(), this.rate > 0 ? this.rate : 0);
         this.notify();
     }
@@ -319,7 +441,10 @@ export class Runtime {
     // in progress just reads the new rate when it reschedules itself). Also
     // works while idle — it sets the speed the next start() uses.
     setRate(rateMs: number) {
-        this.rate = Math.max(0, rateMs);
+        const nextRate = Math.max(0, rateMs);
+        if (nextRate !== this.rate) this.rate = nextRate;
+        // setRate() has always published, even for an unchanged rate.
+        this.dirty |= DIRTY.Clock;
         if (this.timer !== null && !this.inCycle) {
             clearTimeout(this.timer);
             this.timer = setTimeout(() => this.cycle(), this.rate > 0 ? this.rate : 0);
@@ -334,6 +459,7 @@ export class Runtime {
         clearTimeout(this.timer);
         this.timer = null;
         this.status = "paused";
+        this.dirty |= DIRTY.Status;
         this.notify();
     }
 
@@ -365,19 +491,20 @@ export class Runtime {
                 this.cycleTicks = n;
             }
             this.cycleMs = performance.now() - t0;
+            this.dirty |= DIRTY.Clock;
         } catch (e) {
             // ticks are not expected to throw (errors flow through r.errs);
             // if one ever does, stop the clock loudly instead of stalling it
             this.timer = null;
             this.status = "paused";
+            this.dirty |= DIRTY.Status;
             console.error("clock cycle failed — machine paused", e);
         } finally {
             this.batching = false;
             this.inCycle = false;
         }
         // the single per-cycle publication (MAX mode: one per batch)
-        this.snap = this.buildSnap();
-        for (const l of [...this.listeners]) l();
+        this.publish();
         if (this.status !== "running" || this.timer === null) return;
         this.timer = setTimeout(() => this.cycle(), this.rate > 0 ? this.rate : 0);
     }
@@ -409,6 +536,11 @@ export class Runtime {
         this.lastStepAt = null;
         this.tickTime = null;
         if (this.timer === null) this.status = "idle";
+        this.dirty |= DIRTY.Vars | DIRTY.Mem | DIRTY.Displays | DIRTY.Ffs |
+            DIRTY.Keys | DIRTY.Mouse | DIRTY.InputTick | DIRTY.Xy | DIRTY.Pc |
+            DIRTY.Screen | DIRTY.Pen | DIRTY.Time | DIRTY.Last |
+            DIRTY.Outputs | DIRTY.Errors | DIRTY.Produced | DIRTY.Status |
+            DIRTY.TickCount;
         this.notify();
     }
 
@@ -484,12 +616,14 @@ export class Runtime {
             dt: this.lastStepAt === null ? 0 : Math.max(0, Math.round(now - this.lastStepAt)),
         };
         this.lastStepAt = now;
+        this.dirty |= DIRTY.Time;
         // input hardware (§15): this tick consumes the key/mouse edge
         // events that arrived since the previous tick — the drain happens
         // for EVERY executed tick (halted ticks included), so the queues
         // can never grow stale behind a paused machine's next live tick
         const tickInput = this.input.drainTick();
         this.lastTickInput = tickInput; // §15: publish what this tick consumed
+        if (this.inputTickChanged(this.snap.inputTick)) this.dirty |= DIRTY.InputTick;
         const compiled = getCompiled(this.prog);
         const flow = compiled.hasFlow;
         let r: Result;
@@ -527,17 +661,30 @@ export class Runtime {
         // the old value. Stores route by address type: an integer address
         // commits a memory cell, a string address commits a variable — the
         // same map read/write use
-        for (const w of r.writes) this.state.set(w.name, w.value);
+        for (const w of r.writes) {
+            const old = this.state.get(w.name);
+            this.state.set(w.name, w.value);
+            if (!old || !sameValue(old, w.value)) this.dirty |= DIRTY.Vars;
+        }
         for (const s of r.stores) {
-            if (typeof s.addr === "number") this.mem.set(s.addr, s.value);
-            else this.state.set(s.addr, s.value);
+            if (typeof s.addr === "number") {
+                const old = this.mem.get(s.addr);
+                this.mem.set(s.addr, s.value);
+                if (!old || !sameValue(old, s.value)) this.dirty |= DIRTY.Mem;
+            } else {
+                const old = this.state.get(s.addr);
+                this.state.set(s.addr, s.value);
+                if (!old || !sameValue(old, s.value)) this.dirty |= DIRTY.Vars;
+            }
         }
         // stateful logic (ISA v3): commit the tick's flip-flop/register
         // captures — Q reads the OLD state during a tick, the capture lands
         // here at the boundary (the register discipline)
         if (r.ffNext) {
             for (const [id, v] of Object.entries(r.ffNext)) {
+                const old = this.ff.get(id);
                 this.ff.set(id, v);
+                if (!old || !sameValue(old, v)) this.dirty |= DIRTY.Ffs;
                 const owner = compiled.stateProvenance.get(id);
                 if (owner) this.ffOwners.set(id, owner);
                 else this.ffOwners.delete(id);
@@ -547,23 +694,46 @@ export class Runtime {
         // live disk. Infallible by construction — the evaluator validated
         // every op against an identical evolving clone — but an internal
         // invariant break surfaces loudly instead of corrupting silently.
+        if (r.fsops.length) this.dirty |= DIRTY.Files;
         for (const f of r.fsops) {
             const res = applyFsOp(this.fsRoot, f);
             if (!res.ok) r.errs.push(`ERROR: FS COMMIT - ${res.err.code} "${res.err.path}"`);
         }
-        for (const d of r.displays) this.displayMap.set(d.name, d.value);
-        if (r.xy) this.xyPos = r.xy;
+        for (const d of r.displays) {
+            const old = this.displayMap.get(d.name);
+            this.displayMap.set(d.name, d.value);
+            if (!old || !sameValue(old, d.value)) this.dirty |= DIRTY.Displays;
+        }
+        if (r.xy && (!this.xyPos || this.xyPos.x !== r.xy.x || this.xyPos.y !== r.xy.y)) {
+            this.xyPos = r.xy;
+            this.dirty |= DIRTY.Xy;
+        }
         // display commands (§14): rasterize into the framebuffer after the
         // tick, in emission order — a pen command takes effect for commands
         // emitted after it (partial commands from an aborted tick land, the
         // same policy as writes/stores)
-        if (r.gfx.length) this.pen = applyGfxCmds(this.fb, r.gfx, this.pen);
+        if (r.gfx.length) {
+            const nextPen = applyGfxCmds(this.fb, r.gfx, this.pen);
+            if (nextPen !== this.pen) {
+                this.pen = nextPen;
+                this.dirty |= DIRTY.Pen;
+            }
+            if (r.gfx.some((cmd) => cmd.op !== "pen")) this.dirty |= DIRTY.Screen;
+        }
         // Control location (§12): the last jump taken this tick wins; an
         // invalid target never lands in r.pc. No jump on a clean tick =
         // halt; no jump on an erroring tick keeps the location (the
         // region retries next tick, like legacy programs erroring every tick).
-        if (flow) this.pc = r.pc !== undefined ? r.pc : (r.errs.length ? this.pc : null);
+        if (flow) {
+            const nextPc = r.pc !== undefined ? r.pc : (r.errs.length ? this.pc : null);
+            if (nextPc !== this.pc) {
+                this.pc = nextPc;
+                this.dirty |= DIRTY.Pc;
+            }
+        }
+        this.dirty |= DIRTY.Outputs | DIRTY.Errors | DIRTY.Produced;
         this.ticks++;
+        this.dirty |= DIRTY.Last | DIRTY.TickCount;
         this.lastResult = r;
         this.notify();
         return r;
@@ -577,32 +747,50 @@ export class Runtime {
 
     setKey(name: string, on: boolean) {
         const changed = on ? this.input.pressKey(name) : this.input.releaseKey(name);
-        if (changed) this.notify();
+        if (changed) {
+            this.dirty |= DIRTY.Keys;
+            this.notify();
+        }
     }
 
     // mouse level state: (x, y) are screen coordinates (0..63)
     setMouse(x: number, y: number, over = true) {
-        if (this.input.setMouse(x, y, over)) this.notify();
+        if (this.input.setMouse(x, y, over)) {
+            this.dirty |= DIRTY.Mouse;
+            this.notify();
+        }
     }
 
     setMouseOver(over: boolean) {
-        if (this.input.setMouseOver(over)) this.notify();
+        if (this.input.setMouseOver(over)) {
+            this.dirty |= DIRTY.Mouse;
+            this.notify();
+        }
     }
 
     // button press = click edge event (latched at the press position);
     // release clears the level state only
     pressMouse(btn: number) {
-        if (this.input.pressButton(btn)) this.notify();
+        if (this.input.pressButton(btn)) {
+            this.dirty |= DIRTY.Mouse;
+            this.notify();
+        }
     }
 
     releaseMouse(btn: number) {
-        if (this.input.releaseButton(btn)) this.notify();
+        if (this.input.releaseButton(btn)) {
+            this.dirty |= DIRTY.Mouse;
+            this.notify();
+        }
     }
 
     // focus loss / tab switch: held keys + buttons drop (their keyup stream
     // is gone); held keys emit up events so event readers stay consistent
     releaseAllInputs() {
-        if (this.input.releaseAll()) this.notify();
+        if (this.input.releaseAll()) {
+            this.dirty |= DIRTY.Keys | DIRTY.Mouse;
+            this.notify();
+        }
     }
 
     // ---- read-only convenience accessors (headless use / tests) ----
@@ -630,6 +818,7 @@ export class Runtime {
     // disk persists across resets and program swaps by design
     formatFs() {
         this.fsRoot = newFs();
+        this.dirty |= DIRTY.Files;
         this.notify();
     }
 

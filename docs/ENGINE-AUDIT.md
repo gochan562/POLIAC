@@ -2,7 +2,7 @@
 
 Scope: the POLIAC execution path originally audited in `4f2d596` - graph
 compilation, per-tick evaluation, state commit, snapshot publication, the
-editor's render loop, and the RUN/STEP replay - plus the P0-P4 remediation
+editor's render loop, and the RUN/STEP replay - plus the P0-P5 remediation
 work recorded below. The original audit was read-only; the implementation
 sections now describe the fixes that followed it. The reusable harnesses are:
 
@@ -201,13 +201,18 @@ render problems above.
   As a result `Result.produced` contains `inst§pinId` but not `inst`, so the
   canvas never shows an output bubble on a chip instance.
 
-### 5. Snapshot publication
+### 5. Snapshot publication (fixed in P5)
 
-`buildSnap()` is called once per clock cycle (good) and on every debug STEP.
-It copies every state map and the whole 4 KB framebuffer, and walks the disk
-regardless of whether anything changed. A halted flow program keeps ticking
-(the clock does not stop) and keeps publishing and re-rendering the full
-canvas for empty ticks.
+The original audit found that `buildSnap()` copied every state map and the
+whole 4 KB framebuffer, and walked the disk regardless of whether anything
+changed. A halted flow program therefore kept republishing the same heavy
+sections for empty ticks.
+
+P5 now tracks dirty sections and reuses the previous snapshot fields. State
+records are copied only after a value changes, the framebuffer is copied only
+when its pixels changed, and the disk is walked only after a filesystem
+mutation. A halted tick still publishes its tick count, time, and empty
+result, but reuses every unchanged section.
 
 ## Correctness findings
 
@@ -738,14 +743,116 @@ for subsequent ticks.
   above). It is linear and cached, but editor-latency-sensitive profiles may
   eventually want a cheaper incremental validation path.
 
-### P5 - Snapshot publication hygiene (half day)
+### P5 - Snapshot publication hygiene (implemented 2026-12-14)
 
-- Track dirty sections (vars/mem/displays/ffs/screen/disk/clock) and reuse
-  the previous snapshot object or fields when unchanged.
-- Copy the framebuffer only when a gfx command ran; walk the disk only when
-  the fs version changed.
-- For a halted flow program, publish at a low rate (for example 10 Hz) or not
-  at all; it is not executing.
+P5 makes snapshot publication incremental without changing the ISA,
+serialization, evaluator semantics, or the public `RuntimeSnapshot` shape.
+
+#### Implementation
+
+- `runtime.ts` keeps one dirty-bit mask for variables, memory, displays,
+  registers, input, control position, screen, pen, disk, time, clock, tick
+  metadata, outputs, errors, and produced values.
+- State commits mark a section dirty only when its typed value changed.
+  Unchanged output and error arrays and produced-value maps are reused; the
+  snapshot layer never copies their values.
+- The framebuffer is copied only after a drawing command changed the live
+  pixels. The disk listing is walked only after a committed filesystem
+  mutation.
+- `publish()` builds the complete next snapshot first, swaps it into place,
+  and only then notifies subscribers. A consumer therefore sees one atomic
+  snapshot, never half-committed runtime state.
+- Clock batches accumulate dirty bits and publish once at the end of the
+  cycle. A halted tick still publishes its tick count, time, and empty
+  result, but reuses every unchanged state record, the screen, and the disk
+  listing.
+- `reset()` invalidates all volatile sections while preserving the disk.
+  A silent `load()` remains silent; a changed control position or pruned
+  register state publishes only the affected section.
+
+Focused regressions are in `scripts/runtime-tests.ts`. They cover no-op
+ticks, output/error/produced changes, memory changes, screen and disk
+changes, halted execution, reset, program replacement, and consecutive
+mixed ticks. Section identity is asserted directly, so a regression cannot
+silently start copying or rebuilding unchanged data.
+
+#### Verification (2026-12-14)
+
+All suites pass:
+
+| suite | checks |
+|---|---:|
+| smoke | 376 |
+| runtime | 137 |
+| SCS | 296 |
+| filesystem | 121 |
+| timer | 58 |
+| logic | 57 |
+| bus | 57 |
+| component | 34 |
+| replay | 44 |
+| render | 36 |
+| quiet evaluation | 50 |
+| flat runtime | 30 |
+| P4 correctness | 58 |
+| engine audit | 12 |
+| documentation programs | 27 |
+
+That is **1,393 passing checks and 0 failures**. `bunx tsc --noEmit`,
+`bun run lint`, the production `bun run build`, and `git diff --check` also
+pass. The documentation-program suite was run from `download/`, where its
+`documentation.md` fixture lives.
+
+#### Snapshot measurements (2026-12-14)
+
+The baseline is the P4 commit (`cdd735e`). Measurements used the same Bun
+runtime and machine; small timings are directional rather than guarantees.
+
+| measurement | before | after |
+|---|---:|---:|
+| synthetic tick-only publication, median | 0.111 ms | 0.00003 ms |
+| synthetic forced-full publication, median | 0.111 ms | 0.118 ms |
+| empty-program step, median | 0.00214 ms | 0.00109 ms |
+| output-program step, median | 0.00142 ms | 0.00106 ms |
+| no-op step with 1,000 disk files, median | 0.0442 ms | 0.00308 ms |
+
+The synthetic snapshot contained 1,000 variables, 1,000 memory cells, 100
+display registers, 1,000 register-state entries, 1,000 disk entries, and the
+4,096-byte framebuffer. Before P5, every publication copied all 3,100 record
+entries, copied 4,096 screen bytes, and walked plus allocated all 1,000 disk
+entries. An unchanged P5 publication copies zero records and zero screen
+bytes, performs no disk traversal, and reuses every section object. A forced
+full rebuild has the same copy profile as before by design.
+
+`bun scripts/perf-bench.ts 1000 3000 5000 10000` also ran sequentially
+against the P4 baseline and the P5 tree. At 10k nodes, fixed-cost evaluation
+was 0.78→0.86 ms and fixed-cost stepping 0.83→0.86 ms. The ordinary chain's
+bare evaluator was 4.85→5.44 ms full and 4.40→4.59 ms quiet; evaluator code
+was unchanged. A repeated 10k-chain step measurement was 5.37→5.91 ms full
+and 4.58→5.01 ms quiet: the remaining whole-map produced-value comparison
+costs O(produced nodes) per publication. Runtime step and MAX-window
+timings were noisy, so the focused snapshot measurements above are the
+reliable construction comparison.
+
+#### Changed files
+
+- `src/shape-computer/runtime.ts`
+- `scripts/runtime-tests.ts`
+- `scripts/perf-bench.ts`
+- `docs/ENGINE-AUDIT.md`
+
+#### Unresolved findings
+
+- Produced values are still compared and replaced as one evaluator-owned map.
+  The exact comparison costs O(produced nodes) per publication and adds about
+  0.4–0.5 ms to a 10k-node chain step. Per-node dirty tracking would require
+  evaluator-side bookkeeping; profiling should justify that extra coupling.
+- A screen-changing tick compares 4,096 bytes before copying. Rasterizer
+  change tracking could remove that compare, but it would add cross-module
+  state for no measured end-to-end benefit yet.
+- The top-level snapshot object and tick `Result` still change once per
+  executed tick, preserving `useSyncExternalStore` identity and visible tick
+  semantics.
 
 ### P6 - Micro-optimizations (optional, after measuring P0-P5)
 
@@ -762,11 +869,12 @@ for subsequent ticks.
   it passes after P3.
 - `scripts/p4-correctness-tests.ts` is the focused gate for C2-C6, including
   nested chips and multiple instances.
-- `scripts/runtime-tests.ts` additionally gates stale DFF/register pruning.
+- `scripts/runtime-tests.ts` additionally gates stale DFF/register pruning and
+  P5's incremental snapshot sections.
 - The replay and render suites retain their existing pacing, isolation, and
   memoization coverage.
-- `perf-bench.ts` remains the measuring tool; P3/P4 before-and-after tables
-  are recorded above.
+- `perf-bench.ts` remains the measuring tool; P3/P4/P5 before-and-after
+  tables are recorded above.
 - `.pol` format v1 stays byte-stable; P4 uses the existing generic node-value
   field for optional defaults and requires no format-version change.
 

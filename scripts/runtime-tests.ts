@@ -404,6 +404,251 @@ console.log("\n[12] load() — stale flip-flop/register state is pruned");
         Object.keys(nested.getSnapshot().ffs).length === 0, JSON.stringify(nested.getSnapshot().ffs));
 }
 
+// ---------- 13. Incremental snapshot construction ----------
+console.log("\n[13] Incremental snapshot construction");
+{
+    const empty: Program = { nodes: [], conns: [] };
+    const printProgram = (value: number): Program => ({
+        nodes: [
+            { id: "v", kind: "value", value: { valueType: "int", value }, x: 0, y: 0 },
+            { id: "zero", kind: "value", value: { valueType: "int", value: 0 }, x: 0, y: 40 },
+            { id: "sum", kind: "operator", op: "add", x: 100, y: 20 },
+            { id: "p", kind: "print", x: 200, y: 20 },
+        ],
+        conns: [
+            { id: "cv", from: "v", to: "sum", port: "A" },
+            { id: "cz", from: "zero", to: "sum", port: "B" },
+            { id: "cp", from: "sum", to: "p", port: "in" },
+        ],
+    });
+    const memoryProgram: Program = {
+        nodes: [
+            { id: "addr", kind: "value", value: { valueType: "int", value: 2 }, x: 0, y: 0 },
+            { id: "tick", kind: "in", name: "TIME:TICKS", x: 0, y: 40 },
+            { id: "store", kind: "store", x: 120, y: 20 },
+        ],
+        conns: [
+            { id: "ca", from: "addr", to: "store", port: "A" },
+            { id: "cb", from: "tick", to: "store", port: "B" },
+        ],
+    };
+    const screenProgram: Program = {
+        nodes: [
+            { id: "x", kind: "value", value: { valueType: "int", value: 1 }, x: 0, y: 0 },
+            { id: "y", kind: "value", value: { valueType: "int", value: 1 }, x: 0, y: 40 },
+            { id: "pixel", kind: "gfx", op: "px", x: 120, y: 20 },
+        ],
+        conns: [
+            { id: "cx", from: "x", to: "pixel", port: "A" },
+            { id: "cy", from: "y", to: "pixel", port: "B" },
+        ],
+    };
+    const fileProgram: Program = {
+        nodes: [
+            { id: "path", kind: "value", value: { valueType: "string", value: "/note.txt" }, x: 0, y: 0 },
+            { id: "data", kind: "value", value: { valueType: "string", value: "hello" }, x: 0, y: 40 },
+            { id: "file", kind: "file", op: "write", x: 160, y: 20 },
+        ],
+        conns: [
+            { id: "cp", from: "path", to: "file", port: "A" },
+            { id: "cd", from: "data", to: "file", port: "B" },
+        ],
+    };
+    const mixedProgram = (value: number): Program => ({
+        nodes: [
+            { id: "vx", kind: "value", value: { valueType: "int", value }, x: 0, y: 0 },
+            { id: "addr", kind: "value", value: { valueType: "int", value: 2 }, x: 0, y: 40 },
+            { id: "mem", kind: "value", value: { valueType: "int", value: value + 1 }, x: 0, y: 80 },
+            { id: "gx", kind: "value", value: { valueType: "int", value: value }, x: 0, y: 120 },
+            { id: "gy", kind: "value", value: { valueType: "int", value: value }, x: 0, y: 160 },
+            { id: "path", kind: "value", value: { valueType: "string", value: `/file-${value}.txt` }, x: 0, y: 200 },
+            { id: "data", kind: "value", value: { valueType: "string", value: `v${value}` }, x: 0, y: 240 },
+            { id: "write", kind: "write", name: "x", x: 200, y: 0 },
+            { id: "store", kind: "store", x: 200, y: 40 },
+            { id: "pixel", kind: "gfx", op: "px", x: 200, y: 120 },
+            { id: "file", kind: "file", op: "write", x: 200, y: 200 },
+        ],
+        conns: [
+            { id: "cw", from: "vx", to: "write", port: "in" },
+            { id: "ca", from: "addr", to: "store", port: "A" },
+            { id: "cm", from: "mem", to: "store", port: "B" },
+            { id: "cx", from: "gx", to: "pixel", port: "A" },
+            { id: "cy", from: "gy", to: "pixel", port: "B" },
+            { id: "cp", from: "path", to: "file", port: "A" },
+            { id: "cd", from: "data", to: "file", port: "B" },
+        ],
+    });
+
+    // No-op tick: tick metadata changes, persistent sections do not.
+    {
+        const rt = new Runtime();
+        rt.load(empty);
+        const before = rt.getSnapshot();
+        rt.step();
+        const after = rt.getSnapshot();
+        check("a no-op tick still advances the observable tick count", after.tickCount === before.tickCount + 1);
+        check("a no-op tick publishes a fresh result", after.last !== before.last);
+        check("a no-op tick reuses variables, memory, displays and registers",
+            after.vars === before.vars && after.mem === before.mem &&
+            after.displays === before.displays && after.ffs === before.ffs);
+        check("a no-op tick reuses the screen and disk listing",
+            after.screen === before.screen && after.files === before.files);
+    }
+
+    // Output/error/produced sections are tracked independently.
+    {
+        const rt = new Runtime();
+        rt.load(printProgram(1));
+        rt.step();
+        const first = rt.getSnapshot();
+        rt.step();
+        const second = rt.getSnapshot();
+        check("outputs are published in the snapshot", second.last?.outs[0]?.value === 1);
+        check("unchanged outputs reuse their previous array", second.last?.outs === first.last?.outs);
+        check("produced values are published alongside the result", second.last?.produced.sum?.value === 1);
+        check("unchanged produced values reuse their previous map", second.last?.produced === first.last?.produced);
+
+        rt.load(printProgram(2));
+        rt.step();
+        const changed = rt.getSnapshot();
+        check("an output-only change replaces the output section", changed.last?.outs !== second.last?.outs && changed.last?.outs[0]?.value === 2);
+        check("a produced-value change replaces the produced map", changed.last?.produced !== second.last?.produced);
+        check("an output-only change reuses unrelated sections",
+            changed.vars === second.vars && changed.mem === second.mem &&
+            changed.screen === second.screen && changed.files === second.files);
+
+        const errorRt = new Runtime();
+        errorRt.load({
+            nodes: [
+                { id: "v", kind: "value", value: { valueType: "int", value: 1 }, x: 0, y: 0 },
+                { id: "add", kind: "operator", op: "add", x: 120, y: 0 },
+            ],
+            conns: [{ id: "c", from: "v", to: "add", port: "A" }],
+        });
+        errorRt.step();
+        const errorFirst = errorRt.getSnapshot();
+        errorRt.step();
+        const errorSecond = errorRt.getSnapshot();
+        check("errors are published in the snapshot", (errorSecond.last?.errs.length ?? 0) > 0);
+        check("unchanged errors reuse their previous array", errorSecond.last?.errs === errorFirst.last?.errs);
+    }
+
+    // Memory changes rebuild only the memory record.
+    {
+        const rt = new Runtime();
+        rt.load(memoryProgram);
+        rt.step();
+        const first = rt.getSnapshot();
+        rt.step();
+        const second = rt.getSnapshot();
+        check("a memory change updates the memory section", second.mem["2"]?.value === 1);
+        check("a memory change rebuilds the memory record", second.mem !== first.mem);
+        check("a memory change reuses unrelated sections",
+            second.vars === first.vars && second.displays === first.displays &&
+            second.ffs === first.ffs && second.screen === first.screen && second.files === first.files);
+    }
+
+    // Screen copies happen only when the pixels actually changed.
+    {
+        const rt = new Runtime();
+        rt.load(screenProgram);
+        const before = rt.getSnapshot();
+        rt.step();
+        const first = rt.getSnapshot();
+        check("a screen change copies the framebuffer", first.screen !== before.screen && first.screen[65] === 7);
+        rt.step();
+        const second = rt.getSnapshot();
+        check("drawing the same pixel does not copy the framebuffer again", second.screen === first.screen);
+        check("an unchanged screen keeps the same pixels", second.screen[65] === 7);
+    }
+
+    // Disk listings are rebuilt only after a disk mutation.
+    {
+        const rt = new Runtime();
+        rt.load(fileProgram);
+        const before = rt.getSnapshot();
+        rt.step();
+        const first = rt.getSnapshot();
+        check("a disk change rebuilds the file listing", first.files !== before.files);
+        check("the disk listing contains the written file", first.files.some((file) => file.path === "/note.txt"));
+        rt.load(empty);
+        rt.step();
+        const second = rt.getSnapshot();
+        check("a tick without disk work reuses the file listing", second.files === first.files);
+    }
+
+    // Halted ticks publish only their changing tick metadata/result.
+    {
+        const wh = DEMOS.find((d) => d.id === "while")!.program;
+        const rt = new Runtime();
+        rt.load(wh);
+        for (let i = 0; i < 12; i++) rt.step();
+        const before = rt.getSnapshot();
+        rt.step();
+        const after = rt.getSnapshot();
+        check("a halted tick advances the tick count", after.tickCount === before.tickCount + 1);
+        check("a halted tick replaces the empty result", after.last !== before.last && after.last?.evs.length === 0);
+        check("a halted tick reuses state records", after.vars === before.vars && after.mem === before.mem && after.ffs === before.ffs);
+        check("a halted tick does not copy the screen or walk the disk",
+            after.screen === before.screen && after.files === before.files);
+    }
+
+    // Reset clears volatile state but keeps the persistent disk listing.
+    {
+        const rt = new Runtime();
+        rt.load(mixedProgram(1));
+        rt.step();
+        const before = rt.getSnapshot();
+        rt.reset();
+        const after = rt.getSnapshot();
+        check("reset clears variables and memory", Object.keys(after.vars).length === 0 && Object.keys(after.mem).length === 0);
+        check("reset clears the last result", after.last === null);
+        check("reset clears the screen", after.screen.every((pixel) => pixel === 0));
+        check("reset preserves the disk listing without rebuilding it", after.files === before.files && after.files.length === 1);
+    }
+
+    // Replacing a program is silent until it changes observable state.
+    {
+        const rt = new Runtime();
+        rt.load(mixedProgram(1));
+        rt.step();
+        const before = rt.getSnapshot();
+        rt.load(mixedProgram(2));
+        check("a silent program replacement keeps the snapshot identity", rt.getSnapshot() === before);
+        check("a silent program replacement keeps state sections", rt.getSnapshot().vars === before.vars && rt.getSnapshot().mem === before.mem);
+        rt.step();
+        const after = rt.getSnapshot();
+        check("the replacement program updates the preserved state", after.vars.x?.value === 2 && after.mem["2"]?.value === 3);
+        check("the replacement program rebuilds changed state sections", after.vars !== before.vars && after.mem !== before.mem);
+    }
+
+    // Mixed ticks keep every section current without stale carry-over.
+    {
+        const rt = new Runtime();
+        rt.load(mixedProgram(1));
+        rt.step();
+        const first = rt.getSnapshot();
+        rt.load(empty);
+        rt.step();
+        const quiet = rt.getSnapshot();
+        check("a mixed tick updates variables, memory, screen and disk",
+            first.vars.x?.value === 1 && first.mem["2"]?.value === 2 &&
+            first.screen[65] === 7 && first.files.some((file) => file.path === "/file-1.txt"));
+        check("a following no-op tick reuses every unchanged mixed section",
+            quiet.vars === first.vars && quiet.mem === first.mem &&
+            quiet.screen === first.screen && quiet.files === first.files);
+        rt.load(mixedProgram(2));
+        rt.step();
+        const changed = rt.getSnapshot();
+        check("consecutive mixed ticks replace every changed section",
+            changed.vars !== quiet.vars && changed.mem !== quiet.mem &&
+            changed.screen !== quiet.screen && changed.files !== quiet.files);
+        check("consecutive mixed ticks publish the newest values",
+            changed.vars.x?.value === 2 && changed.mem["2"]?.value === 3 &&
+            changed.files.some((file) => file.path === "/file-2.txt"));
+    }
+}
+
 // ---------- summary ----------
 console.log(`\n========== RUNTIME BOUNDARY TESTS: ${pass} passed, ${fail} failed ==========`);
 if (failures.length) { console.log("Failures:"); failures.forEach((f) => console.log("  - " + f)); }

@@ -10,8 +10,8 @@
 //   evaluate     evaluated ticks on a warm graph, no Runtime, no snapshot;
 //                full and quiet event modes are measured separately
 //   step         Runtime.step() — injects, state view, evaluate, ff commit,
-//                snapshot publication (maps + 4KB screen + fs walk); full
-//                and quiet event modes are measured separately
+//                incremental snapshot publication; full and quiet event modes
+//                are measured separately
 //   render       SSR proxy for the editor canvas (one NodeSvg + path per
 //                top-level node/wire) — the element tree rebuilt per snapshot
 //   events       Result.evs length; projection of the RUN/STEP event replay
