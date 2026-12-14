@@ -278,10 +278,9 @@ const fmt = (vs?: Value[]) => (vs ?? []).map((v) => `${v.valueType}:${v.value}`)
     check("two chip instances keep independent DFF state (1 and 0)", q1 === 1 && q2 === 0, `got ${q1} and ${q2}; errs=${r.errs.join("; ")}`);
 }
 
-// ---- 10. chip output produce events are dropped, not remapped ----------
-// The instance's output pin emits produce under `${inst}§${pin}`; the runtime
-// drops internal produces instead of remapping them to the instance id, so
-// the canvas has no value bubble for a chip instance.
+// ---- 10. chip output values reach the instance boundary ----------------
+// The output pin's canonical id remains available, and a single-output chip
+// also receives the lossless bare-instance alias used by the canvas bubble.
 {
     const inner: Node[] = [
         { id: "iv", kind: "value", x: 0, y: 0, value: IV(9) },
@@ -300,8 +299,11 @@ const fmt = (vs?: Value[]) => (vs ?? []).map((v) => `${v.valueType}:${v.value}`)
     rt.load(prog);
     const r = rt.step();
     const keys = Object.keys(r.produced);
-    check("chip output is in produced under its expanded pin id, not the instance id",
-        keys.includes("inst§oy") && !keys.includes("inst"), `keys=${JSON.stringify(keys)}`);
+    check("chip output is available at its canonical boundary and instance ids",
+        keys.includes("inst§oy") && keys.includes("inst") &&
+        r.produced["inst"]?.value === r.produced["inst§oy"]?.value,
+        `keys=${JSON.stringify(keys)}`);
 }
 console.log(`\nengine audit: ${pass} passed, ${fail} failed`);
 if (fail) console.log("failures:\n  - " + failures.join("\n  - "));
+process.exit(fail === 0 ? 0 : 1);

@@ -291,8 +291,12 @@ console.log("\n[9] the runtime collapses chip-internal events onto the instance"
   });
   const r = rt.step();
   const ids = r.evs.flatMap((e) => ("id" in e && e.id ? [e.id] : []));
-  check("no internal (§) id leaks into the editor's events", ids.every((id) => !id.includes("§")), ids.join(","));
+  const produceIds = r.evs.flatMap((e) => e.type === "produce" ? [e.id] : []);
+  check("only the canonical chip-output boundary id survives compaction",
+    ids.filter((id) => id.includes("§")).every((id) => id === "inst§y"), ids.join(","));
   check("the chip instance itself is highlighted", ids.includes("inst"));
+  check("the produce log keeps both the canonical boundary and instance alias",
+    produceIds.includes("inst§y") && produceIds.includes("inst"), produceIds.join(","));
   check("the collapsed tick still produces the right output", r.outs[0]?.value === 0 && r.errs.length === 0);
 }
 

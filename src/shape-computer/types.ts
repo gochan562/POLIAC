@@ -157,7 +157,7 @@ export type Ev =
 | {type: "conn"; id: string} //activate
 | {type: "produce"; id: string; value: Value}
 | {type: "out"; value: Value}
-| {type: "err"; msg: string; id?: string}
+| {type: "err"; msg: string; id?: string; originId?: string}
 | {type: "write"; name: string; value: Value}
 | {type: "store"; addr: number | string; value: Value}
 | {type: "display"; name: string; value: Value}

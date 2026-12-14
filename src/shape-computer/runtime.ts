@@ -35,7 +35,7 @@
 
 import type {EvalEventMode, Ev, Node, Program, Result, Value} from "./types";
 import {evaluate} from "./evaluator";
-import {getCompiled} from "./graph";
+import {getCompiled, type CompiledGraph} from "./graph";
 import {parseChannel} from "./isa";
 import {applyFsOp, fsWalk, newFs, type FsDir, type FsEntry} from "./fs";
 import {applyGfxCmds, DEFAULT_PEN, newScreen, type Framebuffer} from "./screen";
@@ -158,6 +158,10 @@ export class Runtime {
     // clocked register, never a same-tick race. Component instances get
     // unique expanded ids, so two instances of one chip never share state.
     private ff = new Map<string, Value>();
+    // Ownership signature for each stored stateful value. The expanded id
+    // identifies the instance path; this signature additionally identifies
+    // the component-definition chain and local node kind that produced it.
+    private ffOwners = new Map<string, string>();
     private listeners = new Set<() => void>();
     private snap: RuntimeSnapshot = {
         status: "idle", tickCount: 0, vars: {}, mem: {}, displays: {}, ffs: {}, keys: [], xy: null, pc: null,
@@ -244,7 +248,48 @@ export class Runtime {
     load(prog: Program) {
         this.prog = prog;
         const next = this.pc !== null && hasLabelName(prog, this.pc) ? this.pc : entryOf(prog);
-        if (next === this.pc) return;
+
+        // Stateful parts are keyed by their EXPANDED node id. After a live
+        // edit, ids belonging to deleted top-level parts or removed chip
+        // instances no longer exist and must not leak into the snapshot.
+        // Keep every still-valid nested id so independent chip state survives
+        // unrelated edits (P4/C4).
+        const compiled = getCompiled(prog);
+        let pruned = false;
+        // An invalid component expansion does not prove that unrelated
+        // top-level state was deleted. Defer pruning until a valid graph is
+        // available instead of destroying state during a transient edit.
+        if (!compiled.expandError) {
+            const validFfIds = new Set(
+                compiled.nodes
+                    .filter((n) => n.kind === "dff" || n.kind === "reg")
+                    .map((n) => n.id),
+            );
+            for (const id of this.ff.keys()) {
+                if (!validFfIds.has(id)) {
+                    this.ff.delete(id);
+                    this.ffOwners.delete(id);
+                    pruned = true;
+                    continue;
+                }
+                const currentOwner = compiled.stateProvenance.get(id);
+                const previousOwner = this.ffOwners.get(id);
+                if (currentOwner && previousOwner && currentOwner !== previousOwner) {
+                    // Same expanded path, different component-definition
+                    // ownership/kind: the old value belongs to stale logic.
+                    this.ff.delete(id);
+                    this.ffOwners.delete(id);
+                    pruned = true;
+                    continue;
+                }
+                if (currentOwner && !previousOwner) this.ffOwners.set(id, currentOwner);
+            }
+        }
+
+        // A pc change is observable state. Pruning stale state is observable
+        // too: publish once so getSnapshot() never exposes a deleted DFF.
+        // Ordinary live edits remain silent.
+        if (next === this.pc && !pruned) return;
         this.pc = next;
         this.notify();
     }
@@ -356,6 +401,7 @@ export class Runtime {
         this.ticks = 0;
         this.lastResult = null;
         this.ff.clear(); // flip-flops and registers power on cleared
+        this.ffOwners.clear();
         // §18: power-cycle the clock hardware — the epoch restarts (MS/SEC
         // read from zero again) and DT has no previous tick to measure from.
         // An active clock keeps running (preserved behavior).
@@ -372,7 +418,7 @@ export class Runtime {
     // those events are collapsed onto the instance id and de-duplicated:
     // one flash per chip per tick instead of hundreds of invisible ones.
     // Boundary outputs are still surfaced through `produced` and `outs`.
-    private compactEvents(evs: Ev[]): Ev[] {
+    private compactEvents(evs: Ev[], compiled: CompiledGraph): Ev[] {
         if (!evs.some((e) => ("id" in e && e.id?.includes("§")))) return evs;
         const out: Ev[] = [];
         const seen = new Set<string>();
@@ -390,15 +436,29 @@ export class Runtime {
                 continue;
             }
             if (e.type === "produce") {
-                if (e.id.includes("§")) continue; // internals have no bubble
+                const boundary = compiled.boundaryOutputByFlatId.get(e.id);
+                if (boundary) {
+                    // A recognized output leg is a real boundary value: keep
+                    // its canonical id. A single-output instance also gets
+                    // the bare instance alias used by the canvas bubble.
+                    push(e, `p:${boundary.boundaryId}`);
+                    if (compiled.outputsByInstance.get(boundary.instanceId)?.length === 1) {
+                        push({ ...e, id: boundary.instanceId }, `p:${boundary.instanceId}`);
+                    }
+                    continue;
+                }
+                if (e.id.includes("§")) continue; // other internals have no bubble
                 push(e, `p:${e.id}`);
                 continue;
             }
             if (e.type === "err") {
                 if (e.id?.includes("§")) {
                     const top = e.id.split("§")[0];
-                    push({ ...e, id: top }, `e:${top}:${e.msg}`);
-                } else push(e, `e:${e.id ?? ""}:${e.msg}`);
+                    // De-duplicate by the ORIGINAL node/error identity. Two
+                    // different internal nodes keep distinct diagnostics even
+                    // when their messages happen to be identical.
+                    push({ ...e, id: top, originId: e.originId ?? e.id }, JSON.stringify(["err", e.id, e.msg]));
+                } else push(e, JSON.stringify(["err", e.id ?? "", e.msg]));
                 continue;
             }
             out.push(e);
@@ -433,7 +493,12 @@ export class Runtime {
         const compiled = getCompiled(this.prog);
         const flow = compiled.hasFlow;
         let r: Result;
-        if (flow && this.pc === null) {
+        if (compiled.driverConflicts.length || compiled.inputDefaultErrors.length) {
+            // A compile-time structural error must stay visible even when a
+            // flow program has already halted. evaluate() reports it before
+            // it considers control flow or executes nodes.
+            r = evaluate(this.prog, new Map(), undefined, this.fsRoot, { events });
+        } else if (flow && this.pc === null) {
             // program halted: a region ended without jumping. The clock
             // keeps ticking but nothing executes — no state changes, no
             // errors (RESET re-arms from the entry)
@@ -454,10 +519,10 @@ export class Runtime {
                 else injects.set(target.id, this.readInput(target.name, tickInput));
             }
             r = evaluate(this.prog, view, flow ? this.pc! : undefined, this.fsRoot, { injects, ff: this.ff, events });
-            // Chip event compaction is part of full visual logging only.
-            // Quiet ticks never generate node/connection events to compact.
-            if (events === "full") r.evs = this.compactEvents(r.evs);
         }
+        // Chip event compaction is part of full visual logging only.
+        // Quiet ticks never generate node/connection events to compact.
+        if (events === "full") r.evs = this.compactEvents(r.evs, compiled);
         // commit writes/stores after evaluation — same-tick reads/loads see
         // the old value. Stores route by address type: an integer address
         // commits a memory cell, a string address commits a variable — the
@@ -470,7 +535,14 @@ export class Runtime {
         // stateful logic (ISA v3): commit the tick's flip-flop/register
         // captures — Q reads the OLD state during a tick, the capture lands
         // here at the boundary (the register discipline)
-        if (r.ffNext) for (const [id, v] of Object.entries(r.ffNext)) this.ff.set(id, v);
+        if (r.ffNext) {
+            for (const [id, v] of Object.entries(r.ffNext)) {
+                this.ff.set(id, v);
+                const owner = compiled.stateProvenance.get(id);
+                if (owner) this.ffOwners.set(id, owner);
+                else this.ffOwners.delete(id);
+            }
+        }
         // filesystem mutations (§17): replay in acceptance order on the
         // live disk. Infallible by construction — the evaluator validated
         // every op against an identical evolving clone — but an internal

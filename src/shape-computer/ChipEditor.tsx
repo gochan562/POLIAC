@@ -76,6 +76,14 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
     return { x: (cx - (r?.left ?? 0) - v.x) / v.zoom, y: (cy - (r?.top ?? 0) - v.y) / v.zoom };
   }, []);
   const byId = useMemo(() => new Map(def.nodes.map((n) => [n.id, n])), [def.nodes]);
+  const defsById = useMemo(() => new Map(defs.map((d) => [d.id, d])), [defs]);
+  const outputPinsByRef = useMemo(() => {
+    const map = new Map<string, Node[]>();
+    for (const d of defs) {
+      map.set(d.id, d.nodes.filter((pin) => pin.kind === "pin" && pin.dir === "out"));
+    }
+    return map;
+  }, [defs]);
   // chips that can legally be placed inside THIS one: never itself, and
   // never a chip that already contains this one (directly or through a
   // chain) — that would close a recursive definition
@@ -89,7 +97,7 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
   const placeable = useMemo(() => defs.filter((d) => d.id !== def.id && !references(d.id, def.id)), [def.id, defs]);
   const portOn = useCallback((node: Node, portName: string) => {
     if (node.kind === "comp") {
-      const d = defs.find((x) => x.id === node.ref);
+      const d = defsById.get(node.ref ?? "");
       const ins = (d?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "in");
       const outs = (d?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "out");
       const isIn = ins.some((m) => (m.name ?? "") === portName);
@@ -98,12 +106,12 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
       return { x: node.x + (isIn ? -54 : 54), y: node.y + (i - (list.length - 1) / 2) * 22 };
     }
     return port(node, portName);
-  }, [defs]);
+  }, [defsById]);
   const dropPorts = useMemo(() => {
     const list: Array<{ id: string; port: string; x: number; y: number }> = [];
     for (const n of def.nodes) {
       if (n.kind === "comp") {
-        const d = defs.find((x) => x.id === n.ref);
+        const d = defsById.get(n.ref ?? "");
         const ins = (d?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "in");
         ins.forEach((m, i) => list.push({ id: n.id, port: m.name ?? "", x: n.x - 54, y: n.y + (i - (ins.length - 1) / 2) * 22 }));
         continue;
@@ -111,7 +119,7 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
       for (const pp of inputPorts(n)) list.push({ id: n.id, port: pp.port, x: pp.x, y: pp.y });
     }
     return list;
-  }, [def.nodes, defs]);
+  }, [def.nodes, defsById]);
 
   // Stable interaction handlers read the newest definition through refs.
   // This lets NodeSvg skip unchanged chip nodes even while one node is
@@ -238,8 +246,18 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
     });
   const setName = (id: string, name: string) =>
     updateDef({ ...def, nodes: def.nodes.map((n) => (n.id === id ? { ...n, name } : n)) });
-  const setValue = (id: string, value: Value) =>
-    updateDef({ ...def, nodes: def.nodes.map((n) => (n.id === id ? { ...n, value } : n)) });
+  const setValue = (id: string, value: Value | undefined) =>
+    updateDef({
+      ...def,
+      nodes: def.nodes.map((n) => {
+        if (n.id !== id) return n;
+        if (value === undefined) {
+          const { value: _removed, ...rest } = n;
+          return rest;
+        }
+        return { ...n, value };
+      }),
+    });
   const setOp = (id: string, op: NonNullable<Node["op"]>) =>
     updateDef({ ...def, nodes: def.nodes.map((n) => (n.id === id ? { ...n, op } : n)) });
   const setWidth = (id: string, width: number) =>
@@ -324,6 +342,15 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
             })()}
             {def.nodes.map((n) => {
               const input = n.kind === "in" ? inputReadout(n, snap) : null;
+              const nestedDef = n.kind === "comp" ? defsById.get(n.ref ?? "") : undefined;
+              const nestedPath = prefix ? `${prefix}${n.id}` : n.id;
+              const outputPins = n.kind === "comp" ? outputPinsByRef.get(n.ref ?? "") : undefined;
+              const compOutputs = outputPins && outputPins.length > 1
+                ? outputPins.flatMap((pin) => {
+                    const value = produced[`${nestedPath}§${pin.id}`];
+                    return value ? [{ pinId: pin.id, value }] : [];
+                  })
+                : undefined;
               return (
                 <NodeSvg key={n.id} n={n}
                   isSel={sel === n.id}
@@ -335,7 +362,8 @@ export function ChipEditor({ def, defs, snap, produced, activeNodes, activeConns
                   ffValue={n.kind === "dff" || n.kind === "reg" ? snap.ffs[n.id] : undefined}
                   inputText={input?.text}
                   inputHot={input?.hot}
-                  defs={n.kind === "comp" ? defs : undefined}
+                  compOutputs={compOutputs}
+                  compDef={nestedDef}
                   hotPort={highlightPort?.id === n.id ? highlightPort.port : undefined}
                   onStartDrag={startNodeDrag}
                   onStartConn={startConn}

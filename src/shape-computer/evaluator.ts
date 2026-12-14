@@ -1,6 +1,6 @@
 import type { Connection, EvalEnv, Ev, FileOp, GfxCmd, GfxOp, LogicOp, Mem, Node, Program, Result, Value} from "./types";
 import { asBit, bitOf, busMax, inWidthReq, inputsOf, isBusWidth, isSource, noInput, nodeName, outPinsOf, ready, staticOutWidth, waitingFor, MAX_BUS } from "./isa";
-import { getCompiled, type CompiledRegion } from "./graph";
+import { getCompiled, type CompiledGraph, type CompiledRegion } from "./graph";
 import { cloneFs, decodeFile, encodeValue, fsDelete, fsExists, fsListDir, fsMkdir, fsReadFile, fsRename, fsWriteFile, newFs, type FsDir, type FsErr, type FsOp } from "./fs";
 
 const num = (v?: Value): v is Value & { value: number} =>
@@ -181,6 +181,12 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
     const logVisualEvents = env.events !== "quiet";
     const outs: Value[] = [];
     const errs: string[] = [];
+    // Missing-input diagnostics are scoped to one tick and one node/error
+    // identity. Repeated deliveries or repeated appearances of the same
+    // expanded node must not fill the error strip with duplicates, while
+    // two different nodes (including two chip instances) keep their own
+    // diagnostics (P4/C6).
+    const reportedWaiting = new Set<string>();
     const produced: Record<string,Value> = {};
     const writes: Result["writes"] = [];
     const stores: Result["stores"] = [];
@@ -193,23 +199,63 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
     let xy : Result["xy"] = null;
     let nextPc: string | undefined;
     let active: CompiledRegion | null = null; // control flow: this tick's region
-    const finish = (): Result => ({ evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc, ffNext });
+    let compiled: CompiledGraph | null = null;
+    const finish = (): Result => {
+        // A single-output chip has one lossless boundary value, so expose
+        // it under the instance id as well as the canonical output-pin id.
+        // Multi-output chips deliberately get no bare alias: one instance
+        // key cannot represent two different values without losing one.
+        if (compiled) {
+            for (const chip of compiled.chips) {
+                if (chip.outputs.length !== 1) continue;
+                const output = chip.outputs[0];
+                const value = produced[output.boundaryId];
+                if (value !== undefined && produced[chip.id] === undefined) {
+                    produced[chip.id] = value;
+                }
+            }
+        }
+        return { evs, outs, errs, produced, writes, stores, fsops, displays, gfx, xy, pc: nextPc, ffNext };
+    };
     // error + abort (one shape for every invalid input — id highlights the node)
     const fail = (m: string, id?: string): Result => {
         evs.push({ type: "err", msg: m, id });
         errs.push(m);
         return finish();
     };
-    if (!p.nodes.length) return finish();
-
+    const reportWaiting = (id: string, msg: string): void => {
+        const key = JSON.stringify([id, msg]);
+        if (reportedWaiting.has(key)) return;
+        reportedWaiting.add(key);
+        evs.push({ type: "err", msg, id });
+        errs.push(msg);
+    };
     // the compiled graph: adjacency, cycle check, component expansion and
     // region analysis — computed once per program version and cached
-    const g = getCompiled(p);
+    compiled = getCompiled(p);
+    const g = compiled;
     if (g.expandError) {
         evs.push({ type: "err", msg: g.expandError.msg, id: g.expandError.id });
         errs.push(g.expandError.msg);
         return finish();
     }
+    if (g.inputDefaultErrors.length) {
+        for (const error of g.inputDefaultErrors) {
+            evs.push({ type: "err", msg: error.msg, id: error.id });
+            errs.push(error.msg);
+        }
+        return finish();
+    }
+    if (g.driverConflicts.length) {
+        for (const conflict of g.driverConflicts) {
+            evs.push({ type: "err", msg: conflict.msg, id: conflict.id });
+            errs.push(conflict.msg);
+        }
+        return finish();
+    }
+    // An empty top-level program is valid. Component definitions are still
+    // validated above, so a broken unused library definition cannot hide.
+    if (!p.nodes.length) return finish();
     if (g.cycle) {
         const m = "ERROR: CIRCULAR DEPENDENCY";
         evs.push({ type: "err", msg: m, id: g.cycle });
@@ -285,6 +331,32 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
             q.push(n.id);
         }
     }
+
+    // Optional chip inputs. A definition-level pin default applies only to
+    // an instance whose boundary was left unconnected (the compiled graph
+    // records that fact). The default is an exact typed Value and travels
+    // through the ordinary pin/wire path, so all normal width/type checks
+    // still apply. Required inputs are absent from this map and therefore
+    // keep their missing-input error (P4/C2).
+    for (const [pinId, defaultValue] of g.inputDefaults) {
+        if (active) {
+            // An unconnected default pin has no incoming structural edge, so
+            // the pin itself is not pulled into a flow region. It is active
+            // when the circuit it feeds is active: seed only if one of its
+            // outgoing targets belongs to the current region.
+            const targets = g.outOf.get(pinId) ?? [];
+            if (!targets.some((c) => active.ids.has(c.to))) continue;
+        }
+        const pin = nodeById.get(pinId);
+        if (!pin) continue;
+        ports[pinId] = { in: defaultValue };
+        valAt[pinId] = defaultValue;
+        done[pinId] = true;
+        produced[pinId] = defaultValue;
+        if (logVisualEvents) evs.push({ type: "produce", id: pinId, value: defaultValue });
+        q.push(pinId);
+    }
+
     // Wire pickup: which value leaves the source. The primary output is
     // `valAt` (explicitly naming it — "Q", "Y0", "b0" — also reads it);
     // any other fromPort reads the secondary-pin map.
@@ -793,8 +865,7 @@ export function evaluate(p: Program, mem: Mem = new Map(), pc?: string, fs: FsDi
         const m = (n.kind === "write" || n.kind === "print" || n.kind === "display")
             ? noInput(n)
             : waitingFor(n, ps);
-        evs.push({type: "err", msg: m, id: n.id});
-        errs.push(m);
+        reportWaiting(n.id, m);
     }
     return finish();
 }

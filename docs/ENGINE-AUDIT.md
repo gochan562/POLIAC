@@ -1,13 +1,15 @@
 # Execution engine audit
 
-Scope: the POLIAC execution path as shipped in `4f2d596` - graph compilation,
-per-tick evaluation, state commit, snapshot publication, the editor's render
-loop, and the RUN/STEP replay. No source was changed for this audit. Two
-read-only harnesses were added:
+Scope: the POLIAC execution path originally audited in `4f2d596` - graph
+compilation, per-tick evaluation, state commit, snapshot publication, the
+editor's render loop, and the RUN/STEP replay - plus the P0-P4 remediation
+work recorded below. The original audit was read-only; the implementation
+sections now describe the fixes that followed it. The reusable harnesses are:
 
 ```
 bun scripts/perf-bench.ts [sizes...]   # 1k / 3k / 5k / 10k synthetic circuits
-bun scripts/engine-audit.ts            # minimal semantic repros (one fails)
+bun scripts/engine-audit.ts            # minimal semantic repros
+bun scripts/p4-correctness-tests.ts    # focused C2-C6 regressions
 ```
 
 The synthetic shapes are deep chains, wide fan-out, stateful DFF arrays,
@@ -36,12 +38,14 @@ cover the costs that matter (event count, state parts, chips, control flow).
    active region still costs 1.6-2.1 ms/tick: label indexing, source seeding,
    the `injects` map and the missing-input pass walk every node. MAX drops
    from 610 to 110 ticks/s because of the total node count, not the hot loop.
-5. **Chips have a correctness bug:** `read` and `in` nodes *inside* a chip
-   never see runtime state, because injection is built from top-level nodes
-   only. Such a chip silently stalls with `PIN.OUT - waiting` and
-   `PRINT - no input` every tick.
-6. **Unwired chip input legs hard-error every tick** (`PIN.IN - waiting for 1
-   input`), which stalls the whole chip. There is no "optional/floating pin".
+5. **Chips had a correctness bug (fixed in P3):** `read` and `in` nodes
+   *inside* a chip never saw runtime state, because injection was built from
+   top-level nodes only. Such a chip silently stalled with `PIN.OUT - waiting`
+   and `PRINT - no input` every tick.
+6. **Unwired chip input legs hard-error every tick (resolved in P4):** a
+   required input still reports the missing value, while an input pin with an
+   explicit typed default is optional and uses that exact default. There is
+   no implicit numeric-zero fallback.
 
 ## Measurements
 
@@ -232,11 +236,11 @@ gains a `readVar(name)`/`readInput(name)` resolver that the evaluator calls
 for each flat source. The compiled list is the cheaper, cache-friendly form
 and also removes the O(N) scan (see P3).
 
-### C2 (high, UX): an unwired chip input leg stalls the chip
+### C2 (high, UX; fixed in P4): optional chip inputs use explicit typed defaults
 
-`pin` is a pass-through with one declared `in` port. If an instance leaves an
-input pin unwired, the leg and everything downstream report missing input
-every tick:
+`pin` is a pass-through with one declared `in` port. An input pin with no
+explicit value remains **required**: if an instance leaves it unwired, the
+leg and everything downstream still report missing input every tick:
 
 ```
 ERROR: PIN.IN - waiting for 1 input
@@ -245,42 +249,71 @@ ERROR: PIN.OUT - waiting for 1 input
 ERROR: PRINT - no input
 ```
 
-There is no optional pin and no floating default. Either unconnected input
-legs should seed `int 0` (a real floating input convention), or the editor
-must refuse to place an instance until every input is wired. The first is
-friendlier and keeps existing circuits working; the second is stricter. This
-needs a product decision.
+An input pin with an explicit `Node.value` is **optional**. The value is an
+exact typed default (`int`, `number`, `string`, or `list`), not an implicit
+numeric zero. It applies only to an instance whose named boundary is
+unconnected:
 
-### C3 (medium): chip boundary outputs are not remapped in `produced`
+- a connected boundary value always wins;
+- a connected but undriven optional input does **not** fall back to its
+  default - the missing value remains an error;
+- defaults are instance-specific, including for nested chips and multiple
+  instances of one definition;
+- newly encapsulated input pins remain required until the author gives them a
+  default.
 
-Inner produce events are dropped and boundary produce events keep
-`inst§pinId`. The instance id never gets a produced value, so chip instances
-show no output bubble. Either remap boundary produces to the instance id, or
-have the canvas look up `${id}§<first out pin>`.
+The existing `.pol` node-value field carries these defaults, so no ISA or
+serialization-format change was required. A malformed declared default is
+reported as a structural error rather than silently becoming an implicit
+value; a connected boundary still wins over an unused malformed default.
 
-### C4 (low): stale flip-flop state survives node deletion
+### C3 (medium; fixed in P4): chip boundary outputs are published at the instance boundary
 
-`Runtime.load()` preserves `ff` and never prunes entries whose node no longer
-exists in the program. Deleted DFF/chip ids stay in `ff`, appear in the
-snapshot (`ffs`) and keep memory. Ids are generated from a monotonically
-increasing counter, so reuse is unlikely, but pruning on `load` against the
-compiled flat ids is cheap and removes the class. `reset()` and
-`loadProgram()` already clear it, so a full program swap is not affected.
+The canonical boundary value is the expanded output-pin node id, for example
+`outer§child§y`. It is present in `Result.produced` for top-level, nested,
+and multiple chip instances. A chip with exactly one output also receives
+the lossless bare instance alias (`outer§child`); a multi-output chip gets no
+bare alias because one instance key cannot represent several values.
 
-### C5 (low): multiple drivers on one port silently first-arrival-wins
+Full runtime events preserve the canonical boundary produce event and the
+single-output instance alias while still hiding unrelated chip internals.
+The program canvas and chip editor render the value at the corresponding
+output boundary.
 
-Two wires into the same input port are accepted. The first delivery sets the
-port and fires the sink; the second is ignored because the node is already
-`done`. The outcome is deterministic for a given program object but depends
-on node/wire order, and there is no diagnostic. A compile-time "multiple
-drivers" error in `graph.ts` is the right place.
+### C4 (low; fixed in P4): stale flip-flop state survives node deletion
 
-### C6 (low): missing-input errors are emitted per node per tick
+`Runtime.load()` now compares the stored DFF/register state keys with the
+valid expanded ids in the compiled flat graph. State for deleted top-level
+parts or removed chip instances is removed, while still-valid nested state
+survives unrelated live edits. The runtime also tracks the owning
+component-definition chain and local node kind, so swapping a chip definition
+cannot leave the old register value attached to the new definition. A
+transient component-expansion error defers pruning rather than destroying
+unrelated valid state. If pruning changes observable state, `load()` publishes
+an immediate snapshot so `getSnapshot().ffs` never exposes a stale entry.
 
-The final pass in `evaluate()` pushes one error event and one string per
-waiting node every tick. For a chip with an unwired leg this fills the event
-log and the STAGE error list permanently. Consider deduplicating by message
-per tick, or treating "waiting" as a state rather than an error for pins.
+### C5 (low; fixed in P4): multiple drivers on one port silently first-arrival-wins
+
+Duplicate drivers are now a compile-time error. Validation is per individual
+`(target, input port)`, so a part's distinct `A`/`B`/`C`/`in` ports and a
+chip's distinct named input pins remain supported. The top-level program and
+every component definition are checked as separate scopes; conflicts are
+sorted deterministically and reported before any node executes. The
+diagnostic names the target, port, and sorted driver-wire ids, for example:
+
+```
+ERROR: MULTIPLE DRIVERS - input port "A" of node "add" has 2 drivers ("c1", "c2")
+```
+
+### C6 (low; fixed in P4): missing-input errors are emitted per node per tick
+
+Waiting-input diagnostics are deduplicated within one tick by expanded
+node id plus error message. Repeated delivery of the same diagnostic for the
+same node is suppressed, while distinct nodes - including two instances of
+the same chip - keep their own diagnostics. Runtime chip-event compaction
+uses the original expanded node id in its deduplication key and retains it in
+`originId`, so two internal nodes with identical messages are not collapsed
+into one indistinguishable error.
 
 ## Verified correct
 
@@ -586,13 +619,124 @@ not support a blanket chain-speedup claim. The 400 ms headless MAX windows
 remain noisy, while the fixed-cost benchmark exercises the exact path P3
 changed.
 
-### P4 - Correctness batch (half day)
+### P4 - Correctness batch (implemented 2026-12-14)
 
-- C2: unwired input leg seeds `int 0` (or editor gate, per decision).
-- C3: remap boundary `produce` to the instance id during compaction.
-- C4: prune `ff` ids missing from the compiled flat graph on `load`.
-- C5: compile-time multiple-driver error per `(node, port)`.
-- C6: deduplicate waiting errors per node id per tick.
+P4 fixes C2-C6 without changing the ISA, `.pol` format, hardware behavior,
+or unrelated rendering.
+
+#### Engine and editor changes
+
+- `graph.ts` compiles instance-specific optional-input defaults, validates their
+  exact shapes, records expanded chip/output boundary metadata, and reports
+  deterministic multiple-driver conflicts. Conflict detection is linear and
+  checks the top-level program plus every component definition.
+- `evaluator.ts` seeds only an unconnected optional boundary with its exact
+  typed default, publishes canonical boundary output ids plus the
+  single-output instance alias, reports structural errors before execution,
+  and deduplicates waiting diagnostics by node/message identity.
+- `runtime.ts` prunes stale expanded DFF/register state on `load`, tracks
+  state ownership across chip-definition swaps, publishes the immediate
+  post-prune snapshot, preserves canonical boundary events, and keeps distinct
+  internal-node errors during chip compaction.
+- `NodeSvg.tsx`, `Machine.tsx`, and `ChipEditor.tsx` resolve and render values
+  at chip output boundaries without rescanning all definitions per snapshot.
+- `EditNode.tsx`, `Machine.tsx`, and `ChipEditor.tsx` expose typed input-pin
+  defaults, validate numeric drafts, and allow clearing a default back to
+  required.
+- `components.ts` remains unchanged: newly encapsulated input pins are still
+  required.
+
+Focused regressions are in `scripts/p4-correctness-tests.ts` (58 checks),
+with additional C4 coverage in `scripts/runtime-tests.ts`, boundary/editor
+coverage in `scripts/render-tests.ts`, and updated C3 expectations in
+`scripts/component-tests.ts` and `scripts/engine-audit.ts`. The P4 suite
+covers required/optional inputs, exact `int`/`number`/`string`/`list`
+defaults, zero defaults, connected overrides, connected-but-undriven inputs,
+nested chips, multiple instances, canonical and aliased output ids, stale
+state pruning, deterministic driver conflicts, distinct input ports, and
+waiting-error identity.
+
+#### Verification (2026-12-14)
+
+All suites pass:
+
+| suite | checks |
+|---|---:|
+| smoke | 376 |
+| runtime | 99 |
+| SCS | 296 |
+| filesystem | 121 |
+| timer | 58 |
+| logic | 57 |
+| bus | 57 |
+| component | 34 |
+| replay | 44 |
+| render | 36 |
+| quiet evaluation | 50 |
+| flat runtime | 30 |
+| P4 correctness | 58 |
+| engine audit | 12 |
+| documentation programs | 27 |
+
+That is **1,355 passing checks and 0 failures**. `bunx tsc --noEmit`,
+`bun run lint`, the production `bun run build`, and `git diff --check` also
+pass. The documentation-program suite was run from `download/`, where its
+`documentation.md` fixture lives.
+
+#### Performance (2026-12-14)
+
+`bun scripts/perf-bench.ts 1000 3000 5000 10000` was run against the clean
+P3 commit (`2da73d9`) and the final P4 tree with the same command. These are
+single-run measurements, so they are directional rather than precise claims:
+
+| 10k-node metric | P3 | P4 |
+|---|---:|---:|
+| chain evaluate, full | 5.87 ms | 6.33 ms |
+| chain evaluate, quiet | 5.48 ms | 5.52 ms |
+| chain runtime step, full | 6.48 ms | 6.32 ms |
+| chain runtime step, quiet | 5.39 ms | 5.43 ms |
+| fixed-cost evaluate | 0.99 ms | 0.91 ms |
+| fixed-cost runtime step | 0.92 ms | 0.88 ms |
+| chain cold compile | 2.65 ms | 7.53 ms |
+
+P3's active-region/fixed-cost gain is preserved: the 10k fixed-cost program
+still evaluates and steps in under 1 ms. Warm chain evaluation and stepping
+are within run variance. The additional cold-compile cost is the linear C5
+wiring audit; a separate 15-run cold-compile median was 2.50 ms on P3 versus
+5.20 ms on P4. The audit is paid once per new `Program` object and is cached
+for subsequent ticks.
+
+#### Changed files
+
+- `src/shape-computer/graph.ts`
+- `src/shape-computer/evaluator.ts`
+- `src/shape-computer/runtime.ts`
+- `src/shape-computer/NodeSvg.tsx`
+- `src/shape-computer/Machine.tsx`
+- `src/shape-computer/ChipEditor.tsx`
+- `src/shape-computer/EditNode.tsx`
+- `src/shape-computer/types.ts`
+- `scripts/p4-correctness-tests.ts`
+- `scripts/runtime-tests.ts`
+- `scripts/component-tests.ts`
+- `scripts/render-tests.ts`
+- `scripts/engine-audit.ts`
+- `docs/ENGINE-AUDIT.md`
+
+#### Unresolved findings
+
+- The exact Tetris program is still not present in the repository, so its
+  real event and rendering shape cannot be measured here.
+- Preserving valid DFF/register state across live edits remains the existing
+  product policy; P4 removes state whose expanded node no longer exists or
+  whose owning chip-definition chain/node kind changed.
+- Duplicate drivers inside a component definition are reported even when
+  that definition is currently unused. This is deliberate conservative
+  validation, but it may be revisited if dormant library definitions should
+  be allowed to remain broken.
+- The C5 audit increases cold compile time on very large programs (measured
+  above). It is linear and cached, but editor-latency-sensitive profiles may
+  eventually want a cheaper incremental validation path.
 
 ### P5 - Snapshot publication hygiene (half day)
 
@@ -614,28 +758,30 @@ changed.
 
 ## Test and benchmark gates
 
-- Move the C1 repro into `component-tests.ts` and require it to pass after
-  P3; add C2/C3/C5 cases there too.
-- Add a timer test in `timer-tests.ts` that asserts a large tick's replay
-  budget (for example 5k events replay in under 2 s) so pacing cannot
-  regress.
-- Add a perf smoke test with generous ceilings (CI-safe): 10k chain
-  `evaluate` under ~20 ms, MAX headless above ~80 ticks/s at 10k, and the
-  fixed-cost 10k program within ~2x of a 1k program after P3.
-- Keep `perf-bench.ts` as the measuring tool and record before/after tables
-  in this document.
-- `.pol` format v1 stays byte-stable; nothing in this plan requires v3 or
-  format changes.
+- The C1 repro is covered by `component-tests.ts` and the flat-runtime suite;
+  it passes after P3.
+- `scripts/p4-correctness-tests.ts` is the focused gate for C2-C6, including
+  nested chips and multiple instances.
+- `scripts/runtime-tests.ts` additionally gates stale DFF/register pruning.
+- The replay and render suites retain their existing pacing, isolation, and
+  memoization coverage.
+- `perf-bench.ts` remains the measuring tool; P3/P4 before-and-after tables
+  are recorded above.
+- `.pol` format v1 stays byte-stable; P4 uses the existing generic node-value
+  field for optional defaults and requires no format-version change.
 
 ## Open questions
 
 1. **Tetris.** The program is not in the repo. A saved `.pol` (or the tick
    shape: node count, chips, gfx commands per tick) would let us confirm the
    replay/render diagnosis and set a concrete target.
-2. **Floating chip inputs.** Seed `0` (circuit-like, lenient) or reject in
-   the editor (strict)? Recommendation: seed `0` and show a subtle hint in
-   the chip view.
-3. **State across `load`.** Variables, memory and DFF state survive live
-   edits today. Is that intended for DFFs too, or should a program swap clear
-   them? The console's `loadProgram` already resets; only live edits keep
-   state.
+2. **Floating chip inputs (resolved in P4).** Inputs are no longer
+   implicitly zero. A pin remains required unless it carries an explicit
+   typed default; that default is used only while the instance boundary is
+   unconnected.
+3. **State across `load`.** Variables, memory, and still-valid DFF/register
+   state survive live edits. P4 removes state whose expanded node no longer
+   exists or whose owning chip definition/node kind changed. Whether a full
+   program swap should clear all state remains a product policy question; the
+   console's `loadProgram` already resets, while the editor's live-edit path
+   preserves it.

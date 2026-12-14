@@ -341,6 +341,69 @@ console.log("\n[11] Input — hardware commands, tick drain, capture gating (§1
   check("dispose releases input", rt5.getSnapshot().keys.length === 0);
 }
 
+// ---------- 12. Stateful-node pruning on live program edits ----------
+console.log("\n[12] load() — stale flip-flop/register state is pruned");
+{
+    const dffProgram: Program = {
+        nodes: [
+            { id: "d", kind: "value", value: { valueType: "int", value: 1 }, x: 0, y: 0 },
+            { id: "clk", kind: "value", value: { valueType: "int", value: 1 }, x: 0, y: 40 },
+            { id: "q", kind: "dff", x: 120, y: 20 },
+        ],
+        conns: [
+            { id: "wd", from: "d", to: "q", port: "A" },
+            { id: "wc", from: "clk", to: "q", port: "B" },
+        ],
+    };
+    const rt = new Runtime();
+    rt.load(dffProgram);
+    rt.step();
+    check("a captured DFF state is visible in the snapshot", rt.getSnapshot().ffs.q?.value === 1,
+        JSON.stringify(rt.getSnapshot().ffs));
+    rt.load({ nodes: dffProgram.nodes.filter((n) => n.kind !== "dff"), conns: [] });
+    check("deleting a DFF prunes its stale state immediately",
+        Object.keys(rt.getSnapshot().ffs).length === 0, JSON.stringify(rt.getSnapshot().ffs));
+
+    // The same rule applies to expanded chip state: the nested id remains
+    // valid while the instance exists, and disappears with that instance.
+    const chipProgram: Program = {
+        nodes: [
+            { id: "chip", kind: "comp", ref: "stateful", x: 0, y: 0 },
+            { id: "one", kind: "value", value: { valueType: "int", value: 1 }, x: 0, y: 80 },
+            { id: "clock", kind: "value", value: { valueType: "int", value: 1 }, x: 0, y: 120 },
+        ],
+        conns: [
+            { id: "wd", from: "one", to: "chip", port: "D" },
+            { id: "wc", from: "clock", to: "chip", port: "CLK" },
+        ],
+        components: [{
+            id: "stateful",
+            name: "STATEFUL",
+            nodes: [
+                { id: "d", kind: "pin", dir: "in", name: "D", x: 0, y: 0 },
+                { id: "clk", kind: "pin", dir: "in", name: "CLK", x: 0, y: 40 },
+                { id: "f", kind: "dff", x: 120, y: 20 },
+            ],
+            conns: [
+                { id: "id", from: "d", to: "f", port: "A" },
+                { id: "ic", from: "clk", to: "f", port: "B" },
+            ],
+        }],
+    };
+    const nested = new Runtime();
+    nested.load(chipProgram);
+    nested.step();
+    check("nested DFF state uses its expanded id", nested.readFf("chip§f").value === 1,
+        JSON.stringify(nested.getSnapshot().ffs));
+    nested.load({
+        ...chipProgram,
+        nodes: chipProgram.nodes.filter((n) => n.kind !== "comp"),
+        conns: chipProgram.conns.filter((c) => c.to !== "chip" && c.from !== "chip"),
+    });
+    check("removing a chip instance prunes its expanded DFF state",
+        Object.keys(nested.getSnapshot().ffs).length === 0, JSON.stringify(nested.getSnapshot().ffs));
+}
+
 // ---------- summary ----------
 console.log(`\n========== RUNTIME BOUNDARY TESTS: ${pass} passed, ${fail} failed ==========`);
 if (failures.length) { console.log("Failures:"); failures.forEach((f) => console.log("  - " + f)); }

@@ -36,7 +36,8 @@
 // cycle-checked (a chip containing itself, directly or transitively, is
 // an error, never infinite recursion) and depth-limited.
 
-import type { Connection, Node, Program } from "./types";
+import { inputsOf } from "./isa";
+import type { Connection, Node, Program, Value } from "./types";
 
 // ---- component definitions (stored on the Program) ----
 
@@ -48,6 +49,32 @@ export type ComponentDef = {
     name: string;    // display name (the chip label)
     nodes: Node[];   // includes the boundary `pin` nodes
     conns: Connection[];
+};
+
+// One expanded chip instance and its boundary pins. `nodeId` is the flat
+// graph id (`instance§pin`); `id` is the instance's own expanded id. Output
+// pins also get a stable boundary id (`instance§pinNodeId`) so callers can
+// consume a chip value without knowing the definition's internal pin-node
+// id.
+export type CompiledChipInput = {
+    nodeId: string;
+    name: string;
+    // A declared default makes this boundary input optional. Whether the
+    // default applies is instance-specific (a connected boundary wins).
+    defaultValue?: Value;
+};
+
+export type CompiledChipOutput = {
+    instanceId: string;          // expanded instance path
+    boundaryId: string;          // canonical flat output-pin id
+    name: string;                // user-facing pin name
+};
+
+export type CompiledChip = {
+    id: string;                         // expanded instance id
+    defId: string;                      // component definition id
+    inputs: CompiledChipInput[];
+    outputs: CompiledChipOutput[];
 };
 
 // ---- expansion (components → flat graph) ----
@@ -62,6 +89,25 @@ const CONTROL_KINDS = new Set(["label", "jump", "jumpif"]);
 const isLegIn = (n: Node) => n.kind === "pin" && n.dir === "in";
 const isLegOut = (n: Node) => n.kind === "pin" && n.dir === "out";
 
+// A pin default is an explicit typed value, not merely the presence of a
+// `value` property. Invalid shapes must not silently turn a required input
+// into an optional one (or leak NaN/undefined through the VM).
+function validDefaultValue(value: Value): boolean {
+    if (value.valueType === "int") {
+        return typeof value.value === "number" && Number.isInteger(value.value);
+    }
+    if (value.valueType === "number") {
+        return typeof value.value === "number" && Number.isFinite(value.value);
+    }
+    if (value.valueType === "string") {
+        return typeof value.value === "string";
+    }
+    if (value.valueType === "list") {
+        return Array.isArray(value.items) && value.items.every(validDefaultValue);
+    }
+    return false;
+}
+
 // pin lookup per definition (legs are top-level nodes of the def)
 function pinIndex(def: ComponentDef): { ins: Map<string, Node>; outs: Map<string, Node> } {
     const ins = new Map<string, Node>(), outs = new Map<string, Node>();
@@ -72,14 +118,31 @@ function pinIndex(def: ComponentDef): { ins: Map<string, Node>; outs: Map<string
     return { ins, outs };
 }
 
-type ExpAcc = { nodes: Node[]; conns: Connection[] };
+export type CompiledDefaultError = {
+    msg: string;
+    id: string;
+};
+
+type ExpAcc = {
+    nodes: Node[];
+    conns: Connection[];
+    chips: CompiledChip[];
+    // Expanded input-pin id → the explicit default that applies to THIS
+    // instance because its boundary was not wired.
+    inputDefaults: Map<string, Value>;
+    inputDefaultErrors: CompiledDefaultError[];
+    // Expanded stateful-node id → stable ownership/provenance signature.
+    // The signature changes if the node's kind or the chain of component
+    // definitions that owns it changes.
+    stateProvenance: Map<string, string>;
+};
 
 // Recursively expand a node/conn list into `acc`, inlining every comp
 // instance. `prefix` namespaces the ids of THIS level's nodes; an
 // instance nests its contents under `${prefix}${instanceId}§`.
 function expandInto(
     nodes: Node[], conns: Connection[], defs: Map<string, ComponentDef>,
-    prefix: string, seen: Set<string>, depth: number, acc: ExpAcc,
+    prefix: string, seen: Set<string>, depth: number, ownerDefs: string[], acc: ExpAcc,
 ): ExpandError | null {
     if (depth > MAX_EXPAND_DEPTH)
         return { msg: `ERROR: COMPONENT - nested deeper than ${MAX_EXPAND_DEPTH} levels` };
@@ -93,7 +156,49 @@ function expandInto(
         if (seen.has(def.id))
             return { msg: `ERROR: COMPONENT - recursive definition "${def.name}"`, id: `${prefix}${n.id}` };
         seen.add(def.id);
-        const e = expandInto(def.nodes, def.conns, defs, `${prefix}${n.id}§`, seen, depth + 1, acc);
+        const instanceId = `${prefix}${n.id}`;
+        const defInputs = def.nodes.filter(isLegIn);
+        const defOutputs = def.nodes.filter(isLegOut);
+        const connectedInputs = new Set(
+            conns
+                .filter((c) => c.to === n.id)
+                .map((c) => c.port ?? ""),
+        );
+        for (const pin of defInputs) {
+            // A pin's explicit Node.value is its optional-input default.
+            // It applies only when THIS instance leaves that named boundary
+            // unconnected; a connected value always wins. Defaults are exact
+            // typed Values — never an implicit numeric zero.
+            if (pin.value === undefined) continue;
+            if (connectedInputs.has(pin.name ?? "")) continue;
+            const expandedPinId = `${instanceId}§${pin.id}`;
+            if (validDefaultValue(pin.value)) {
+                acc.inputDefaults.set(expandedPinId, pin.value);
+            } else {
+                acc.inputDefaultErrors.push({
+                    msg: `ERROR: CHIP INPUT - invalid default for input pin "${pin.name || "?"}" of chip instance "${n.id}"`,
+                    id: expandedPinId,
+                });
+            }
+        }
+        acc.chips.push({
+            id: instanceId,
+            defId: def.id,
+            inputs: defInputs.map((pin) => ({
+                nodeId: `${instanceId}§${pin.id}`,
+                name: pin.name ?? "",
+                defaultValue: pin.value,
+            })),
+            outputs: defOutputs.map((pin) => ({
+                instanceId,
+                boundaryId: `${instanceId}§${pin.id}`,
+                name: pin.name ?? "",
+            })),
+        });
+        const e = expandInto(
+            def.nodes, def.conns, defs, `${instanceId}§`, seen, depth + 1,
+            [...ownerDefs, def.id], acc,
+        );
         seen.delete(def.id);
         if (e) return e;
     }
@@ -104,7 +209,14 @@ function expandInto(
                 msg: `ERROR: COMPONENT - "${n.kind}" inside a component (control flow is top-level only)`,
                 id: `${prefix}${n.id}`,
             };
-        acc.nodes.push(prefix === "" ? n : { ...n, id: `${prefix}${n.id}` });
+        const expandedId = prefix === "" ? n.id : `${prefix}${n.id}`;
+        acc.nodes.push(prefix === "" ? n : { ...n, id: expandedId });
+        if (n.kind === "dff" || n.kind === "reg") {
+            acc.stateProvenance.set(
+                expandedId,
+                JSON.stringify([...ownerDefs, n.id, n.kind]),
+            );
+        }
     }
 
     // wires. Instance boundary wires are redirected to the expanded pin
@@ -163,17 +275,55 @@ function expandInto(
 export type Expanded = {
     program: Program;           // flat: no comp instances remain
     error: ExpandError | null;  // first structural problem, if any
+    chips: CompiledChip[];      // expanded instances and their boundaries
+    inputDefaults: Map<string, Value>; // expanded unconnected input pins
+    inputDefaultErrors: CompiledDefaultError[];
+    stateProvenance: Map<string, string>;
 };
 
 export function expandProgram(p: Program): Expanded {
     const hasComp = p.nodes.some((n) => n.kind === "comp");
-    if (!hasComp) return { program: p, error: null };
+    if (!hasComp) {
+        const stateProvenance = new Map<string, string>();
+        for (const n of p.nodes) {
+            if (n.kind === "dff" || n.kind === "reg") {
+                stateProvenance.set(n.id, JSON.stringify([n.id, n.kind]));
+            }
+        }
+        return {
+            program: p,
+            error: null,
+            chips: [],
+            inputDefaults: new Map(),
+            inputDefaultErrors: [],
+            stateProvenance,
+        };
+    }
     const defs = new Map<string, ComponentDef>();
     for (const d of p.components ?? []) defs.set(d.id, d);
-    const acc: ExpAcc = { nodes: [], conns: [] };
-    const error = expandInto(p.nodes, p.conns, defs, "", new Set(), 0, acc);
-    if (error) return { program: { nodes: [], conns: [] }, error };
-    return { program: { nodes: acc.nodes, conns: acc.conns }, error: null };
+    const acc: ExpAcc = {
+        nodes: [], conns: [], chips: [], inputDefaults: new Map(),
+        inputDefaultErrors: [], stateProvenance: new Map(),
+    };
+    const error = expandInto(p.nodes, p.conns, defs, "", new Set(), 0, [], acc);
+    if (error) {
+        return {
+            program: { nodes: [], conns: [] },
+            error,
+            chips: [],
+            inputDefaults: new Map(),
+            inputDefaultErrors: [],
+            stateProvenance: new Map(),
+        };
+    }
+    return {
+        program: { nodes: acc.nodes, conns: acc.conns },
+        error: null,
+        chips: acc.chips,
+        inputDefaults: acc.inputDefaults,
+        inputDefaultErrors: acc.inputDefaultErrors,
+        stateProvenance: acc.stateProvenance,
+    };
 }
 
 // ---- the compiled graph ----
@@ -197,6 +347,18 @@ export type CompiledRegion = {
     sources: CompiledSource[];// seed sources for this region
 };
 
+// A compile-time wiring conflict: more than one wire drives the same
+// individual input endpoint. The scope keeps a definition-level conflict
+// distinct from the same defect in two placed instances.
+export type DriverConflict = {
+    msg: string;
+    id?: string;              // top-level target id (for event highlighting)
+    scope: string;            // "" = top level, otherwise definition id
+    targetId: string;
+    port: string;
+    driverIds: string[];
+};
+
 export type CompiledGraph = {
     source: Program;          // the program object it was compiled from
     flat: Program;            // component-expanded (=== source when no instances)
@@ -212,6 +374,14 @@ export type CompiledGraph = {
     labels: Node[];           // top-level control-flow labels
     labelByName: Map<string, Node>;
     duplicateLabel: { name: string; id: string } | null;
+    driverConflicts: DriverConflict[]; // deterministic compile-time wiring errors
+    inputDefaults: Map<string, Value>;  // expanded optional input defaults
+    inputDefaultErrors: CompiledDefaultError[];
+    stateProvenance: Map<string, string>; // expanded stateful-node ownership
+    chips: CompiledChip[];               // expanded chip instances
+    boundaryOutputs: CompiledChipOutput[];
+    boundaryOutputByFlatId: Map<string, CompiledChipOutput>;
+    outputsByInstance: Map<string, CompiledChipOutput[]>;
     hasFlow: boolean;
     hasChips: boolean;
     active(e: string): CompiledRegion; // cached region analysis per entry label
@@ -294,8 +464,97 @@ function computeActive(
     return act;
 }
 
+// Find duplicate drivers in every executable source scope: the top-level
+// program and each component definition. Validation is per INDIVIDUAL
+// input endpoint, so a part with several distinct ports (A/B/C/in) keeps
+// all of them, and a chip with several named input pins is not mistaken
+// for a single multi-driver port.
+function findDriverConflicts(p: Program): DriverConflict[] {
+    type Scope = {
+        id: string;
+        label?: string;
+        nodes: Node[];
+        conns: Connection[];
+    };
+    const scopes: Scope[] = [
+        { id: "", nodes: p.nodes, conns: p.conns },
+        ...(p.components ?? []).map((d) => ({
+            id: d.id,
+            label: d.name,
+            nodes: d.nodes,
+            conns: d.conns,
+        })),
+    ];
+    const conflicts: DriverConflict[] = [];
+
+    for (const scope of scopes) {
+        const nodesById = new Map(scope.nodes.map((n) => [n.id, n]));
+        type Endpoint = {
+            target: Node;
+            port: string;
+            chip: boolean;
+            conns: Connection[];
+        };
+        // Group by target id, then by the individual input port. A node's
+        // distinct A/B/C/in ports are separate endpoints.
+        const endpoints = new Map<string, Map<string, Endpoint>>();
+        for (const c of scope.conns) {
+            const target = nodesById.get(c.to);
+            if (!target) continue; // dangling wiring has its own validation
+            const chip = target.kind === "comp";
+            const port = chip ? (c.port ?? "") : (c.port ?? "in");
+            if (!chip) {
+                // Only declared input ports participate. An unknown port is
+                // a different wiring fault and must not be mislabeled as a
+                // multiple-driver conflict.
+                if (!inputsOf(target).some((p) => p.port === port)) continue;
+            }
+            let byPort = endpoints.get(target.id);
+            if (!byPort) {
+                byPort = new Map<string, Endpoint>();
+                endpoints.set(target.id, byPort);
+            }
+            const endpoint = byPort.get(port);
+            if (endpoint) endpoint.conns.push(c);
+            else byPort.set(port, { target, port, chip, conns: [c] });
+        }
+
+        for (const byPort of endpoints.values()) {
+            for (const endpoint of byPort.values()) {
+                if (endpoint.conns.length < 2) continue;
+                const driverIds = endpoint.conns.map((c) => c.id).sort();
+                const quoted = driverIds.map((id) => `"${id}"`).join(", ");
+                const where = endpoint.chip
+                    ? `input pin "${endpoint.port || "?"}" of chip instance "${endpoint.target.id}"`
+                    : `input port "${endpoint.port}" of node "${endpoint.target.id}"`;
+                const inComponent = scope.label
+                    ? ` in component "${scope.label}" (definition "${scope.id}")`
+                    : "";
+                conflicts.push({
+                    msg: `ERROR: MULTIPLE DRIVERS - ${where} has ${driverIds.length} drivers (${quoted})${inComponent}`,
+                    id: scope.id === "" ? endpoint.target.id : scope.id,
+                    scope: scope.id,
+                    targetId: endpoint.target.id,
+                    port: endpoint.port,
+                    driverIds,
+                });
+            }
+        }
+    }
+
+    const byCodePoint = (a: string, b: string): number =>
+        a < b ? -1 : a > b ? 1 : 0;
+    conflicts.sort((a, b) =>
+        byCodePoint(a.scope, b.scope) ||
+        byCodePoint(a.targetId, b.targetId) ||
+        byCodePoint(a.port, b.port) ||
+        byCodePoint(a.driverIds.join("\u0000"), b.driverIds.join("\u0000")),
+    );
+    return conflicts;
+}
+
 export function compileGraph(p: Program): CompiledGraph {
-    const { program: flat, error } = expandProgram(p);
+    const { program: flat, error, chips, inputDefaults, inputDefaultErrors, stateProvenance } = expandProgram(p);
     const nodeById = new Map<string, Node>();
     for (const n of flat.nodes) nodeById.set(n.id, n); // duplicates: last wins (encode refuses them)
     const outOf = new Map<string, Connection[]>();
@@ -335,6 +594,15 @@ export function compileGraph(p: Program): CompiledGraph {
         }
     }
 
+    const driverConflicts = findDriverConflicts(p);
+    const boundaryOutputs = chips.flatMap((chip) => chip.outputs);
+    const boundaryOutputByFlatId = new Map<string, CompiledChipOutput>();
+    const outputsByInstance = new Map<string, CompiledChipOutput[]>();
+    for (const chip of chips) {
+        outputsByInstance.set(chip.id, chip.outputs);
+        for (const output of chip.outputs) boundaryOutputByFlatId.set(output.boundaryId, output);
+    }
+
     const g: CompiledGraph = {
         source: p,
         flat,
@@ -350,6 +618,14 @@ export function compileGraph(p: Program): CompiledGraph {
         labels,
         labelByName,
         duplicateLabel,
+        driverConflicts,
+        inputDefaults,
+        inputDefaultErrors,
+        stateProvenance,
+        chips,
+        boundaryOutputs,
+        boundaryOutputByFlatId,
+        outputsByInstance,
         hasFlow: labels.length > 0,
         hasChips: p.nodes.some((n) => n.kind === "comp"),
         active: () => ({ ids: new Set<string>(), nodes: [], sources: [] }),

@@ -5,7 +5,7 @@
 // in as handler props, all live readouts come from the runtime snapshot
 // (never from the runtime's internals).
 
-import { memo, type MouseEvent } from "react";
+import { Fragment, memo, type MouseEvent } from "react";
 import { COLOR, dia, diamond, fmt, poly, port, star } from "./evaluator";
 import { isBusWidth, inputsOf, parseChannel } from "./isa";
 import type { ComponentDef } from "./graph";
@@ -44,7 +44,11 @@ export type NodeSvgProps = {
   ffValue?: Value;
   inputText?: string;
   inputHot?: boolean;
-  defs?: ComponentDef[];             // for chip-instance pin geometry
+  // Values crossing a chip instance's output boundary. Each entry is keyed
+  // by the definition-local output-pin node id, so renamed/duplicate pin
+  // names cannot collide.
+  compOutputs?: readonly { pinId: string; value: Value }[];
+  compDef?: ComponentDef;            // the referenced definition for a chip instance
   hotPort?: string;                  // the highlighted input port on this node
   onStartDrag: (id: string, e: MouseEvent) => void;
   onStartConn: (id: string, e: MouseEvent, fromPort?: string) => void;
@@ -92,8 +96,8 @@ export function inputReadout(n: Node, snap: RuntimeSnapshot): { text: string; ho
 
 function NodeSvgImpl({
   n, isSel, isAct, pv,
-  readValue, displayValue, xyValue, ffValue, inputText, inputHot,
-  defs, hotPort, onStartDrag, onStartConn, onEdit,
+  readValue, displayValue, xyValue, ffValue, inputText, inputHot, compOutputs,
+  compDef, hotPort, onStartDrag, onStartConn, onEdit,
 }: NodeSvgProps) {
   const stroke = strokeFor(n, pv);
   const v = pv ?? n.value;
@@ -538,7 +542,7 @@ function NodeSvgImpl({
       })()}
 
       {n.kind === "comp" && (() => {
-        const def = (defs ?? []).find((d) => d.id === n.ref);
+        const def = compDef;
         const inPins = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "in");
         const outPins = (def?.nodes ?? []).filter((m) => m.kind === "pin" && m.dir === "out");
         const rows = Math.max(inPins.length, outPins.length, 1);
@@ -563,8 +567,24 @@ function NodeSvgImpl({
             })}
             {outPins.map((m, i) => {
               const pp = pinPos(i, outPins.length, 1);
-              return <circle key={m.id} cx={pp.x} cy={pp.y} r="5.5" fill="#08131f" stroke={COLOR.pin} strokeWidth="1.25"
-                className="mc-port" onMouseDown={(e) => onStartConn(n.id, e, m.name ?? "")} />;
+              const boundaryValue = compOutputs?.find((o) => o.pinId === m.id)?.value ??
+                (outPins.length === 1 ? pv : undefined);
+              return (
+                <Fragment key={m.id}>
+                  <circle cx={pp.x} cy={pp.y} r="5.5" fill="#08131f" stroke={COLOR.pin} strokeWidth="1.25"
+                    className="mc-port" onMouseDown={(e) => onStartConn(n.id, e, m.name ?? "")} />
+                  {boundaryValue && (
+                    <>
+                      <line x1={w / 2} y1={pp.y} x2={w / 2 + 12 + i * 28} y2={pp.y}
+                        stroke={COLOR[boundaryValue.valueType]} strokeWidth="1.25" className="mc-boundary-link" />
+                      <g transform={`translate(${w / 2 + 24 + i * 28},${pp.y})`}>
+                        <circle r="12" fill={COLOR[boundaryValue.valueType]} stroke={COLOR[boundaryValue.valueType]} strokeWidth="1" className="mc-produced" />
+                        <text textAnchor="middle" dy="0.35em" className="mc-label" fill="#08131f">{fmt(boundaryValue)}</text>
+                      </g>
+                    </>
+                  )}
+                </Fragment>
+              );
             })}
           </>
         );
@@ -590,6 +610,18 @@ export function sameValue(a?: Value, b?: Value): boolean {
 const sameXY = (a?: { x: number; y: number } | null, b?: { x: number; y: number } | null) =>
   a === b || (!!a && !!b && a.x === b.x && a.y === b.y);
 
+const sameCompOutputs = (
+  a?: readonly { pinId: string; value: Value }[],
+  b?: readonly { pinId: string; value: Value }[],
+): boolean => {
+  if (a === b) return true;
+  if (!a || !b || a.length !== b.length) return false;
+  return a.every((out, i) => {
+    const other = b[i];
+    return !!other && out.pinId === other.pinId && sameValue(out.value, other.value);
+  });
+};
+
 // The canvas can contain thousands of nodes. Memoization keeps snapshot
 // publication from rebuilding every node's SVG subtree when its own props
 // have not changed.
@@ -602,9 +634,10 @@ export function nodeSvgPropsEqual(a: NodeSvgProps, b: NodeSvgProps): boolean {
     sameValue(a.displayValue, b.displayValue) &&
     sameXY(a.xyValue, b.xyValue) &&
     sameValue(a.ffValue, b.ffValue) &&
+    sameCompOutputs(a.compOutputs, b.compOutputs) &&
     a.inputText === b.inputText &&
     a.inputHot === b.inputHot &&
-    a.defs === b.defs &&
+    a.compDef === b.compDef &&
     a.hotPort === b.hotPort &&
     a.onStartDrag === b.onStartDrag &&
     a.onStartConn === b.onStartConn &&

@@ -532,8 +532,18 @@ export function Machine({ active }: { active: boolean }) {
     catch (e) { reportErr(e); }
   };
 
-  const setValue = (id: string, v: Value) =>
-    setProg((s) => ({ ...s, nodes: s.nodes.map((n) => (n.id === id ? { ...n, value: v } : n)) }));
+  const setValue = (id: string, v: Value | undefined) =>
+    setProg((s) => ({
+      ...s,
+      nodes: s.nodes.map((n) => {
+        if (n.id !== id) return n;
+        if (v === undefined) {
+          const { value: _removed, ...rest } = n;
+          return rest;
+        }
+        return { ...n, value: v };
+      }),
+    }));
   const setName = (id: string, name: string) =>
     setProg((s) => ({ ...s, nodes: s.nodes.map((n) => (n.id === id ? { ...n, name } : n)) }));
   // §20: op becomes editable (operator/file/gfx/gate) — a node's op is a
@@ -1080,9 +1090,28 @@ export function Machine({ active }: { active: boolean }) {
     )),
     [connGeo, activeConns, sel, selectConnection],
   );
+  const compDefsById = useMemo(
+    () => new Map((prog.components ?? []).map((def) => [def.id, def])),
+    [prog.components],
+  );
+  const compOutputPinsByRef = useMemo(() => {
+    const map = new Map<string, Node[]>();
+    for (const def of prog.components ?? []) {
+      map.set(def.id, def.nodes.filter((pin) => pin.kind === "pin" && pin.dir === "out"));
+    }
+    return map;
+  }, [prog.components]);
   const nodeViews = useMemo(
     () => prog.nodes.map((n) => {
       const input = n.kind === "in" ? inputReadout(n, snap) : null;
+      const compDef = n.kind === "comp" ? compDefsById.get(n.ref ?? "") : undefined;
+      const outputPins = n.kind === "comp" ? compOutputPinsByRef.get(n.ref ?? "") : undefined;
+      const compOutputs = outputPins && outputPins.length > 1
+        ? outputPins.flatMap((pin) => {
+            const value = produced[`${n.id}§${pin.id}`];
+            return value ? [{ pinId: pin.id, value }] : [];
+          })
+        : undefined;
       return (
         <NodeSvg
           key={n.id}
@@ -1096,7 +1125,8 @@ export function Machine({ active }: { active: boolean }) {
           ffValue={n.kind === "dff" || n.kind === "reg" ? snap.ffs[n.id] : undefined}
           inputText={input?.text}
           inputHot={input?.hot}
-          defs={n.kind === "comp" ? prog.components : undefined}
+          compOutputs={compOutputs}
+          compDef={compDef}
           hotPort={highlightPort?.id === n.id ? highlightPort.port : undefined}
           onStartDrag={startNodeDrag}
           onStartConn={startConn}
@@ -1105,7 +1135,7 @@ export function Machine({ active }: { active: boolean }) {
       );
     }),
     [
-      prog.nodes, prog.components, sel, multi, activeNodes, produced, snap,
+      prog.nodes, compDefsById, compOutputPinsByRef, sel, multi, activeNodes, produced, snap,
       highlightPort, startNodeDrag, startConn, onNodeEdit,
     ],
   );
