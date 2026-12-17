@@ -139,13 +139,22 @@ function NodeSvgImpl({
         const val = inputText ?? "—";
         const hot = inputHot ?? false;
         const r = 20;
+        const ch = parseChannel(n.name ?? "");
+        const tfill = hot ? "#08131f" : stroke;
         return (
           <>
             <circle r={r} fill={hot ? stroke : "#0d1626"} stroke={isSel ? "#fff" : stroke} strokeWidth={isSel ? 2 : 1.5} opacity={hot ? 0.95 : 0.6}
               onMouseDown={(e) => onStartDrag(n.id, e)}
               onDoubleClick={() => onEdit(n.id)} />
-            <text textAnchor="middle" dy="-0.1em" className="mc-label-sm" fill={hot ? "#08131f" : stroke}>{(n.name ?? "?").slice(0, 10)}</text>
-            <text textAnchor="middle" dy="1em" className="mc-label" fill={hot ? "#08131f" : stroke}>{val}</text>
+            {ch ? (
+              <>
+                <text textAnchor="middle" dy="-0.85em" className="mc-label-sm" fill={tfill}>{ch.dev}</text>
+                <text textAnchor="middle" dy="0.3em" className="mc-label-sm" fill={tfill}>{ch.ch}</text>
+              </>
+            ) : (
+              <text textAnchor="middle" dy="-0.1em" className="mc-label-sm" fill={tfill}>{(n.name ?? "?").slice(0, 10)}</text>
+            )}
+            <text textAnchor="middle" dy="1.05em" className="mc-label" fill={tfill}>{val}</text>
             <circle cx={r} cy={0} r="6" fill="#08131f" stroke={stroke} strokeWidth="1.5" className="mc-port" onMouseDown={(e) => onStartConn(n.id, e)} />
           </>
         );

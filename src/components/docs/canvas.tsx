@@ -8,7 +8,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { COLOR, dia, fmt, path, pathMid, poly, port, star, diamond } from "@/shape-computer/evaluator";
-import { inputsOf, isBusWidth } from "@/shape-computer/isa";
+import { inputsOf, isBusWidth, parseChannel } from "@/shape-computer/isa";
 import type { ComponentDef } from "@/shape-computer/graph";
 import type { Connection, Node, Value } from "@/shape-computer/types";
 
@@ -327,12 +327,21 @@ export function NodeCanvas({
         }
         case "in": {
           const hot = act;
+          const ch = parseChannel(n.name ?? "");
+          const tfill = hot ? DARK : stroke;
           return (
             <>
               {halo}
-              <circle r={20} fill={hot ? stroke : FILL} stroke={stroke} strokeWidth="1.5" opacity={hot ? 0.95 : 0.6} />
-              <text textAnchor="middle" dy="-0.1em" style={LABEL_SM} fill={hot ? DARK : stroke}>{(n.name ?? "?").slice(0, 10)}</text>
-              <text textAnchor="middle" dy="1em" style={LABEL} fill={hot ? DARK : stroke}>{hot ? "1" : "0"}</text>
+              <circle r={20} fill={hot ? stroke : FILL} stroke={stroke} strokeWidth={1.5} opacity={hot ? 0.95 : 0.6} />
+              {ch ? (
+                <>
+                  <text textAnchor="middle" dy="-0.85em" style={LABEL_SM} fill={tfill}>{ch.dev}</text>
+                  <text textAnchor="middle" dy="0.3em" style={LABEL_SM} fill={tfill}>{ch.ch}</text>
+                </>
+              ) : (
+                <text textAnchor="middle" dy="-0.1em" style={LABEL_SM} fill={tfill}>{(n.name ?? "?").slice(0, 10)}</text>
+              )}
+              <text textAnchor="middle" dy="1.05em" style={LABEL} fill={tfill}>{hot ? "1" : "0"}</text>
               {portCircle(n, "out", stroke)}
             </>
           );

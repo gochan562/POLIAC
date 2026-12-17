@@ -176,7 +176,7 @@ export default function DocsSite() {
                 <div className="pd-card-d">A component: a constant, an addition, a variable write, a drawing command, a logic gate, a chip. There are 26 kinds. That is the entire instruction set.</div>
               </div>
               <div className="pd-card">
-                <div className="pd-card-t"><span style={{ color: "#475569" }}>⌁</span> WIRE</div>
+                <div className="pd-card-t"><span style={{ color: "#7387a1" }}>⌁</span> WIRE</div>
                 <div className="pd-card-d">Carries a value from a node&apos;s output to another node&apos;s input port. One wire per input port.</div>
               </div>
               <div className="pd-card">

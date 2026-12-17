@@ -3,10 +3,10 @@
 :root {
   --mc-bg: #070b13;
   --mc-bg2: #0c1320;
-  --mc-line: #1a2433;
-  --mc-fg: #b6c2d4;
-  --mc-fg-dim: #5a6779;
-  --mc-fg-faint: #3a4456;
+  --mc-line: #223049;
+  --mc-fg: #c3cfe0;
+  --mc-fg-dim: #8fa3bd;
+  --mc-fg-faint: #7186a1;
   --mc-err: #ef4444;
   --mc-warn: #d97706;
   --mc-go: #4ade80;
@@ -67,7 +67,7 @@
 }
 
 .mc-btn:hover { color: var(--mc-fg); border-color: var(--mc-fg-dim); }
-.mc-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.mc-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .mc-btn-ghost { /* default */ }
 
@@ -122,16 +122,18 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  overflow: hidden;
+  overflow-x: auto;          /* never silently clip buttons on narrow screens */
+  overflow-y: hidden;
+  scrollbar-width: none;
   padding: 0 2px;
 }
 .mc-file .mc-btn { flex-shrink: 0; }
 .mc-file-name {
   flex: 1;
-  min-width: 0;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  color: var(--mc-fg-dim);
+  min-width: 40px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--mc-fg);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -181,10 +183,10 @@
 .mc-lib-scroll { overflow-y: auto; padding: 4px 0 12px; }
 .mc-lib-group { display: flex; flex-direction: column; }
 .mc-lib-cat {
-  font-size: 9px;
-  letter-spacing: 0.22em;
+  font-size: 10px;
+  letter-spacing: 0.2em;
   color: var(--mc-fg-faint);
-  padding: 12px 14px 4px;
+  padding: 14px 14px 4px;
 }
 .mc-lib-row { display: flex; align-items: stretch; }
 .mc-lib-open {
@@ -202,7 +204,7 @@
 }
 .mc-lib-open:hover { background: var(--mc-bg); }
 .mc-lib-name { font-size: 12px; color: var(--mc-fg); letter-spacing: 0.04em; }
-.mc-lib-desc { font-size: 10px; color: var(--mc-fg-dim); }
+.mc-lib-desc { font-size: 10.5px; color: var(--mc-fg-dim); }
 .mc-lib-del {
   width: 34px;
   background: transparent;
@@ -212,7 +214,7 @@
   cursor: pointer;
 }
 .mc-lib-del:hover { color: var(--mc-err); }
-.mc-lib-empty { font-size: 10px; color: var(--mc-fg-dim); padding: 4px 14px; }
+.mc-lib-empty { font-size: 10.5px; color: var(--mc-fg-dim); padding: 4px 14px; }
 .mc-lib-err { font-size: 10px; color: var(--mc-err); padding: 4px 14px; }
 
 .mc-ctl {
@@ -243,10 +245,10 @@
   overflow-y: auto;
 }
 .mc-stage-hdr {
-  font-size: 9px;
-  letter-spacing: 0.2em;
+  font-size: 10px;
+  letter-spacing: 0.18em;
   color: var(--mc-fg-faint);
-  padding: 8px 10px 4px;
+  padding: 8px 10px 5px;
   border-bottom: 1px solid var(--mc-line);
 }
 .mc-stage-sec {
@@ -254,8 +256,8 @@
   border-bottom: 1px solid var(--mc-line);
 }
 .mc-stage-sub {
-  font-size: 8px;
-  letter-spacing: 0.18em;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
   color: var(--mc-fg-faint);
   margin-bottom: 4px;
 }
@@ -268,7 +270,7 @@
 }
 .mc-stage-k { color: var(--mc-fg-dim); }
 .mc-stage-v { font-weight: 600; }
-.mc-stage-empty { color: var(--mc-fg-faint); font-size: 10px; }
+.mc-stage-empty { color: var(--mc-fg-faint); font-size: 10.5px; }
 
 /* XY pad inside stage panel */
 .mc-xy-pad {
@@ -290,9 +292,10 @@
 }
 
 .mc-edit-hint {
-  font-size: 9px;
+  font-size: 10px;
+  line-height: 1.5;
   color: var(--mc-fg-faint);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 /* --- sidebar / instructions --- */
@@ -306,10 +309,10 @@
 }
 
 .mc-side-hdr {
-  font-size: 9px;
-  letter-spacing: 0.2em;
+  font-size: 10px;
+  letter-spacing: 0.18em;
   color: var(--mc-fg-faint);
-  padding: 8px 10px 4px;
+  padding: 8px 10px 5px;
   border-bottom: 1px solid var(--mc-line);
   flex-shrink: 0;
 }
@@ -331,10 +334,10 @@
 /* §20 palette sections — the ISA grouped by role (VALUES / STATE /
    COMPUTE / CONTROL / INPUT / OUTPUT / SCREEN / DISK) */
 .mc-inst-group-hdr {
-  font-size: 8px;
-  letter-spacing: 0.22em;
+  font-size: 9px;
+  letter-spacing: 0.18em;
   color: var(--mc-fg-faint);
-  padding: 8px 10px 2px;
+  padding: 10px 10px 3px;
   position: sticky;
   top: 0;
   background: var(--mc-bg2);
@@ -368,8 +371,8 @@
 }
 
 .mc-inst-label {
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-size: 11px;
+  letter-spacing: 0.08em;
   color: var(--mc-fg-dim);
 }
 
@@ -377,9 +380,9 @@
   margin-top: auto;
   padding: 8px 10px;
   border-top: 1px solid var(--mc-line);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 8px;
   flex-shrink: 0;
   max-height: 45%;           /* never eat the whole sidebar on short screens */
   overflow-y: auto;
@@ -388,18 +391,20 @@
 }
 
 .mc-leg {
-  font-size: 9px;
+  font-size: 9.5px;
   color: var(--mc-fg-faint);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  white-space: nowrap;
 }
 .mc-leg i {
   display: inline-block;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 /* --- canvas --- */
@@ -569,6 +574,11 @@
   justify-content: flex-end;
 }
 
+@media (max-width: 1240px) {
+  /* the tab strip already carries the POLIAC brand — give that space to
+     the program-name readout instead of truncating it to nothing */
+  .mc-bar .mc-title, .mc-bar .mc-meta { display: none; }
+}
 @media (max-width: 900px) {
   .mc-stage { width: 130px; }
 }
@@ -752,8 +762,8 @@
 .comp-sec:last-child { border-bottom: none; }
 
 .comp-sub {
-  font-size: 8px;
-  letter-spacing: 0.18em;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
   color: var(--mc-fg-faint);
   margin-bottom: 6px;
 }
@@ -773,7 +783,7 @@
 .comp-empty { color: var(--mc-fg-faint); }
 
 .comp-plan {
-  font-size: 10px;
+  font-size: 10.5px;
   letter-spacing: 0.05em;
   color: var(--mc-fg-dim);
   padding: 2px 0;
@@ -807,15 +817,15 @@
 
 .comp-screen-cap {
   margin-top: 5px;
-  font-size: 10px;
-  letter-spacing: 0.05em;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
   color: var(--mc-fg-faint);
 }
 
 .comp-note {
   margin-top: 10px;
-  font-size: 10px;
-  line-height: 1.6;
+  font-size: 10.5px;
+  line-height: 1.65;
   color: var(--mc-fg-faint);
 }
 

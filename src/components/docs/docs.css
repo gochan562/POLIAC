@@ -5,10 +5,10 @@
   --p-bg: #070b13;
   --p-bg2: #0c1320;
   --p-bg3: #0d1626;
-  --p-line: #1a2433;
-  --p-fg: #b6c2d4;
-  --p-dim: #7d8aa0;
-  --p-faint: #4a566b;
+  --p-line: #223049;
+  --p-fg: #c3cfe0;
+  --p-dim: #8fa3bd;
+  --p-faint: #7186a1;
   --p-go: #4ade80;
   --p-warn: #d97706;
   --p-err: #ef4444;
@@ -59,7 +59,7 @@
   background: var(--p-go);
   box-shadow: 0 0 6px var(--p-go);
 }
-.pd-top-meta { font-size: 9px; letter-spacing: 0.16em; color: var(--p-faint); }
+.pd-top-meta { font-size: 10px; letter-spacing: 0.14em; color: var(--p-faint); }
 .pd-spacer { flex: 1; }
 .pd-toplink {
   font-size: 10px;
@@ -84,8 +84,8 @@
   scrollbar-color: var(--p-faint) transparent;
 }
 .pd-side-hdr {
-  font-size: 9px;
-  letter-spacing: 0.24em;
+  font-size: 10px;
+  letter-spacing: 0.2em;
   color: var(--p-faint);
   padding: 0 16px 8px;
 }
@@ -95,7 +95,7 @@
   gap: 8px;
   align-items: baseline;
   padding: 5px 16px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--p-dim);
   border-left: 2px solid transparent;
 }
@@ -105,7 +105,7 @@
   border-left-color: var(--p-go);
   background: rgba(74, 222, 128, 0.05);
 }
-.pd-toc-n { font-size: 9px; color: var(--p-faint); min-width: 18px; }
+.pd-toc-n { font-size: 10px; color: var(--p-faint); min-width: 20px; }
 .pd-toc a.is-on .pd-toc-n { color: var(--p-go); }
 
 /* ---- mobile toc strip ---- */
@@ -192,7 +192,7 @@
 /* ---- kbd / chips ---- */
 .pd-kbd {
   display: inline-block;
-  font-size: 10px;
+  font-size: 10.5px;
   padding: 1px 7px;
   border: 1px solid var(--p-faint);
   border-bottom-width: 2px;
@@ -202,7 +202,7 @@
 }
 .pd-chip {
   display: inline-block;
-  font-size: 10px;
+  font-size: 10.5px;
   letter-spacing: 0.08em;
   padding: 2px 9px;
   border: 1px solid var(--p-line);
@@ -224,8 +224,8 @@
 .pd-note.is-warn { border-left-color: var(--p-warn); }
 .pd-note.is-err { border-left-color: var(--p-err); }
 .pd-note-tag {
-  font-size: 9px;
-  letter-spacing: 0.22em;
+  font-size: 10px;
+  letter-spacing: 0.18em;
   color: var(--p-go);
   display: block;
   margin-bottom: 4px;
@@ -238,8 +238,8 @@
 .pd-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .pd-table th {
   text-align: left;
-  font-size: 9px;
-  letter-spacing: 0.18em;
+  font-size: 10px;
+  letter-spacing: 0.16em;
   color: var(--p-faint);
   font-weight: 700;
   padding: 6px 12px 6px 0;
@@ -314,8 +314,8 @@
 .pd-fig-cap {
   padding: 7px 12px;
   border-top: 1px solid var(--p-line);
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
   color: var(--p-faint);
 }
 .pd-svg { display: block; width: 100%; height: auto; }
@@ -386,8 +386,8 @@
   min-width: 170px;
 }
 .pd-stage-sub {
-  font-size: 8px;
-  letter-spacing: 0.22em;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
   color: var(--p-faint);
   margin: 10px 0 4px;
 }
@@ -395,7 +395,7 @@
 .pd-stage-row { display: flex; justify-content: space-between; gap: 12px; padding: 1px 0; }
 .pd-stage-k { color: var(--p-dim); }
 .pd-stage-v { font-weight: 600; color: #dbe4f0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 110px; }
-.pd-stage-empty { color: var(--p-faint); font-size: 10px; }
+.pd-stage-empty { color: var(--p-faint); font-size: 10.5px; }
 
 /* ---- runner layout ---- */
 .pd-runner { display: flex; flex-direction: column; }
@@ -404,7 +404,7 @@
 .pd-log {
   border-top: 1px solid var(--p-line);
   padding: 8px 14px;
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--p-dim);
   max-height: 132px;
   overflow-y: auto;
@@ -429,20 +429,20 @@
 }
 .pd-key:hover { color: var(--p-fg); }
 .pd-key.is-hold { background: rgba(34, 211, 238, 0.16); color: var(--p-cyan); border-color: var(--p-cyan); }
-.pd-pad-hint { font-size: 9px; letter-spacing: 0.1em; color: var(--p-faint); margin-left: 6px; }
+.pd-pad-hint { font-size: 10px; letter-spacing: 0.08em; color: var(--p-faint); margin-left: 6px; }
 
 /* ---- palette swatches ---- */
 .pd-pal { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; margin: 14px 0; }
 .pd-sw { border: 1px solid var(--p-line); background: var(--p-bg2); padding: 6px; }
 .pd-sw-c { height: 30px; border: 1px solid rgba(255,255,255,0.08); }
-.pd-sw-t { font-size: 9px; color: var(--p-dim); margin-top: 5px; display: flex; justify-content: space-between; }
+.pd-sw-t { font-size: 10px; color: var(--p-dim); margin-top: 5px; display: flex; justify-content: space-between; }
 .pd-sw.is-def { border-color: var(--p-go); }
 
 /* ---- screen gallery ---- */
 .pd-screens { display: flex; flex-wrap: wrap; gap: 14px; margin: 14px 0; }
 .pd-screen-card { border: 1px solid var(--p-line); background: var(--p-bg2); padding: 10px; }
 .pd-screen-cv { display: block; width: 192px; height: 192px; image-rendering: pixelated; background: #000; border: 1px solid var(--p-line); }
-.pd-screen-t { font-size: 9.5px; letter-spacing: 0.14em; color: var(--p-dim); margin-top: 8px; }
+.pd-screen-t { font-size: 10.5px; letter-spacing: 0.12em; color: var(--p-dim); margin-top: 8px; }
 
 /* ---- xy pad ---- */
 .pd-xy-pad {
@@ -461,7 +461,7 @@
 .pd-disk-row.is-dir { color: var(--p-amber); }
 .pd-disk-row.is-bin { color: var(--p-dim); }
 .pd-disk-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pd-disk-meta { color: var(--p-faint); font-size: 9px; }
+.pd-disk-meta { color: var(--p-faint); font-size: 10px; }
 
 /* ---- anatomy callouts ---- */
 .pd-anatomy { position: relative; }
@@ -469,14 +469,14 @@
 /* ---- type circles ---- */
 .pd-types { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; padding: 18px 12px; justify-content: center; }
 .pd-type-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.pd-type-lbl { font-size: 10px; letter-spacing: 0.14em; color: var(--p-dim); }
+.pd-type-lbl { font-size: 11px; letter-spacing: 0.12em; color: var(--p-dim); }
 
 /* ---- details / build sheet ---- */
 .pd-details { border: 1px solid var(--p-line); background: var(--p-bg2); margin: 14px 0; }
 .pd-details summary {
   cursor: pointer;
   padding: 10px 16px;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   color: var(--p-dim);
   user-select: none;
@@ -507,8 +507,8 @@
 /* ---- quick ref card ---- */
 .pd-qref { border: 1px solid var(--p-line); background: var(--p-bg2); padding: 18px 20px; }
 .pd-qref h4 {
-  font-size: 10px;
-  letter-spacing: 0.22em;
+  font-size: 11px;
+  letter-spacing: 0.18em;
   color: var(--p-go);
   margin: 16px 0 6px;
   font-weight: 700;
@@ -520,7 +520,7 @@
   margin-top: 90px;
   padding-top: 22px;
   border-top: 1px solid var(--p-line);
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--p-faint);
   display: flex;
   flex-direction: column;
@@ -537,8 +537,8 @@
   flex-wrap: wrap;
 }
 .pd-ed-btn {
-  font-size: 8.5px;
-  letter-spacing: 0.1em;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
   padding: 3px 8px;
   border: 1px solid var(--p-line);
   color: var(--p-dim);
@@ -552,20 +552,20 @@
   padding: 6px 0;
   flex-shrink: 0;
 }
-.pd-ed-pal-h { font-size: 7.5px; letter-spacing: 0.2em; color: var(--p-faint); padding: 5px 10px 2px; }
-.pd-ed-pal-row { display: flex; align-items: center; gap: 7px; padding: 3px 10px; font-size: 8.5px; letter-spacing: 0.12em; color: var(--p-dim); }
+.pd-ed-pal-h { font-size: 9px; letter-spacing: 0.16em; color: var(--p-faint); padding: 6px 10px 2px; }
+.pd-ed-pal-row { display: flex; align-items: center; gap: 7px; padding: 3px 10px; font-size: 9.5px; letter-spacing: 0.08em; color: var(--p-dim); }
 .pd-ed-canvas { flex: 1; position: relative; }
 .pd-ed-strip {
   border-top: 1px solid var(--p-line);
   padding: 6px 12px;
-  font-size: 9px;
+  font-size: 10px;
   color: var(--p-faint);
   background: var(--p-bg);
 }
 .pd-ed-tag {
   position: absolute;
-  font-size: 8.5px;
-  letter-spacing: 0.12em;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
   padding: 2px 7px;
   border: 1px dashed var(--p-amber);
   color: var(--p-amber);
@@ -582,7 +582,9 @@
     display: flex;
     gap: 6px;
     overflow-x: auto;
-    padding: 8px 14px;
+    padding: 8px 34px 8px 14px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent);
     border-bottom: 1px solid var(--p-line);
     background: var(--p-bg2);
     position: sticky;
@@ -593,8 +595,8 @@
   .pd-mtoc::-webkit-scrollbar { display: none; }
   .pd-mtoc a {
     flex-shrink: 0;
-    font-size: 9.5px;
-    letter-spacing: 0.1em;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
     padding: 4px 10px;
     border: 1px solid var(--p-line);
     color: var(--p-dim);
